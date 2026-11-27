@@ -1,6 +1,7 @@
 # Figaro capability wishlist
 
-This is a family-first backlog, not a promise to implement every named distribution.
+This is a capability backlog, with family-first distribution coverage and separate
+inference and decision-making candidates, not a promise to implement every item.
 The [roadmap](ROADMAP.md) selects delivery milestones; the
 [support inventory](docs/DISTRIBUTION_SUPPORT.md) records what already exists.
 Initial scope: broader distribution support, starting with **both circular von Mises
@@ -78,6 +79,66 @@ and [INF-17](docs/RESEARCH_REFERENCES.md#inf-17). The current
 concern caller-specified transformed joint blocks, not automatic filtering guides
 or a revival of learned pilot calibration. Preserve all earlier negative results
 and released stopping/defaults.
+
+## Decision-making and planning
+
+**Status: wishlist, not a shipped MDP API or an approved implementation milestone.**
+The goal is streamlined basic Markov decision process (MDP) support: describe states,
+actions, transitions and rewards once, rather than repeatedly hand-building a
+time-unrolled decision graph. Reuse existing Figaro machinery where appropriate;
+do not build a universal planning or reinforcement-learning framework first.
+
+Figaro already has `Decision`, utility elements, single-decision algorithms and
+`MultiDecision*` algorithms using backward induction over ordered decisions.
+These are foundations, not a dedicated, validated MDP/POMDP toolkit. See the legacy
+tutorial and source/test map in [DEC-01](docs/RESEARCH_REFERENCES.md#dec-01).
+These candidates do not change released stopping estimators, inference defaults,
+or the disposition of parked research.
+
+| ID | Capability class | First useful scope | Later extensions / boundaries |
+| --- | --- | --- | --- |
+| DEC-01 | Basic fully observed MDPs | Finite discrete states/actions and finite horizon; transition/reward specification, policy evaluation and optimization | Time-dependent policies and legal actions; no implicit infinite-horizon or continuous-state guarantee |
+| DEC-02 | Repeated/infinite-horizon planning | Assess discounted finite-state value iteration and policy iteration | Explicit convergence/error contracts; average-reward and stochastic-shortest-path problems need separate assumptions |
+| DEC-03 | Partial observability and information gathering | Observation models, belief updates and a bounded POMDP planning use case | Filtering supplies beliefs, not an optimal action policy; belief-space planning and approximate search require separate validation |
+| DEC-04 | Duration, constraints and risk | Assess semi-Markov durations, constrained decisions and risk-sensitive objectives against concrete requirements | Expected reward is not automatically risk control or a chance constraint |
+| DEC-05 | Large/continuous models and learned policies | Assess approximate planning, simulation-based search and reinforcement-learning interoperability after the finite baseline | Distinguish a known transition model from learning one; sample-based decisions do not inherit exact-policy guarantees |
+
+### DEC-01: bounded first milestone candidate
+
+Before implementation, audit the existing decision API and review primary
+finite-horizon dynamic-programming literature and maintained tools. Compare a thin
+Figaro adapter with explicit unrolling and an independent Bellman-recursion reference.
+Choose the smallest design that improves usability without concealing computational cost.
+
+The proposed contract should cover states/actions, an initial state or distribution,
+legal actions, action-dependent transitions, step/terminal rewards and a finite horizon.
+Specify reward timing and discounting explicitly, including whether reward depends
+on the current state, action and next state. Separate fixed-policy evaluation from
+optimization; provide time-indexed action lookup, expected return and reproducible
+policy rollouts. Document terminal/absorbing and unreachable states, empty legal-action
+sets, ties, invalid probabilities and explicit state/graph/work budgets. Restrict each
+decision to information available at that time; never expose future outcomes accidentally.
+Distinguish exact results, approximate inference and incomplete runs.
+
+Use a neutral small inventory-control or equipment-replacement example with a
+hand-checkable horizon and an independent tabular dynamic-programming oracle.
+Check values and policies (allowing genuine optimal ties), discounting, terminal rewards,
+action legality, transition normalization and information boundaries. Compare with
+a manually constructed Figaro decision model; measure state-space growth and resource
+cost rather than promise a general speedup. Run existing decision regressions and
+packaged-consumer examples before promotion. No new MDP controls or benchmarks have
+been executed for this wishlist addition.
+
+Implementation documentation must include an overview, quick start in at most three
+steps, public API parameters/returns/examples, and three patterns: evaluate a fixed
+policy, optimize a finite-horizon policy, and simulate a policy. Explain state explosion,
+reward conventions, inference limitations and the distinction between inference and
+planning. Cross-link decision APIs, transition models, RNG ownership and filtering
+for later partial observability. Temporal grammars and application-specific behavior
+models remain outside this library milestone.
+
+Promotion requires a separately approved bounded plan and independent validation.
+Recording DEC-02 through DEC-05 does not schedule their implementation.
 
 ## Broad families first
 

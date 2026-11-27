@@ -62,8 +62,25 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 | Common families, matrix/correlation priors | [DIST-01](#dist-01), [DIST-02](#dist-02), [DIST-03](#dist-03) |
 | Conditional copulas and observation semantics | [MOD-01](#mod-01), [MOD-02](#mod-02) |
 | JVM collection benchmarking and forked-worker completion validation | [ENG-01](#eng-01) |
+| Existing decision algorithms and proposed streamlined MDP support | [DEC-01](#dec-01) |
 
 ## Reference-to-code mappings
+
+<a id="dec-01"></a>
+
+### DEC-01: Decision-theoretic foundation and MDP wishlist
+
+**Source:** Charles River Analytics, [Figaro Tutorial](https://cra.com/wp-content/uploads/2021/05/Figaro_Tutorial.pdf), Chapter 7, especially sections 7.4–7.5 on single and multiple decisions. Legacy documentation describes backward induction and decision policies; its historical syntax is not a current Scala 3 API specification.
+
+**Role:** Existing implementation / candidate extension. Tutorial and source inspection establish decision-theoretic building blocks, not a dedicated MDP/POMDP toolkit. The proposed finite-horizon MDP facade and subsequent planning classes are wishlist items. A primary-literature and maintained-tool assessment of the chosen planning method is required before design or implementation; this entry is not that completed assessment.
+
+**Code:** [Decision.scala](../Figaro/src/main/scala/com/cra/figaro/library/decision/Decision.scala); [MultiDecisionAlgorithm.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/decision/MultiDecisionAlgorithm.scala); [DecisionVariableElimination.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/decision/DecisionVariableElimination.scala); [MultiDecision example](../FigaroExamples/src/main/scala/com/cra/figaro/example/MultiDecision.scala). These are existing foundations, not a new MDP implementation.
+
+**Validation:** [DecisionVETest](../Figaro/src/test/scala/com/cra/figaro/test/algorithm/decision/DecisionVETest.scala); [MultiDecisionVETest](../Figaro/src/test/scala/com/cra/figaro/test/algorithm/decision/MultiDecisionVETest.scala); [MultiDecisionTest](../Figaro/src/test/scala/com/cra/figaro/test/example/MultiDecisionTest.scala). Existing regression locations, not tests rerun for this entry. Independent finite-horizon value/policy controls and packaged-consumer validation remain proposed acceptance requirements.
+
+**Guide:** [USER GUIDE](USER_GUIDE.md).
+
+The proposed scope is recorded in the [decision-making and planning wishlist](../WISHLIST.md#decision-making-and-planning).
 
 <a id="rng-01"></a>
 

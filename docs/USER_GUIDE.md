@@ -150,6 +150,12 @@ For concurrent Monte Carlo, start with the opt-in [seeded parallel importance sa
 | `util` | Numeric, collection, and display helpers |
 | `FigaroExamples` / sbt `examples` | Runnable models depending on core; not a dependency for your application |
 
+Existing decision/utility APIs are building blocks for sequential decisions, not a
+dedicated MDP/POMDP toolkit. Streamlined finite-horizon MDP support and related
+planning extensions are [wishlist candidates](../WISHLIST.md#decision-making-and-planning),
+not shipped APIs. See [decision research provenance](RESEARCH_REFERENCES.md#dec-01)
+for the legacy tutorial and current source/test mapping.
+
 The root sbt project aggregates core and examples; publish `figaro`, not the root. See [JVM integration](../CONSUMER_BOUNDARY.md) for the library's dependency contract and release-readiness checklist.
 
 For the original learning path, use the [updated classic models](TUTORIAL.md) and
