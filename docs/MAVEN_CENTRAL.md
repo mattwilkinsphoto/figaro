@@ -5,9 +5,21 @@
 ### Importance evidence patches
 
 The [importance evidence correction](MIGRATION.md#importance-evidence-correction-742)
-is available in two GitHub releases. Central publication and Central-only
-verification are pending for both. The final source builds passed CI and
-packaged consumer checks using each release's Maven layout.
+is published and verified on Maven Central for **7.4.2** and **6.1.1**.
+Use the [consumer quick start](#consumer-quick-start). The JAR, sources,
+Scaladoc and POM for each version match the approved GitHub release byte for
+byte. Both Central-only suites check the actual loaded JAR and exercise the
+evidence correction with ordinary, tiny and zero weights.
+
+| Version | Signed staging | Publication and Central-only consumers | Deployment |
+| --- | --- | --- | --- |
+| [7.4.2](https://repo.maven.apache.org/maven2/io/github/mattwilkinsphoto/figaro_3/7.4.2/) | [Validated](https://github.com/mattwilkinsphoto/figaro/actions/runs/49170559998) | [Eight checks passed](https://github.com/mattwilkinsphoto/figaro/actions/runs/49170691882) | `80e00a18-5f54-4390-9f09-8bb301ee654c` |
+| [6.1.1](https://repo.maven.apache.org/maven2/io/github/mattwilkinsphoto/figaro_3/6.1.1/) | [Validated](https://github.com/mattwilkinsphoto/figaro/actions/runs/49173108963) | [Two checks passed](https://github.com/mattwilkinsphoto/figaro/actions/runs/49173234295) | `0b364df3-024d-4d8d-ae4e-f8b992f5dc42` |
+
+The 6.1.1 release also required [main publisher CI](https://github.com/mattwilkinsphoto/figaro/actions/runs/49170381119)
+in addition to the maintenance source run below.
+
+#### Optional GitHub bundles
 
 | Release | Source | Final CI | Bundle SHA-256 |
 | --- | --- | --- | --- |
@@ -27,10 +39,10 @@ packaged consumer checks using each release's Maven layout.
    ```
 
 The POM supplies the runtime dependency list. Keep Central enabled for those
-dependencies. Once your patch is verified on Central you can remove the local
-resolver and keep the same version.
+dependencies. If you previously used either bundle, you can remove the local
+resolver and keep the same version to resolve Figaro from Central.
 
-### Verified Central release 7.4.1
+### Historical 7.4.1 publication
 
 **Figaro 7.4.1 is published and verified on Maven Central.** This compatible patch
 corrects tied-quantile tail-ESS diagnostics; stopping and defaults are unchanged.
@@ -197,15 +209,14 @@ belong in the next version rather than silently changing released bytes.
 
 ## Consumer quick start
 
-This example uses 7.4.1. For corrected importance evidence, follow the
-[patch instructions](#importance-evidence-patches) above.
+For an application staying on the 6.x API, substitute `6.1.1` for `7.4.2`.
 
 1. Use JDK 17+ and Scala 3.9.0.
 2. Add to `build.sbt`:
 
    ```scala
    scalaVersion := "3.9.0"
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.4.1"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.4.2"
    ```
 
 3. Compile and run the application normally. No `publishLocal`, local Figaro

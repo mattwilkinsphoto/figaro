@@ -236,7 +236,8 @@ The proposed scope is recorded in the [decision-making and planning wishlist](..
 
 **Guide:** [INFERENCE INTEGRATION](INFERENCE_INTEGRATION.md); [INFERENCE INTEGRATION STATUS](INFERENCE_INTEGRATION_STATUS.md); [CAPABILITY EXPANSION](CAPABILITY_EXPANSION.md); [importance evidence correction](MIGRATION.md#importance-evidence-correction-742).
 
-The 7.4.2 [Importance](../Figaro/src/main/scala/com/cra/figaro/algorithm/sampling/Importance.scala)
+The [7.4.2 and 6.1.1](MAVEN_CENTRAL.md#importance-evidence-patches)
+[Importance](../Figaro/src/main/scala/com/cra/figaro/algorithm/sampling/Importance.scala)
 correction initializes and resets an empty log sum at negative infinity.
 [Deterministic controls](../Figaro/src/test/scala/com/cra/figaro/test/algorithm/sampling/ImportanceEvidenceTest.scala)
 cover restart, rejection counting and named evidence; the [packaged caller](../tools/acceptance-consumer/src/main/scala/ImportanceEvidenceConsumerCheck.scala)

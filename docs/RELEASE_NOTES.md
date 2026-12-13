@@ -2,7 +2,7 @@
 
 ## 7.4.2 and 6.1.1 — importance evidence correction
 
-The same correction ships in [both GitHub releases](MAVEN_CENTRAL.md#importance-evidence-patches).
+Both patches are [published and verified on Maven Central](MAVEN_CENTRAL.md#importance-evidence-patches).
 Use 6.1.1 for applications that need the 6.x API and 7.4.2 for 7.x applications.
 
 The previous `Importance.logProbEvidence` accumulator added a unit of weight
