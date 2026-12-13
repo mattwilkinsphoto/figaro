@@ -45,7 +45,7 @@ lazy val legalSettings = Seq(
 lazy val figaroSettings = Seq(
   organization := "io.github.mattwilkinsphoto",
   description := "Figaro: a language for probabilistic programming",
-  version := "7.4.1",
+  version := "7.4.2",
   scalaVersion := "3.9.0",
   crossScalaVersions := Seq("3.9.0"),
   crossPaths := true,
@@ -98,7 +98,8 @@ lazy val figaro = project
       "io.github.mattwilkinsphoto" %% "figaro" % "7.1.0",
       "io.github.mattwilkinsphoto" %% "figaro" % "7.2.0",
       "io.github.mattwilkinsphoto" %% "figaro" % "7.3.0",
-      "io.github.mattwilkinsphoto" %% "figaro" % "7.4.0"),
+      "io.github.mattwilkinsphoto" %% "figaro" % "7.4.0",
+      "io.github.mattwilkinsphoto" %% "figaro" % "7.4.1"),
     Test / fork := true,
     Test / javaOptions += "-Xmx6G",
     Compile / run / fork := true,
@@ -188,6 +189,23 @@ lazy val compatibility74 = project.in(file("tools/compatibility74"))
     Compile / unmanagedSources := Seq(
       file("tools/compatibility/src/main/scala/CompatibilityCheck.scala"),
       baseDirectory.value / "OldGuidedClient.scala"),
+    Compile / run / fork := true,
+    Compile / run / javaOptions += "-Xmx3G"
+  )
+
+lazy val compatibility741 = project.in(file("tools/compatibility741"))
+  .settings(
+    externalResolvers := Seq(Resolver.mavenCentral),
+    scalaVersion := "3.9.0",
+    publish / skip := true,
+    libraryDependencies ++= Seq(
+      "io.github.mattwilkinsphoto" %% "figaro" % "7.4.1",
+      ("ch.epfl.scala" %% "tasty-mima" % "1.4.1").exclude("ch.epfl.scala", "tasty-query_3"),
+      "ch.epfl.scala" %% "tasty-query" % "1.9.0"
+    ),
+    Compile / unmanagedSources := Seq(
+      file("tools/compatibility/src/main/scala/CompatibilityCheck.scala"),
+      file("tools/compatibility74/OldGuidedClient.scala")),
     Compile / run / fork := true,
     Compile / run / javaOptions += "-Xmx3G"
   )

@@ -40,7 +40,7 @@ abstract class Importance(universe: Universe, targets: Element[?]*)
   val lw = new LikelihoodWeighter(universe, new PermanentCache(universe))
 
   private var numRejections = 0
-  private var logSuccessWeight = 0.0
+  private var logSuccessWeight = Double.NegativeInfinity
   private var numSamples = 0
   def getSamples() = numSamples
 
@@ -50,7 +50,7 @@ abstract class Importance(universe: Universe, targets: Element[?]*)
   override protected def resetCounts(): Unit = {
     super.resetCounts()
     numRejections = 0
-    logSuccessWeight = 0.0
+    logSuccessWeight = Double.NegativeInfinity
     numSamples = 0
   }
 

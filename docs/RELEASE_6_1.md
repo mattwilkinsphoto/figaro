@@ -1,5 +1,9 @@
 # Figaro 6.1 release and acceptance
 
+**Correctness notice:** 6.1.0 is affected by the
+[importance evidence accumulator defect](MIGRATION.md#importance-evidence-correction-742).
+Review historical evidence estimates; the release record below is unchanged.
+
 ## Scope
 
 6.0 is the modernization baseline. **6.1.0** consolidates subsequent additive

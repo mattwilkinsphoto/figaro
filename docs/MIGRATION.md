@@ -1,5 +1,38 @@
 # Migrating to Scala 3 and sbt 2
 
+## Importance evidence correction (7.4.2)
+
+**Review prior work that used absolute or incremental evidence.** The problem
+was reproduced on the 6.0.0-modern.1 development snapshot, the published 6.1.0
+JAR and 7.4.1. The same accumulator is present in all intervening 7.x tags.
+The correction is included in 7.4.2. The [6.1 release](RELEASE_6_1.md)
+does not contain it. See [numerical provenance](RESEARCH_REFERENCES.md#inf-04).
+
+For a completed run let `A` be the number of attempts, **including rejections**,
+and `S` the sum of the weights (rejected attempts contribute zero). The previous
+`Importance.logProbEvidence` returned `log((S+1)/A)` instead of `log(S/A)`.
+Starting and resetting at log zero (negative infinity) removes the extra unit.
+For one direct observation of a fair coin, the old result was log(1.5) rather
+than log(0.5). With 10,000 attempts the additive error in ordinary space is
+0.0001, still material if the evidence itself is very small. A sample with zero
+total now yields negative infinity; it does not prove the model is impossible.
+
+Search for `logProbEvidence` and `probabilityOfEvidence` and check the receiver.
+Review these uses of `Importance`, inherited evidence queries on `DecisionImportance`,
+and the legacy parallel named-evidence query that calls worker samplers. Rerun
+affected evidence estimates, model comparisons, thresholds and downstream decisions
+with corrected code. An evidence ratio can be wrong in either direction; do not
+subtract a constant from a log score or ratio. If the baseline has zero weight,
+the conditional ratio is undefined. Direct `element.observe(value)` uses likelihood
+weighting where supported; a named `Observation` sets a condition and may retry.
+This change does not alter that procedure or eliminate Monte Carlo uncertainty.
+
+Posterior queries such as `algorithm.probability(target, true)` and
+`sampleJointPosterior` use separate totals. This defect alone does not warrant
+repeating posterior-only work, particle filtering or separate `ProbEvidenceSampler`
+calculations unless an affected evidence value fed into them. Preserve original
+outputs, version, model, data and seed when comparing reruns.
+
 ## Stock sbt 2.0.11 source-build update
 
 The source checkout and packaged-consumer example now pin stock sbt 2.0.11.

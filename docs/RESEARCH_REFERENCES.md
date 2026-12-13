@@ -234,7 +234,13 @@ The proposed scope is recorded in the [decision-making and planning wishlist](..
 
 **Validation:** [InferenceIntegrationRegressionTest](../Figaro/src/test/scala/com/cra/figaro/test/modernization/InferenceIntegrationRegressionTest.scala) includes analytic underflow/overflow controls, sequential/parallel evidence, explicit zero-weight behavior and legacy proposal compatibility. See the execution record for local/remote results and completed release gates.
 
-**Guide:** [INFERENCE INTEGRATION](INFERENCE_INTEGRATION.md); [INFERENCE INTEGRATION STATUS](INFERENCE_INTEGRATION_STATUS.md); [CAPABILITY EXPANSION](CAPABILITY_EXPANSION.md).
+**Guide:** [INFERENCE INTEGRATION](INFERENCE_INTEGRATION.md); [INFERENCE INTEGRATION STATUS](INFERENCE_INTEGRATION_STATUS.md); [CAPABILITY EXPANSION](CAPABILITY_EXPANSION.md); [importance evidence correction](MIGRATION.md#importance-evidence-correction-742).
+
+The 7.4.2 [Importance](../Figaro/src/main/scala/com/cra/figaro/algorithm/sampling/Importance.scala)
+correction initializes and resets an empty log sum at negative infinity.
+[Deterministic controls](../Figaro/src/test/scala/com/cra/figaro/test/algorithm/sampling/ImportanceEvidenceTest.scala)
+cover restart, rejection counting and named evidence; the [packaged caller](../tools/acceptance-consumer/src/main/scala/ImportanceEvidenceConsumerCheck.scala)
+also checks zero and tiny likelihoods. The log-sum algorithm itself is unchanged.
 
 Released in 7.1.0: [HasLogRandomnessProposal.scala](../Figaro/src/main/scala/com/cra/figaro/language/HasLogRandomnessProposal.scala)
 adds an explicit randomness-measure custom hook and ratio constructor. No third-party
