@@ -1,6 +1,16 @@
 # Modernization release notes
 
-## Current release: 7.4.1 — published and verified
+## 7.4.2 — importance evidence correction
+
+The previous `Importance.logProbEvidence` accumulator added a unit of weight
+at construction and after reset. This also affected incremental named evidence.
+Review [prior-work implications](MIGRATION.md#importance-evidence-correction-742)
+before reusing evidence scores, ratios or decisions derived from them.
+Posterior normalization, proposal and stopping rules, RNGs and defaults are unchanged.
+The packaged evidence regression checks ordinary, tiny and exactly zero weights.
+See the [publication record](MAVEN_CENTRAL.md) for availability.
+
+## 7.4.1 — published and verified
 
 Corrects tail-ESS quantile cutoffs when neighboring order statistics are identical.
 The earlier weighted interpolation could round one representable value below a

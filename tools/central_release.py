@@ -25,9 +25,9 @@ from zipfile import ZipFile
 from build_release_bundle import archive_bytes
 
 REPO = 'mattwilkinsphoto/figaro'
-VERSION = '7.4.1'
-REVISION = '2dd65ba20dfa96a165f3e93eb17126948484b3a6'
-RELEASE_SHA = '6c2d84a3fa8f3f404e0618aee0a4c06b0a65b5964b48e451b85289ea965cea41'
+VERSION = '7.4.2'
+REVISION = '97a311e0740073c35e3f3d3daf3f69482ce0bc46'
+RELEASE_SHA = '24ec2ca37452777536e35e6c78da2d857cc561d9fdd9bad42bc1f9635099ab5d'
 PREFIX = f'io/github/mattwilkinsphoto/figaro_3/{VERSION}/'
 PURL = f'pkg:maven/io.github.mattwilkinsphoto/figaro_3@{VERSION}'
 DEPLOYMENT_NAME = f'Figaro-{VERSION}-{RELEASE_SHA[:16]}'
