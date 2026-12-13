@@ -25,9 +25,15 @@ from zipfile import ZipFile
 from build_release_bundle import archive_bytes
 
 REPO = 'mattwilkinsphoto/figaro'
-VERSION = '7.4.2'
-REVISION = '97a311e0740073c35e3f3d3daf3f69482ce0bc46'
-RELEASE_SHA = '24ec2ca37452777536e35e6c78da2d857cc561d9fdd9bad42bc1f9635099ab5d'
+VERSION = os.environ.get('FIGARO_CENTRAL_VERSION', '7.4.2')
+if VERSION == '7.4.2':
+    REVISION = '97a311e0740073c35e3f3d3daf3f69482ce0bc46'
+    RELEASE_SHA = '24ec2ca37452777536e35e6c78da2d857cc561d9fdd9bad42bc1f9635099ab5d'
+elif VERSION == '6.1.1':
+    REVISION = '84bc2b1b03e6d1a9825ff7627032f14c8f43c4c7'
+    RELEASE_SHA = '83b873cea6ffa3e15916498af07a0fc5a670147e7d6c7895898496d152e44eb4'
+else:
+    raise ValueError('Unapproved Central release version')
 PREFIX = f'io/github/mattwilkinsphoto/figaro_3/{VERSION}/'
 PURL = f'pkg:maven/io.github.mattwilkinsphoto/figaro_3@{VERSION}'
 DEPLOYMENT_NAME = f'Figaro-{VERSION}-{RELEASE_SHA[:16]}'
@@ -181,6 +187,32 @@ def verify_central(payload):
     raise RuntimeError('Central propagation timeout; publication may already be complete')
 
 
+def require_push_ci(branch, revision):
+    if not re.fullmatch('[0-9a-f]{40}', revision):
+        raise ValueError('Missing or invalid CI commit')
+    runs = json.loads(command(['gh', 'run', 'list', '--repo', REPO, '--commit', revision,
+                               '--workflow', 'ci.yml', '--json', 'conclusion,headBranch,event,headSha']))
+    if not any(r['conclusion'] == 'success' and r['headBranch'] == branch
+               and r['event'] == 'push' and r['headSha'] == revision for r in runs):
+        raise RuntimeError(f'Missing successful {branch} push CI at {revision}')
+
+
+def require_release_ci():
+    if VERSION == '6.1.1':
+        # Only the publisher comes from main. Never execute maintenance code with secrets.
+        if (os.environ.get('GITHUB_REPOSITORY') != REPO
+                or os.environ.get('GITHUB_REF') != 'refs/heads/main'
+                or os.environ.get('GITHUB_EVENT_NAME') != 'workflow_dispatch'):
+            raise RuntimeError('Maintenance publication requires a main dispatch')
+        require_push_ci('release/6.1.x', REVISION)
+        require_push_ci('main', os.environ.get('GITHUB_SHA', ''))
+        tag = json.loads(command(['gh', 'api', f'repos/{REPO}/git/ref/tags/v{VERSION}']))
+        if tag['object']['type'] != 'commit' or tag['object']['sha'] != REVISION:
+            raise RuntimeError('Maintenance tag does not point at the approved commit')
+    else:
+        require_push_ci('main', REVISION)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('stage', 'publish', 'verify'))
@@ -195,10 +227,7 @@ def main():
     release = json.loads(command(['gh', 'api', f'repos/{REPO}/releases/tags/v{VERSION}']))
     if release['draft'] or release['prerelease']:
         raise RuntimeError('A final GitHub release is required')
-    runs = json.loads(command(['gh', 'run', 'list', '--repo', REPO, '--commit', REVISION,
-                              '--workflow', 'ci.yml', '--json', 'conclusion,headBranch,event']))
-    if not any(r['conclusion'] == 'success' and r['headBranch'] == 'main' and r['event'] == 'push' for r in runs):
-        raise RuntimeError('Missing successful main CI for approved release source')
+    require_release_ci()
     command(['gh', 'release', 'download', 'v'+VERSION, '--repo', REPO,
              '--pattern', f'figaro-{VERSION}-maven.zip', '--dir', str(output)])
     payload = approved_payload((output/f'figaro-{VERSION}-maven.zip').read_bytes())

@@ -12,6 +12,12 @@ on:
       - 'tools/*central*'
   workflow_dispatch:
     inputs:
+      version:
+        description: 'Approved release version'
+        type: choice
+        required: true
+        options: ['7.4.2', '6.1.1']
+        default: '7.4.2'
       action:
         description: 'Stage for validation, publish an approved deployment, or verify Central'
         type: choice
@@ -38,6 +44,9 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B tools/test_central_release.py
+      - run: python3 -B tools/test_central_release.py
+        env:
+          FIGARO_CENTRAL_VERSION: '6.1.1'
 
   release:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -51,6 +60,7 @@ jobs:
       - name: Validate signing and stage or publish the approved release
         env:
           GH_TOKEN: ${{ github.token }}
+          FIGARO_CENTRAL_VERSION: ${{ inputs.version }}
           RELEASE_ACTION: ${{ inputs.action }}
           DEPLOYMENT: ${{ inputs.deployment }}
           MAVEN_CENTRAL_USERNAME: ${{ inputs.action != 'verify' && secrets.MAVEN_CENTRAL_USERNAME || '' }}
@@ -76,7 +86,7 @@ jobs:
       - uses: sbt/setup-sbt@cee6d9f81dbca69db8dad7a6ef83ce99cbd539f7 # v1
         if: inputs.action != 'stage'
       - name: Resolve and run an independent consumer from Central only
-        if: inputs.action != 'stage'
+        if: inputs.action != 'stage' && inputs.version == '7.4.2'
         working-directory: tools/acceptance-consumer
         env:
           FIGARO_CENTRAL_ONLY: 'true'
@@ -95,4 +105,15 @@ jobs:
           sbt --server --batch "runMain FixedBudgetConsumerCheck"
           sbt --server --batch "runMain GuidedFixedBudgetConsumerCheck"
           sbt --server --batch "runMain DiagnosticConsumerCheck"
+          sbt --server --batch "runMain ImportanceEvidenceConsumerCheck"
+      - name: Resolve and test the 6.1.1 maintenance release from Central only
+        if: inputs.action != 'stage' && inputs.version == '6.1.1'
+        working-directory: tools/acceptance-consumer
+        env:
+          FIGARO_CENTRAL_ONLY: 'true'
+          FIGARO_VERSION: 6.1.1
+          FIGARO_EXPECTED_SHA256: 2f7ae98f3705992c41f0e12cc3371cb95431e154b2768aa9f7d8af38dd0d4a6f
+          JAVA_OPTS: -Xms256M -Xmx2G -Xss6M
+        run: |
+          sbt --server --batch "clean; update; runMain FigaroConsumerCheck"
           sbt --server --batch "runMain ImportanceEvidenceConsumerCheck"

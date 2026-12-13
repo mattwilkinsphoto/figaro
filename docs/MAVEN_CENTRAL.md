@@ -221,8 +221,9 @@ The manually dispatched **Maven Central release** workflow only releases from
 `main`. Pushes and pull requests run in-memory tooling tests without credentials;
 they do not stage or publish anything. Actions are pinned to commit hashes.
 
-1. Choose **stage**. The workflow checks successful main CI at the approved source
-   revision and the approved GitHub bundle SHA-256. It verifies the source record,
+1. Select **7.4.2** (default) or **6.1.1** and choose **stage**. Keep the same
+   version for every action on that deployment. The workflow checks the CI
+   requirements below and the approved GitHub bundle SHA-256. It verifies the source record,
    artifact hashes and POM metadata; signs and locally verifies all four artifacts;
    adds checksums; and uploads a `USER_MANAGED` deployment to Sonatype. It waits
    for `VALIDATED`, not publication. Save the public deployment UUID from the log
@@ -237,8 +238,21 @@ they do not stage or publish anything. Actions are pinned to commit hashes.
    exercises the integration checks. Choose **verify** to repeat these read-only
    availability and consumer checks later.
 
-The current release approval is deliberately pinned to 7.4.2 in
-`tools/central_release.py`. A new version requires reviewing and updating the
+### Source and publisher checks
+
+For **7.4.2**, a successful push CI run on `main` at the exact approved release
+commit remains mandatory. All eight Central-only consumer checks still run.
+
+For **6.1.1 only**, the publisher requires both a successful push CI run on
+`release/6.1.x` at the approved maintenance commit and a successful push CI run
+on `main` at the exact commit running the publisher. The lightweight tag
+`v6.1.1` must point to that maintenance commit. A manual test run or a successful
+development branch cannot substitute for either push. If the latest main CI
+is pending, wait for it to finish before dispatching. Signing stays on main.
+The maintenance consumer checks the 6.1 API and the evidence correction against
+the pinned JAR from Central. It does not exercise APIs added in 7.x.
+
+Both releases are pinned in `tools/central_release.py`. A new version requires reviewing and updating the
 version, source revision, bundle checksum and expected consumer hash together;
 an arbitrary tag or user-supplied download URL is not accepted.
 

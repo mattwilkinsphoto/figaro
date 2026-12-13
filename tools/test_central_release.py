@@ -31,9 +31,80 @@ def fixture(**changes):
 
 
 class CentralTests(unittest.TestCase):
+    def test_dispatch_and_consumers_are_isolated(self):
+        workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/maven-central.yml').read_text()
+        self.assertIn("github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'", workflow)
+        self.assertIn("options: ['7.4.2', '6.1.1']", workflow)
+        self.assertIn("FIGARO_CENTRAL_VERSION: ${{ inputs.version }}", workflow)
+        current, maintenance = workflow.split('      - name: Resolve and test the 6.1.1')
+        self.assertIn("if: inputs.action != 'stage' && inputs.version == '7.4.2'", current)
+        self.assertIn('FIGARO_VERSION: 7.4.2', current)
+        self.assertIn('FIGARO_EXPECTED_SHA256: 971e9c8591268efc65f4e64df0ddc52a671f3f24dcfcea91b44d8a93d57ad655', current)
+        self.assertEqual(current.count('runMain '), 8)
+        self.assertIn("if: inputs.action != 'stage' && inputs.version == '6.1.1'", maintenance)
+        self.assertIn("FIGARO_CENTRAL_ONLY: 'true'", maintenance)
+        self.assertIn('FIGARO_VERSION: 6.1.1', maintenance)
+        self.assertIn('FIGARO_EXPECTED_SHA256: 2f7ae98f3705992c41f0e12cc3371cb95431e154b2768aa9f7d8af38dd0d4a6f', maintenance)
+        self.assertIn('clean; update; runMain FigaroConsumerCheck', maintenance)
+        self.assertIn('runMain ImportanceEvidenceConsumerCheck', maintenance)
+        self.assertEqual(maintenance.count('runMain '), 2)
+
+    def test_release_pins_follow_version(self):
+        pins = {
+            '7.4.2': ('97a311e0740073c35e3f3d3daf3f69482ce0bc46',
+                      '24ec2ca37452777536e35e6c78da2d857cc561d9fdd9bad42bc1f9635099ab5d'),
+            '6.1.1': ('84bc2b1b03e6d1a9825ff7627032f14c8f43c4c7',
+                      '83b873cea6ffa3e15916498af07a0fc5a670147e7d6c7895898496d152e44eb4'),
+        }
+        self.assertEqual((central.REVISION, central.RELEASE_SHA), pins[central.VERSION])
+        self.assertIn('/'+central.VERSION+'/', central.PREFIX)
+
+    def test_current_release_still_requires_exact_main_source(self):
+        with patch.object(central, 'VERSION', '7.4.2'), patch.object(central, 'require_push_ci') as check:
+            central.require_release_ci()
+            check.assert_called_once_with('main', central.REVISION)
+
+    def test_maintenance_requires_both_successful_pushes_and_exact_tag(self):
+        publisher = 'd'*40
+        source = '84bc2b1b03e6d1a9825ff7627032f14c8f43c4c7'
+        env = dict(GITHUB_REF='refs/heads/main', GITHUB_REPOSITORY=central.REPO,
+                   GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_SHA=publisher)
+        runs = [dict(headBranch=branch, headSha=sha, event='push', conclusion='success')
+                for branch, sha in [('release/6.1.x', source), ('main', publisher)]]
+        tag = {'object': {'type': 'commit', 'sha': source}}
+        def query(args):
+            if args[1] == 'api':
+                self.assertEqual(args[2], f'repos/{central.REPO}/git/ref/tags/v6.1.1')
+                return json.dumps(tag)
+            self.assertEqual(args[args.index('--workflow')+1], 'ci.yml')
+            self.assertEqual(args[args.index('--repo')+1], central.REPO)
+            sha = args[args.index('--commit')+1]
+            return json.dumps([runs[[source, publisher].index(sha)]])
+        with patch.dict(central.os.environ, env), patch.object(central, 'VERSION', '6.1.1'), \
+                patch.object(central, 'REVISION', source), patch.object(central, 'command', side_effect=query) as cli:
+            central.require_release_ci()
+            self.assertEqual(cli.call_count, 3)
+            for run in runs:
+                for bad in (dict(headBranch='codex/test'), dict(headSha='0'*40),
+                            dict(event='workflow_dispatch'), dict(event='pull_request'),
+                            dict(conclusion='failure'), dict(conclusion=None)):
+                    with self.subTest(run=run.copy(), bad=bad), patch.dict(run, bad), self.assertRaises(RuntimeError):
+                        central.require_release_ci()
+            with patch.dict(tag['object'], sha=publisher), self.assertRaises(RuntimeError):
+                central.require_release_ci()
+            for bad in (dict(GITHUB_REF='refs/heads/release/6.1.x'), dict(GITHUB_REPOSITORY='other/repo'),
+                        dict(GITHUB_EVENT_NAME='push'), dict(GITHUB_SHA='')):
+                with patch.dict(central.os.environ, bad), self.assertRaises((ValueError, RuntimeError)):
+                    central.require_release_ci()
+
+    def test_empty_ci_history_refused(self):
+        with patch.object(central, 'command', return_value=b'[]'), self.assertRaises(RuntimeError):
+            central.require_push_ci('release/6.1.x', central.REVISION)
+
     def test_current_release_runs_all_eight_central_only_consumers(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/maven-central.yml').read_text()
-        self.assertIn('FIGARO_VERSION: ' + central.VERSION, workflow)
+        workflow = workflow.split('      - name: Resolve and test the 6.1.1')[0]
+        self.assertIn('FIGARO_VERSION: 7.4.2', workflow)
         for flag in ('FIGARO_CENTRAL_ONLY', 'FIGARO_CAPABILITY_CHECK', 'FIGARO_BUDGET_CHECK', 'FIGARO_FIXED_BUDGET_CHECK', 'FIGARO_GUIDED_FIXED_CHECK'):
             self.assertIn(flag + ": 'true'", workflow)
         self.assertIn('clean; update; runMain FigaroConsumerCheck', workflow)
