@@ -18,7 +18,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from check_acceptance_artifacts import LEGAL, validate
 
-VERSION = '6.1.0'
+VERSION = '6.1.1'
 PREFIX = f'maven/io/github/mattwilkinsphoto/figaro_3/{VERSION}/'
 
 
@@ -102,7 +102,7 @@ libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "{VERSION}"
 
 3. Run your usual compile and tests. No local Figaro source checkout is needed.
 
-These coordinates are not published to Maven Central. The bundled POM resolves
+This bundle is independent of Maven Central publication. The bundled POM resolves
 Scala and other runtime dependencies from normal repositories; network access or
 a populated dependency cache is required. Do not also add the supplemental fat
 JAR: it excludes the Scala runtime, is not executable, and can duplicate dependencies.

@@ -4,7 +4,7 @@ import Keys.*
 scalaVersion := "3.9.0"
 name := "figaro-acceptance-consumer"
 publish / skip := true
-libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "6.1.0"
+libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "6.1.1"
 // When testing the release bundle, exclude Ivy local so a cached publishLocal
 // cannot hide a broken Maven layout or POM.
 externalResolvers ~= { defaults =>

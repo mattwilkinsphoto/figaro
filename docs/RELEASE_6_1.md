@@ -1,5 +1,14 @@
 # Figaro 6.1 release and acceptance
 
+## 6.1.1 corrective release
+
+Use `"io.github.mattwilkinsphoto" %% "figaro" % "6.1.1"` for the
+[importance evidence correction](MIGRATION.md#importance-evidence-correction-611).
+Review affected absolute and incremental evidence from 6.1.0. The patch changes
+only the initial and reset log sum, without altering sampling, stopping or defaults.
+The release gates include deterministic restarts, rejection accounting and
+a hash-checked packaged caller. The following sections describe 6.1.0 historically.
+
 ## Scope
 
 6.0 is the modernization baseline. **6.1.0** consolidates subsequent additive
