@@ -5,8 +5,9 @@
 **Review prior work that used absolute or incremental evidence.** The problem
 was reproduced on the 6.0.0-modern.1 development snapshot, the published 6.1.0
 JAR and 7.4.1. The same accumulator is present in all intervening 7.x tags.
-The correction is included in 7.4.2. The [6.1 release](RELEASE_6_1.md)
-does not contain it. See [numerical provenance](RESEARCH_REFERENCES.md#inf-04).
+The correction is included in [7.4.2 and 6.1.1](MAVEN_CENTRAL.md#importance-evidence-patches).
+Users of [6.1.0](RELEASE_6_1.md) can upgrade within the same release line.
+See [numerical provenance](RESEARCH_REFERENCES.md#inf-04).
 
 For a completed run let `A` be the number of attempts, **including rejections**,
 and `S` the sum of the weights (rejected attempts contribute zero). The previous

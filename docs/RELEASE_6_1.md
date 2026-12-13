@@ -2,7 +2,8 @@
 
 **Correctness notice:** 6.1.0 is affected by the
 [importance evidence accumulator defect](MIGRATION.md#importance-evidence-correction-742).
-Review historical evidence estimates; the release record below is unchanged.
+Upgrade to [6.1.1](MAVEN_CENTRAL.md#importance-evidence-patches) and review
+historical evidence estimates. The record below describes the original 6.1.0.
 
 ## Scope
 

@@ -2,6 +2,36 @@
 
 ## Overview and current status
 
+### Importance evidence patches
+
+The [importance evidence correction](MIGRATION.md#importance-evidence-correction-742)
+is available in two GitHub releases. Central publication and Central-only
+verification are pending for both. The final source builds passed CI and
+packaged consumer checks using each release's Maven layout.
+
+| Release | Source | Final CI | Bundle SHA-256 |
+| --- | --- | --- | --- |
+| [7.4.2](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.4.2) | `97a311e0` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/49155763299) | `24ec2ca37452777536e35e6c78da2d857cc561d9fdd9bad42bc1f9635099ab5d` |
+| [6.1.1](https://github.com/mattwilkinsphoto/figaro/releases/tag/v6.1.1) | `84bc2b1b` | [release/6.1.x](https://github.com/mattwilkinsphoto/figaro/actions/runs/49155449470) | `83b873cea6ffa3e15916498af07a0fc5a670147e7d6c7895898496d152e44eb4` |
+
+1. Download the Maven ZIP for your release line. Compare its SHA-256 with
+   the table above using `sha256sum` or PowerShell's `Get-FileHash`.
+2. Extract it and point `FIGARO_RELEASE_MAVEN_ROOT` at the extracted
+   `maven` directory containing `io`.
+3. In `build.sbt`, replace the old dependency with the following settings.
+   Choose `6.1.1` instead of `7.4.2` for the 6.x line.
+
+   ```scala
+   resolvers += "figaro-release" at file(sys.env("FIGARO_RELEASE_MAVEN_ROOT")).toURI.toString
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.4.2"
+   ```
+
+The POM supplies the runtime dependency list. Keep Central enabled for those
+dependencies. Once your patch is verified on Central you can remove the local
+resolver and keep the same version.
+
+### Verified Central release 7.4.1
+
 **Figaro 7.4.1 is published and verified on Maven Central.** This compatible patch
 corrects tied-quantile tail-ESS diagnostics; stopping and defaults are unchanged.
 All four public payloads match the approved bundle and all seven Central-only
@@ -166,6 +196,9 @@ POM preserves the original contributor metadata. Maintainer metadata improvement
 belong in the next version rather than silently changing released bytes.
 
 ## Consumer quick start
+
+This example uses 7.4.1. For corrected importance evidence, follow the
+[patch instructions](#importance-evidence-patches) above.
 
 1. Use JDK 17+ and Scala 3.9.0.
 2. Add to `build.sbt`:

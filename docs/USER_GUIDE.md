@@ -8,6 +8,10 @@ Use it to diagnose hidden causes, estimate risks, reason about evolving state, o
 
 This guide targets Scala 3.9.0 / stock sbt 2.0.11 / JDK 17 and published Figaro 7.4.1. Earlier release artifacts remain unchanged. For a first run in three steps, use the [root quick start](../README.md#quick-start-three-steps).
 
+**Importance sampling users** should install [7.4.2 or the 6.1.1 backport](MAVEN_CENTRAL.md#importance-evidence-patches)
+before computing absolute or incremental evidence. The Central example below
+uses 7.4.1, which still includes an extra unit of weight in that calculation.
+
 ## The mental model
 
 | Concept | Meaning | Example |

@@ -2,7 +2,13 @@
 
 Figaro lets you describe uncertain quantities, their relationships, and observed evidence as Scala objects. Its inference algorithms answer questions such as “given this observation, how likely is that explanation?” You supply a model without implementing an inference engine yourself.
 
-The source checkout uses **Scala 3.9.0 LTS, stock sbt 2.0.11, and JDK 17**. It keeps the `com.cra.figaro` packages but is a new Scala 3 artifact, not a binary-compatible replacement for `figaro_2.13`. The published library is **7.4.1**; see its [verified release record](docs/RELEASE_7_4_1_STATUS.md) and the [source-build tooling update](docs/MIGRATION.md#stock-sbt-2011-source-build-update).
+The source checkout uses **Scala 3.9.0 LTS, stock sbt 2.0.11, and JDK 17**. It keeps the `com.cra.figaro` packages but is a new Scala 3 artifact, not a binary-compatible replacement for `figaro_2.13`. See the [source-build tooling update](docs/MIGRATION.md#stock-sbt-2011-source-build-update).
+
+**Corrected importance evidence is available in 7.4.2 and 6.1.1.** Use the
+[verified GitHub bundles](docs/MAVEN_CENTRAL.md#importance-evidence-patches)
+for these versions while Central publication is pending. If you used
+`Importance.logProbEvidence` or incremental named evidence, read the
+[rerun guidance](docs/MIGRATION.md#importance-evidence-correction-742).
 
 ## Quick start: three steps
 
@@ -79,7 +85,8 @@ The latest capability expansion includes [event-weighted mixtures](docs/WEIGHTED
 [extended distribution constructions](docs/EXTENDED_CONSTRUCTIONS.md), with
 [complete cost comparisons and limitations](docs/CAPABILITY_EXPANSION_ACCEPTANCE.md).
 
-In your Scala application's `build.sbt`:
+The following Central example uses 7.4.1, which still has the evidence defect.
+For affected applications, use the [patched installation](docs/MAVEN_CENTRAL.md#importance-evidence-patches).
 
 ```scala
 scalaVersion := "3.9.0"

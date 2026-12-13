@@ -1,6 +1,9 @@
 # Modernization release notes
 
-## 7.4.2 — importance evidence correction
+## 7.4.2 and 6.1.1 — importance evidence correction
+
+The same correction ships in [both GitHub releases](MAVEN_CENTRAL.md#importance-evidence-patches).
+Use 6.1.1 for applications that need the 6.x API and 7.4.2 for 7.x applications.
 
 The previous `Importance.logProbEvidence` accumulator added a unit of weight
 at construction and after reset. This also affected incremental named evidence.

@@ -5,9 +5,11 @@ contains optional candidates; [roadmap history](docs/ROADMAP_HISTORY.md) preserv
 the completed milestones and their original evidence. Historical priorities are
 not an active queue.
 
-## Current baseline: use 7.4.1
+## Current baseline
 
-**Figaro 7.4.1 is the adoption baseline and is published on Maven Central.**
+**Figaro 7.4.2 and the 6.1.1 maintenance backport correct importance evidence.**
+Check [availability and installation](docs/MAVEN_CENTRAL.md#importance-evidence-patches)
+and [which results to rerun](docs/MIGRATION.md#importance-evidence-correction-742).
 The Java 17 / Scala 3 / sbt 2 modernization and approved core performance,
 distribution and modeling milestones are integrated. See the
 [release scope](docs/INFERENCE_INTEGRATION.md), [installation and publication](docs/MAVEN_CENTRAL.md),
