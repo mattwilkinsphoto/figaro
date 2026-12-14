@@ -1,7 +1,7 @@
 # FISST foundation: bounded plan review
 
-Reviewed 2026-12-11. **2026-12-13 update: Stage 1 passed locally on repaired code;
-runtime work on hold.** See the [frozen validation record](FISST_VALIDATION_V1.md).
+Reviewed 2026-12-11. **2026-12-14 update: Stage 1 closed and the Stage 2 branch candidate
+passed [qualification and confirmation](FISST_STAGE2_RESULTS.md). Stage 3 remains on hold.** See the [frozen validation record](FISST_VALIDATION_V1.md).
 The original recommendations below are retained as the pre-execution review.
 
 Provenance: [RFS-01](RESEARCH_REFERENCES.md#rfs-01),

@@ -73,11 +73,11 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 
 **Source:** Ristic, B.-T. Vo, B.-N. Vo and Farina, *A Tutorial on Bernoulli Filters: Theory, Implementation and Applications*, IEEE TSP 61(13), 3406–3430 (2013), [author manuscript](https://ba-ngu.vo-au.com/vo/RVVF_Bernoulli_TSP13.pdf), Section II-B; B.-T. Vo and B.-N. Vo, *Labeled Random Finite Sets and Multi-Object Conjugate Priors*, IEEE TSP 61(13), 3460–3475 (2013), [author manuscript](https://ba-ngu.vo-au.com/vo/VV_Conjugate_TSP13.pdf), selected Sections II–III. Selected full-text sections inspected 2026-12-10.
 
-**Role:** Definition / unimplemented candidate. Set-reference-measure conventions, Bernoulli/Poisson/IID-cluster foundations and labeled/unlabeled distinctions. The proposed package, budgets, collision refusal and staged qualification are Figaro engineering recommendations, not implemented capabilities or transferred theoretical guarantees.
+**Role:** Definition and Stage 2 implementation. Set-reference-measure conventions, Bernoulli/Poisson/IID-cluster foundations and labeled/unlabeled distinctions. The budgets and collision rules are Figaro engineering choices.
 
-**Code:** Existing integration candidates: [VariableSizeArray.scala](../Figaro/src/main/scala/com/cra/figaro/library/collection/VariableSizeArray.scala), [HasLogDensity.scala](../Figaro/src/main/scala/com/cra/figaro/language/HasLogDensity.scala), [LikelihoodWeighter.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/sampling/LikelihoodWeighter.scala). No FISST implementation was added.
+**Code:** [FiniteSets.scala](../Figaro/src/main/scala/com/cra/figaro/library/rfs/FiniteSets.scala), [VariableSizeArray.scala](../Figaro/src/main/scala/com/cra/figaro/library/collection/VariableSizeArray.scala), [HasLogDensity.scala](../Figaro/src/main/scala/com/cra/figaro/language/HasLogDensity.scala), [LikelihoodWeighter.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/sampling/LikelihoodWeighter.scala).
 
-**Validation:** Test-only [finite and continuous controls](../tools/test_fisst_stage1.py) and [Scala probes](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstBoundaryTest.scala). The 7.4.1 public importance evidence check failed; the [INF-04](#inf-04) repair passed the unchanged local controls. No FISST runtime qualification.
+**Validation:** Test-only [finite and continuous controls](../tools/test_fisst_stage1.py) and [Scala probes](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstBoundaryTest.scala). The 7.4.1 public importance evidence check failed; the [INF-04](#inf-04) repair passed the unchanged local controls. See the [Stage 2 checks](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstStage2Test.scala).
 
 **Guide:** [FISST feasibility assessment](FINITE_SET_STATISTICS_RESEARCH.md); [bounded-plan review](FINITE_SET_STATISTICS_PLAN.md); [user-guide capability boundary](USER_GUIDE.md); [frozen protocol](FISST_VALIDATION_V1.md).
 
@@ -101,9 +101,9 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 
 **Source:** [Stone Soup GM-PHD tutorial](https://stonesoup.readthedocs.io/en/latest/auto_tutorials/filters/GMPHDTutorial.html), [point-process updater](https://github.com/dstl/Stone-Soup/blob/5dcfe81936c2f047db0732a11315ee663ecec9a8/stonesoup/updater/pointprocess.py) lines 1–175, MIT license and repository metadata; [García-Fernández MTT](https://github.com/Agarciafernandez/MTT/tree/cc5c6df0e9343dc1345d91ed6ab95f01db4d1821), README and BSD-2-Clause license. Inspected 2026-12-10. Heads: Stone Soup 5dcfe81936c2f047db0732a11315ee663ecec9a8; MTT cc5c6df0e9343dc1345d91ed6ab95f01db4d1821. Apache Commons Math 3.6.1 [PoissonDistribution documentation](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/distribution/PoissonDistribution.html), RNG constructor, zero-rate restriction and CDF iteration setting inspected 2026-12-11.
 
-**Role:** Stone Soup/MTT are external comparator candidates, not adopted dependencies or copied code. Stone Soup's inspected ordinary-space scoring/zero-weight flooring limits its use as a numerical oracle. MTT algorithm internals and third-party assignment routines still require review before reuse. Existing Commons Math is the proposed count-sampling backend; no new dependency or FISST backend has been added.
+**Role:** Stone Soup/MTT are external comparator candidates, not adopted dependencies or copied code. Stone Soup's inspected ordinary-space scoring/zero-weight flooring limits its use as a numerical oracle. MTT algorithm internals and third-party assignment routines still require review before reuse. Stage 2 uses the existing Commons Math dependency for Poisson counts.
 
-**Code:** No FISST integration implemented. Existing boundaries inspected: [detached filtering](../Figaro/src/main/scala/com/cra/figaro/algorithm/filtering/FixedBudgetParticleFilter.scala), [Poisson.scala](../Figaro/src/main/scala/com/cra/figaro/library/atomic/discrete/Poisson.scala), [LegacyCountRandom.scala](../Figaro/src/main/scala/com/cra/figaro/library/atomic/discrete/LegacyCountRandom.scala). The legacy adapter uses the ambient RNG; a new detached-law adapter must preserve caller ownership. No Python/MATLAB bridge has been added.
+**Code:** [Detached count adapter](../Figaro/src/main/scala/com/cra/figaro/library/rfs/FiniteSets.scala). Existing boundaries inspected: [detached filtering](../Figaro/src/main/scala/com/cra/figaro/algorithm/filtering/FixedBudgetParticleFilter.scala), [Poisson.scala](../Figaro/src/main/scala/com/cra/figaro/library/atomic/discrete/Poisson.scala), [LegacyCountRandom.scala](../Figaro/src/main/scala/com/cra/figaro/library/atomic/discrete/LegacyCountRandom.scala). The legacy adapter uses the ambient RNG; the detached law uses the caller’s RNG. No Python/MATLAB bridge has been added.
 
 **Validation:** Neither external toolkit was installed or executed. [Test-only Commons Math probes](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstBoundaryTest.scala) exercised explicit RNG ownership, zero-rate bypass and resource refusal, not full distribution calibration.
 
@@ -117,11 +117,11 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 
 **Role:** Independent fixed-budget design. The bounded normalized-likelihood variance calculation, fixture-specific envelopes and multiplicity allocation are Figaro test design, not a stopping rule.
 
-**Code:** [ProtocolTests and schedule](../tools/test_fisst_stage1.py), test-only; no production implementation.
+**Code:** [ProtocolTests and schedule](../tools/test_fisst_stage1.py), [offline driver](../tools/run_fisst_stage2.py), [Scala study](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstStudy.scala).
 
-**Validation:** Checked analytic peak bounds, fixed-budget inequalities and seed uniqueness. No candidate streams sampled; no empirical coverage or timing claim.
+**Validation:** Checked analytic peak bounds, fixed-budget inequalities and seed uniqueness. [Independent checks](../tools/fisst_stage2_oracle.py) passed on both Stage 2 panels. No Stage 3 streams used.
 
-**Guide:** [Frozen FISST validation](FISST_VALIDATION_V1.md).
+**Guide:** [Frozen FISST validation](FISST_VALIDATION_V1.md), [Stage 2 results](FISST_STAGE2_RESULTS.md).
 
 <a id="dec-01"></a>
 

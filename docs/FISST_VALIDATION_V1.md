@@ -1,6 +1,8 @@
 # FISST-S1-v1: frozen foundation validation
 
 **Current status:** [Stage 1 closed on 7.4.2](#stage-1-closeout-on-742).
+[Stage 2 results](FISST_STAGE2_RESULTS.md) cover forward and chain only.
+The original pre-implementation protocol below is retained for comparison.
 
 Frozen 2026-12-12, before runtime implementation. **Initial result: hold.** The independent
 references agree, but the released importance evidence accessor fails the constant
