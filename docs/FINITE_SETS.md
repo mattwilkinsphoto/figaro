@@ -153,7 +153,8 @@ PoissonSet(2, xy).logDensity(PointSet(2, Vector.empty)) // -2
   A failed operation can leave a partially updated graph. Discard that graph.
 - An empty **population** means nothing exists. Missing evidence means do not
   call `observe`. An empty set of **detections** can also reflect missed objects.
-  No noisy observation helper or tracker is available here. Do not encode a
+  Use the [bounded scan likelihood](FINITE_SET_OBSERVATIONS.md) for noisy observations.
+  Do not encode a
   partial record as a complete population. Use static importance for these
   examples. MH, exact continuous enumeration, multi-chain cloning and dynamic
   filters are outside this qualification.

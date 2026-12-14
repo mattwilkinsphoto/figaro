@@ -2,6 +2,7 @@
 
 **Current status:** [Stage 1 closed on 7.4.2](#stage-1-closeout-on-742).
 [Stage 2 results](FISST_STAGE2_RESULTS.md) cover forward and chain only.
+[Stage 3 results](FISST_STAGE3_RESULTS.md) cover bounded noisy scans on the same protocol.
 The original pre-implementation protocol below is retained for comparison.
 
 Frozen 2026-12-12, before runtime implementation. **Initial result: hold.** The independent

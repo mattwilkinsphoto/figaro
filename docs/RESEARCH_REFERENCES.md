@@ -87,13 +87,13 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 
 **Source:** Vo and Ma, *The Gaussian Mixture Probability Hypothesis Density Filter*, IEEE TSP 54(11), 4091–4104 (2006), [author manuscript](https://ba-ngu.vo-au.com/vo/VM_GMPHD_SP06.pdf), introduction and assumptions A.1–A.3. García-Fernández, Williams, Granström and Svensson, *Poisson Multi-Bernoulli Mixture Filter: Direct Derivation and Implementation*, IEEE TAES 54(4), 1883–1901 (2018), [v4 full text](https://arxiv.org/html/1703.04264v4), selected Sections I–III/V. Vo, Vo, Nguyen and Shim, *An Overview of Multi-Object Estimation via Labeled Random Finite Set* (2024), [v1 full text](https://arxiv.org/html/2409.18531v1), I-B/V-D/E. Rahmathullah, García-Fernández and Svensson, *Generalized Optimal Sub-Pattern Assignment Metric*, FUSION (2017), [v3 full text](https://arxiv.org/html/1601.05585v3), Section II. Selected sections inspected 2026-12-10; not all proofs or cited extensions reviewed.
 
-**Role:** Research-only algorithm selection and proposed validation metrics. Distinguishes intensity approximation, association hypotheses, labels and trajectories. No PHD/CPHD, PMBM, GLMB, LMB or GOSPA implementation is claimed. The bounded standard-point observation model is a candidate with explicit assumptions, not support for arbitrary observation sets.
+**Role:** Point measurement likelihood and research-only filtering candidates. Distinguishes intensity approximation, association hypotheses, labels and trajectories. No PHD/CPHD, PMBM, GLMB, LMB or GOSPA implementation is claimed. The branch implements only the bounded standard-point observation model.
 
-**Code:** Existing generic interfaces: [FixedBudgetParticleFilter.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/filtering/FixedBudgetParticleFilter.scala), [WeightedParticleProposal.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/filtering/WeightedParticleProposal.scala), [Element.scala](../Figaro/src/main/scala/com/cra/figaro/language/Element.scala). Source inspection shows possible boundaries, not qualified RFS filtering support.
+**Code:** [Stage 3 likelihood](../Figaro/src/main/scala/com/cra/figaro/library/rfs/DetectionModel.scala) and [fixed root](../Figaro/src/main/scala/com/cra/figaro/library/rfs/FiniteSets.scala). Existing generic interfaces: [FixedBudgetParticleFilter.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/filtering/FixedBudgetParticleFilter.scala), [WeightedParticleProposal.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/filtering/WeightedParticleProposal.scala), [Element.scala](../Figaro/src/main/scala/com/cra/figaro/language/Element.scala). Source inspection shows possible boundaries, not qualified RFS filtering support.
 
-**Validation:** Equations (5)–(6) motivate the division-free [test-only association and posterior controls](../tools/test_fisst_stage1.py). Independent enumeration and integrated references ran; no candidate calibration or filter comparison. GOSPA measures estimate error and cannot substitute for posterior validation.
+**Validation:** Equations (5)–(6) motivate the division-free [test-only association and posterior controls](../tools/test_fisst_stage1.py). [Stage 3 tests](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstStage3Test.scala) and [independent reference checks](../tools/fisst_stage3_oracle.py) cover exhaustive likelihoods and static count posteriors. No filter comparison. GOSPA measures estimate error and cannot substitute for posterior validation.
 
-**Guide:** [FISST feasibility assessment](FINITE_SET_STATISTICS_RESEARCH.md); [bounded-plan review](FINITE_SET_STATISTICS_PLAN.md); [frozen protocol](FISST_VALIDATION_V1.md).
+**Guide:** [FISST feasibility assessment](FINITE_SET_STATISTICS_RESEARCH.md), [bounded plan](FINITE_SET_STATISTICS_PLAN.md), [protocol](FISST_VALIDATION_V1.md), [noisy observations](FINITE_SET_OBSERVATIONS.md), [Stage 3 results](FISST_STAGE3_RESULTS.md).
 
 <a id="rfs-03"></a>
 
@@ -119,9 +119,9 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 
 **Code:** [ProtocolTests and schedule](../tools/test_fisst_stage1.py), [offline driver](../tools/run_fisst_stage2.py), [Scala study](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstStudy.scala).
 
-**Validation:** Checked analytic peak bounds, fixed-budget inequalities and seed uniqueness. [Independent checks](../tools/fisst_stage2_oracle.py) passed on both Stage 2 panels. No Stage 3 streams used.
+**Validation:** Checked analytic peak bounds, fixed-budget inequalities and seed uniqueness. [Independent checks](../tools/fisst_stage2_oracle.py) passed on both Stage 2 panels. The [scan driver](../tools/run_fisst_stage3.py) and [manual comparison](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstScanStudy.scala) passed both Stage 3 panels.
 
-**Guide:** [Frozen FISST validation](FISST_VALIDATION_V1.md), [Stage 2 results](FISST_STAGE2_RESULTS.md).
+**Guide:** [Frozen FISST validation](FISST_VALIDATION_V1.md), [Stage 2 results](FISST_STAGE2_RESULTS.md), [Stage 3 results](FISST_STAGE3_RESULTS.md).
 
 <a id="dec-01"></a>
 
