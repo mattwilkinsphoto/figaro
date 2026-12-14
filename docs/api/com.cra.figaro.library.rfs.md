@@ -29,6 +29,78 @@ Invocation template:
 com.cra.figaro.library.rfs.BernoulliSet.apply(existence, spatial)
 ```
 
+## `` com.cra.figaro.library.rfs.DetectionModel.apply ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/DetectionModel$.html#apply-c49)
+
+```scala
+def apply(pD: Double, noise: Spatial, rate: Double, clutter: Spatial): DetectionModel
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters, list 1: `` pD: Double ``; `` noise: Spatial ``; `` rate: Double ``; `` clutter: Spatial ``.
+
+Returns: `` DetectionModel ``.
+
+Source contract/attributes: Value parameters clutter normalized Gaussian location law of each spurious point noise zero-mean scalar or bivariate Gaussian measurement error pD detection probability in [0,1] for each object rate Poisson mean clutter count in [0,64] Attributes Returns immutable observation model for matching dimensions
+
+Invocation template:
+
+```scala
+com.cra.figaro.library.rfs.DetectionModel.apply(pD, noise, rate, clutter)
+```
+
+## `` com.cra.figaro.library.rfs.DetectionModel.attach ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/DetectionModel.html#attach-e65)
+
+```scala
+def attach(root: Population, observed: PointSet, work: Work): Unit
+```
+
+Attach one log constraint to a bounded, unobserved fixed-law root.
+
+Type parameters: none.
+
+Parameters, list 1: `` root: Population ``; `` observed: PointSet ``; `` work: Work ``.
+
+Returns: `` Unit ``.
+
+Source contract/attributes: Attach one log constraint to a bounded, unobserved fixed-law root. Value parameters observed measurement set from a completed scan root Bernoulli or finite IID population in the owning graph work budget renewed for every sample Attributes Returns Unit. The population remains latent.
+
+Invocation template:
+
+```scala
+receiver.attach(root, observed, work)
+```
+
+## `` com.cra.figaro.library.rfs.DetectionModel.score ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/DetectionModel.html#score-fffffba3)
+
+```scala
+def score(objects: PointSet, observed: PointSet, work: Work): Score
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters, list 1: `` objects: PointSet ``; `` observed: PointSet ``; `` work: Work ``.
+
+Returns: `` Score ``.
+
+Source contract/attributes: Value parameters objects complete hypothesized population observed complete measurement set, possibly empty work explicit per-score visit limit and cancellation test Attributes Returns full log likelihood and counters, with no partial result on failure
+
+Invocation template:
+
+```scala
+receiver.score(objects, observed, work)
+```
+
 ## `` com.cra.figaro.library.rfs.IidCluster.apply ``
 
 [Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/IidCluster$.html#apply-19b)
@@ -341,6 +413,30 @@ Invocation template:
 
 ```scala
 receiver.nextRandomness(old)
+```
+
+## `` com.cra.figaro.library.rfs.Population.observe ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/Population.html#observe-fffff50b)
+
+```scala
+override def observe(observation: PointSet): Unit
+```
+
+Condition the element by observing a particular value. Propagates the effect to dependent elements and ensures that no other value for the element can be generated.
+
+Type parameters: none.
+
+Parameters, list 1: `` observation: PointSet ``.
+
+Returns: `` Unit ``.
+
+Source contract/attributes: Condition the element by observing a particular value. Propagates the effect to dependent elements and ensures that no other value for the element can be generated. Attributes Definition Classes Element
+
+Invocation template:
+
+```scala
+receiver.observe(observation)
 ```
 
 ## `` com.cra.figaro.library.rfs.Population.!== ``
@@ -1001,30 +1097,6 @@ Invocation template:
 receiver.map[U](fn)(using name, collection)
 ```
 
-## `` com.cra.figaro.library.rfs.Population.observe ``
-
-[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/Population.html#observe-fffff71f)
-
-```scala
-def observe(observation: Value): Unit
-```
-
-Condition the element by observing a particular value. Propagates the effect to dependent elements and ensures that no other value for the element can be generated.
-
-Type parameters: none.
-
-Parameters, list 1: `` observation: Value ``.
-
-Returns: `` Unit ``.
-
-Source contract/attributes: Condition the element by observing a particular value. Propagates the effect to dependent elements and ensures that no other value for the element can be generated. Attributes Inherited from: Element
-
-Invocation template:
-
-```scala
-receiver.observe(observation)
-```
-
 ## `` com.cra.figaro.library.rfs.Population.pragmas ``
 
 [Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/Population.html#pragmas-0)
@@ -1361,6 +1433,54 @@ Invocation template:
 receiver.unset()
 ```
 
+## `` com.cra.figaro.library.rfs.Score.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/Score.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.rfs.Score.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/Score.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
 ## `` com.cra.figaro.library.rfs.SetLaw.expectedCount ``
 
 [Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/SetLaw.html#expectedCount-0)
@@ -1479,4 +1599,52 @@ Invocation template:
 
 ```scala
 receiver.sample(rng, limits)
+```
+
+## `` com.cra.figaro.library.rfs.Work.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/Work.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.rfs.Work.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/rfs/Work.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
 ```

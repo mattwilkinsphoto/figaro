@@ -237,9 +237,13 @@ object PoissonSet {
 /** Fixed-law population element for simulation and static importance.
   * An observation specifies the entire population exactly. MH is unsupported.
   */
-final class Population private (law: SetLaw, limits: Limits, name: Name[PointSet], owner: ElementCollection)
+final class Population private (private[rfs] val law: SetLaw, limits: Limits, name: Name[PointSet], owner: ElementCollection)
     extends Element[PointSet](name, owner) with Atomic[PointSet] with HasLogDensity[PointSet] {
   type Randomness = PointSet
+  override def observe(observation: PointSet): Unit = {
+    require(!DetectionModel.attached(this), "remove noisy evidence before direct observation")
+    super.observe(observation)
+  }
   def generateRandomness(): PointSet = law.sample(com.cra.figaro.util.random, limits)
   def generateValue(value: PointSet): PointSet = value
   def logDensity(value: PointSet): Double = law.logDensity(value)

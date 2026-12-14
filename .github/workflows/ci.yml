@@ -73,6 +73,7 @@ jobs:
           python3 -B tools/test_stock_linux.py
           python3 -B tools/test_fisst_stage1.py
           python3 -B tools/test_fisst_stage2.py
+          python3 -B tools/test_fisst_stage3.py
 
   release-packaging-preflight:
     # Catch publication/layout failures independently of the longer inference gate.
@@ -217,7 +218,7 @@ jobs:
         run: sbt --server --batch "compatibility74 / runMain CompatibilityCheck target/out/jvm/scala-3.9.0/figaro/figaro_3-$FIGARO_VERSION.jar 7.4.0"
 
       - name: Check frozen FISST engine boundaries
-        run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.modernization.FisstBoundaryTest com.cra.figaro.test.modernization.FisstStage2Test"
+        run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.modernization.FisstBoundaryTest com.cra.figaro.test.modernization.FisstStage2Test com.cra.figaro.test.modernization.FisstStage3Test"
 
       - name: Check importance evidence accounting
         run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.algorithm.sampling.ImportanceEvidenceTest"
