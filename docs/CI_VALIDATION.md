@@ -3,7 +3,7 @@
 Status: stock sbt 2.0.11 is integrated into `main` after full CI and
 packaged-consumer acceptance at implementation commit `c04ff1b8` and final branch
 commit `38674a64`. The local repair is retired from active workflows. Figaro 7.4.0
-remains the published release; its historical validation and advisory timing
+was the release at adoption. Its historical validation and advisory timing
 results are preserved below. The sbt investigation is closed: the
 [downstream validation confirmation](https://github.com/sbt/sbt/issues/9859#issuecomment-6374384171)
 was posted on the existing resolved issue. No new bug report, repair PR or release
@@ -26,6 +26,25 @@ active candidate-only gate; its original protocol and failed observations remain
 unchanged below. No test identity, statistical threshold or failure expectation
 has been relaxed. Fresh compilation, exact JUnit identities, loaded-binary hashes,
 unchanged stock boot checks and failure evidence remain mandatory.
+
+### Launcher download rate limits
+
+The named job sometimes received HTTP 429 while fetching the 2.0.11
+launcher from Maven Central, before any test ran. Following
+[Sonatype's caching guidance](https://central.sonatype.org/faq/429-error/),
+[development CI](../.github/workflows/ci.yml) caches only the launcher JAR
+under a key containing its version and SHA-256. On a miss, the harness verifies
+the [official sbt archive](https://github.com/sbt/sbt/releases/tag/v2.0.11)
+against the existing distribution pin and reads only `sbt/bin/sbt-launch.jar`.
+That cold download is larger than a single JAR. On both paths, the original
+Maven launcher digest must match before Java starts. See `launcher-input.json`
+in the job evidence for the source and digest.
+
+If the cache contains unexpected bytes, the job fails. Investigate the mismatch
+and evict the affected entry before rerunning. Never change a pin to clear a
+failure. The job still starts with fresh boot, dependency, build and test state.
+Other dependency requests can still encounter rate limits. There is no automatic
+retry of test failures, historical assessments, or publication actions.
 
 The retired [workflow snapshot](../tools/sbt-worker-repair/legacy-linux-workflow.yml.example)
 is outside `.github/workflows`; `branch_pilot.py --ci-gate` now refuses execution.

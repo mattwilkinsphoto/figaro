@@ -859,7 +859,13 @@ historical 2.0.8 reproduction results are retained separately. Negative controls
 [test_stock_linux.py](../tools/test_stock_linux.py),
 [test_ci_repair.py](../tools/test_ci_repair.py) and
 [test_build_release_bundle.py](../tools/test_build_release_bundle.py) enforce scope,
-repair retirement and source-toolchain metadata. [Adoption CI 40006071239](https://github.com/mattwilkinsphoto/figaro/actions/runs/40006071239)
+repair retirement and source-toolchain metadata. The subsequent
+[launcher download change](CI_VALIDATION.md#launcher-download-rate-limits)
+follows [Sonatype's HTTP 429 guidance](https://central.sonatype.org/faq/429-error/)
+and reuses the [official sbt distribution](https://github.com/sbt/sbt/releases/tag/v2.0.11).
+The named job verifies the same launcher hash on both cache hits and misses.
+
+[Adoption CI 40006071239](https://github.com/mattwilkinsphoto/figaro/actions/runs/40006071239)
 passed all five jobs at `c04ff1b8`. Independent auditing verified the complete
 named-gate manifest, five real fixture outcomes, both exact 131-test passes,
 all six consumers in each packaged-consumption path and byte identity with the

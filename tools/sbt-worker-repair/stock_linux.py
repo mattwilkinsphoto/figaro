@@ -14,7 +14,7 @@ import tarfile
 import time
 import xml.etree.ElementTree as ET
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from validation_support import directory,download,sha,write
+from validation_support import access,directory,download,sha,write
 from pilot_support import IDENTITY,check_identity,check_failure,run
 from branch_pilot import check_log,check_reports
 from stock_assessment import copy_fixture,copy_file
@@ -27,6 +27,7 @@ LAUNCHERS={'2.0.8':'5b4c25e234cfc43cc5103f1d4626cbdd713384bfe9c6402812b9ed307002
 ACTIONS={'2.0.8':'95498714672cffa9f62d843d8a7d07e212704d5ecfc52c8b71164dedb20126a1',
  '2.0.11':'688505c9b1c30f505275826d5fb8dd14f274bef0e284942e392c75f5dcfc63be'}
 DIST_SHA='d8409a244e97c3839f27c4f435f49421196c126a450d30f4cf53522d39e3c379'
+DIST_URL='https://github.com/sbt/sbt/releases/download/v2.0.11/sbt-2.0.11.tgz'
 RUNNER_SHA='299ff7e18dbfdcfdcd32ba724f22f4033552cbd90cc24e6f77c2380eac0cdbfe'
 UPSTREAM={
  'slow-build.sbt':('sbt-app/src/sbt-test/tests/fork-slow-listener/build.sbt','9b1170c66be1399e603a956f1f6e0cbf73880a42175a37904f70fa415b15d9d5'),
@@ -95,6 +96,36 @@ def check_ci_scope(ci_gate,mode,branch,environ,selector):
     elif branch!='codex/stock-sbt-2-0-11-validation':raise ValueError('Branch-only validation')
 
 
+def ci_launcher(launcher):
+    """Reuse one immutable input. Never restore a boot tree or a test result."""
+    cached = Path(os.environ['RUNNER_TEMP']) / 'figaro-sbt-launch-2.0.11.jar'
+    pin = LAUNCHERS['2.0.11']
+    if cached.is_symlink():
+        raise ValueError('Unexpected launcher cache symlink')
+    if cached.exists():
+        source = 'cache'
+        data = cached.read_bytes()
+    else:
+        source = 'official sbt distribution'
+        archive = launcher.parent / 'sbt-2.0.11.tgz'
+        download(DIST_URL, archive, DIST_SHA)
+        with tarfile.open(archive, 'r:gz') as dist:
+            members = [m for m in dist if m.name == 'sbt/bin/sbt-launch.jar']
+            if len(members) != 1 or not members[0].isfile():
+                raise ValueError('Expected one regular launcher in sbt distribution')
+            with dist.extractfile(members[0]) as stream:
+                data = stream.read()
+    if hashlib.sha256(data).hexdigest() != pin:
+        raise ValueError(f'Unexpected launcher bytes from {source}')
+    with launcher.open('xb') as dest:
+        access(launcher)
+        dest.write(data)
+    if source != 'cache':
+        copy_file(launcher, cached)
+    print(f'Stock launcher verified from {source}: {pin}', flush=True)
+    write(launcher.parent / 'launcher-input.json', {'source': source, 'sha256': pin})
+
+
 def execute(out,mode,ci_gate=False):
     branch=subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip()
     check_ci_scope(ci_gate,mode,branch,os.environ,(ROOT/'project/build.properties').read_text())
@@ -130,7 +161,10 @@ def execute(out,mode,ci_gate=False):
         directory(base/'bootstrap/project');write(base/'bootstrap/project/build.properties','sbt.version='+version+'\n')
         write(base/'bootstrap/build.sbt','scalaVersion := "3.9.0"\n')
         launcher=base/('sbt-launch-'+version+'.jar')
-        download(f'https://repo.maven.apache.org/maven2/org/scala-sbt/sbt-launch/{version}/sbt-launch-{version}.jar',launcher,LAUNCHERS[version])
+        if ci_gate and not os.environ.get('FIGARO_VALIDATION_DOWNLOAD_CACHE'):
+            ci_launcher(launcher)
+        else:
+            download(f'https://repo.maven.apache.org/maven2/org/scala-sbt/sbt-launch/{version}/sbt-launch-{version}.jar',launcher,LAUNCHERS[version])
         os.environ['COURSIER_CACHE']=str(base/'coursier');os.environ['TMPDIR']=str(base/'tmp')
         run(['java','-Xmx2G','-Dsbt.server.autostart=false',f'-Dsbt.boot.directory={base/"boot"}',
           f'-Duser.home={base/"home"}',f'-Djava.io.tmpdir={base/"tmp"}',f'-Dsbt.global.base={base/"global"}',
@@ -142,7 +176,7 @@ def execute(out,mode,ci_gate=False):
     runner=None
     if mode!='direct':
         distribution=out/'sbt-2.0.11.tgz'
-        download('https://github.com/sbt/sbt/releases/download/v2.0.11/sbt-2.0.11.tgz',distribution,DIST_SHA)
+        download(DIST_URL,distribution,DIST_SHA)
         runtime=directory(out/'runtime')
         with tarfile.open(distribution) as t:t.extractall(runtime,filter='data')
         runner=runtime/'sbt/bin/sbt';native=runtime/'sbt/bin/sbtn-x86_64-pc-linux'

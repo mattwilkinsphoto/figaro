@@ -28,7 +28,7 @@ env:
 jobs:
   named-direct-launcher-tests:
     # Stock 2.0.11, pinned binaries and the unchanged frozen 11-suite inventory.
-    # Fresh isolated caches, real failure controls; no repaired JAR or fallback.
+    # Fresh boot, dependencies, build and test state. Reuse only the pinned launcher.
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -42,6 +42,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Cache only the stock sbt launcher
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/figaro-sbt-launch-2.0.11.jar
+          key: figaro-sbt-launch-2.0.11-2069338b22ed795a3b65615da0858e5b8733fe3f9a3f73b2fcfd559421e11374
       - name: Validate stock sbt and execute named gates twice from fresh inputs
         run: python -B tools/sbt-worker-repair/stock_linux.py --mode direct --ci-gate --output "$RUNNER_TEMP/sbt-named-gates"
       - name: Retain named gate commands, identities, controls and complete reports
