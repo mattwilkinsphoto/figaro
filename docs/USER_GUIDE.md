@@ -159,6 +159,12 @@ planning extensions are [wishlist candidates](../WISHLIST.md#decision-making-and
 not shipped APIs. See [decision research provenance](RESEARCH_REFERENCES.md#dec-01)
 for the legacy tutorial and current source/test mapping.
 
+The [finite-set assessment](FINITE_SET_STATISTICS_RESEARCH.md) and
+[bounded plan](FINITE_SET_STATISTICS_PLAN.md) explain how set densities differ
+from variable-length collections. See the [Stage 1 record](FISST_VALIDATION_V1.md)
+and [research sources](RESEARCH_REFERENCES.md#rfs-01). Released Figaro 7.4.2
+does not ship a FISST API.
+
 The root sbt project aggregates core and examples; publish `figaro`, not the root. See [JVM integration](../CONSUMER_BOUNDARY.md) for the library's dependency contract and release-readiness checklist.
 
 For the original learning path, use the [updated classic models](TUTORIAL.md) and

@@ -140,6 +140,26 @@ models remain outside this library milestone.
 Promotion requires a separately approved bounded plan and independent validation.
 Recording DEC-02 through DEC-05 does not schedule their implementation.
 
+## Random finite sets and finite set statistics
+
+**RFS-FOUNDATION-01 — test-only Stage 1 passed locally; no runtime API shipped.**
+The [literature-led feasibility assessment](docs/FINITE_SET_STATISTICS_RESEARCH.md)
+recommends a bounded random-finite-set distribution/likelihood foundation:
+Bernoulli, finite-intensity Poisson and IID-cluster laws, followed by small exact
+observation controls and narrow Figaro integration. Random-size arrays alone do not
+supply set-density semantics. See [provenance](docs/RESEARCH_REFERENCES.md#rfs-01).
+
+The [bounded plan](docs/FINITE_SET_STATISTICS_PLAN.md) now has a [frozen validation
+protocol](docs/FISST_VALIDATION_V1.md). The original 7.4.1 evidence failure is
+retained; the [7.4.2 correction](docs/MIGRATION.md#importance-evidence-correction-742)
+passed the unchanged controls. The Stage 2 candidate must pass the frozen gates before further work.
+Multi-Bernoulli/labeled populations, PHD/CPHD,
+PMBM/GLMB, trajectory estimation and full-set information measures remain separate
+follow-up candidates. This documentation addition does not schedule a tracker,
+reopen parked experiments, change released stopping or defaults, or supersede the
+separate finite-horizon MDP review. Promotion requires an approved bounded contract
+and independent validation.
+
 ## Broad families first
 
 | ID / priority | Family and current expansion status | First useful capability | Later flavors / shared work |

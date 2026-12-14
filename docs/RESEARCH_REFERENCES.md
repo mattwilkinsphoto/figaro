@@ -63,8 +63,65 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 | Conditional copulas and observation semantics | [MOD-01](#mod-01), [MOD-02](#mod-02) |
 | JVM collection benchmarking and forked-worker completion validation | [ENG-01](#eng-01) |
 | Existing decision algorithms and proposed streamlined MDP support | [DEC-01](#dec-01) |
+| Random-finite-set semantics, filtering candidates, controls and fixed budgets | [RFS-01](#rfs-01), [RFS-02](#rfs-02), [RFS-03](#rfs-03), [RFS-04](#rfs-04) |
 
 ## Reference-to-code mappings
+
+<a id="rfs-01"></a>
+
+### RFS-01: Random-finite-set measures and distribution foundations
+
+**Source:** Ristic, B.-T. Vo, B.-N. Vo and Farina, *A Tutorial on Bernoulli Filters: Theory, Implementation and Applications*, IEEE TSP 61(13), 3406–3430 (2013), [author manuscript](https://ba-ngu.vo-au.com/vo/RVVF_Bernoulli_TSP13.pdf), Section II-B; B.-T. Vo and B.-N. Vo, *Labeled Random Finite Sets and Multi-Object Conjugate Priors*, IEEE TSP 61(13), 3460–3475 (2013), [author manuscript](https://ba-ngu.vo-au.com/vo/VV_Conjugate_TSP13.pdf), selected Sections II–III. Selected full-text sections inspected 2026-12-10.
+
+**Role:** Definition / unimplemented candidate. Set-reference-measure conventions, Bernoulli/Poisson/IID-cluster foundations and labeled/unlabeled distinctions. The proposed package, budgets, collision refusal and staged qualification are Figaro engineering recommendations, not implemented capabilities or transferred theoretical guarantees.
+
+**Code:** Existing integration candidates: [VariableSizeArray.scala](../Figaro/src/main/scala/com/cra/figaro/library/collection/VariableSizeArray.scala), [HasLogDensity.scala](../Figaro/src/main/scala/com/cra/figaro/language/HasLogDensity.scala), [LikelihoodWeighter.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/sampling/LikelihoodWeighter.scala). No FISST implementation was added.
+
+**Validation:** Test-only [finite and continuous controls](../tools/test_fisst_stage1.py) and [Scala probes](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstBoundaryTest.scala). The 7.4.1 public importance evidence check failed; the [INF-04](#inf-04) repair passed the unchanged local controls. No FISST runtime qualification.
+
+**Guide:** [FISST feasibility assessment](FINITE_SET_STATISTICS_RESEARCH.md); [bounded-plan review](FINITE_SET_STATISTICS_PLAN.md); [user-guide capability boundary](USER_GUIDE.md); [frozen protocol](FISST_VALIDATION_V1.md).
+
+<a id="rfs-02"></a>
+
+### RFS-02: Specialized multi-object inference and set-estimation metrics
+
+**Source:** Vo and Ma, *The Gaussian Mixture Probability Hypothesis Density Filter*, IEEE TSP 54(11), 4091–4104 (2006), [author manuscript](https://ba-ngu.vo-au.com/vo/VM_GMPHD_SP06.pdf), introduction and assumptions A.1–A.3. García-Fernández, Williams, Granström and Svensson, *Poisson Multi-Bernoulli Mixture Filter: Direct Derivation and Implementation*, IEEE TAES 54(4), 1883–1901 (2018), [v4 full text](https://arxiv.org/html/1703.04264v4), selected Sections I–III/V. Vo, Vo, Nguyen and Shim, *An Overview of Multi-Object Estimation via Labeled Random Finite Set* (2024), [v1 full text](https://arxiv.org/html/2409.18531v1), I-B/V-D/E. Rahmathullah, García-Fernández and Svensson, *Generalized Optimal Sub-Pattern Assignment Metric*, FUSION (2017), [v3 full text](https://arxiv.org/html/1601.05585v3), Section II. Selected sections inspected 2026-12-10; not all proofs or cited extensions reviewed.
+
+**Role:** Research-only algorithm selection and proposed validation metrics. Distinguishes intensity approximation, association hypotheses, labels and trajectories. No PHD/CPHD, PMBM, GLMB, LMB or GOSPA implementation is claimed. The bounded standard-point observation model is a candidate with explicit assumptions, not support for arbitrary observation sets.
+
+**Code:** Existing generic interfaces: [FixedBudgetParticleFilter.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/filtering/FixedBudgetParticleFilter.scala), [WeightedParticleProposal.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/filtering/WeightedParticleProposal.scala), [Element.scala](../Figaro/src/main/scala/com/cra/figaro/language/Element.scala). Source inspection shows possible boundaries, not qualified RFS filtering support.
+
+**Validation:** Equations (5)–(6) motivate the division-free [test-only association and posterior controls](../tools/test_fisst_stage1.py). Independent enumeration and integrated references ran; no candidate calibration or filter comparison. GOSPA measures estimate error and cannot substitute for posterior validation.
+
+**Guide:** [FISST feasibility assessment](FINITE_SET_STATISTICS_RESEARCH.md); [bounded-plan review](FINITE_SET_STATISTICS_PLAN.md); [frozen protocol](FISST_VALIDATION_V1.md).
+
+<a id="rfs-03"></a>
+
+### RFS-03: External FISST implementation candidates
+
+**Source:** [Stone Soup GM-PHD tutorial](https://stonesoup.readthedocs.io/en/latest/auto_tutorials/filters/GMPHDTutorial.html), [point-process updater](https://github.com/dstl/Stone-Soup/blob/5dcfe81936c2f047db0732a11315ee663ecec9a8/stonesoup/updater/pointprocess.py) lines 1–175, MIT license and repository metadata; [García-Fernández MTT](https://github.com/Agarciafernandez/MTT/tree/cc5c6df0e9343dc1345d91ed6ab95f01db4d1821), README and BSD-2-Clause license. Inspected 2026-12-10. Heads: Stone Soup 5dcfe81936c2f047db0732a11315ee663ecec9a8; MTT cc5c6df0e9343dc1345d91ed6ab95f01db4d1821. Apache Commons Math 3.6.1 [PoissonDistribution documentation](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/distribution/PoissonDistribution.html), RNG constructor, zero-rate restriction and CDF iteration setting inspected 2026-12-11.
+
+**Role:** Stone Soup/MTT are external comparator candidates, not adopted dependencies or copied code. Stone Soup's inspected ordinary-space scoring/zero-weight flooring limits its use as a numerical oracle. MTT algorithm internals and third-party assignment routines still require review before reuse. Existing Commons Math is the proposed count-sampling backend; no new dependency or FISST backend has been added.
+
+**Code:** No FISST integration implemented. Existing boundaries inspected: [detached filtering](../Figaro/src/main/scala/com/cra/figaro/algorithm/filtering/FixedBudgetParticleFilter.scala), [Poisson.scala](../Figaro/src/main/scala/com/cra/figaro/library/atomic/discrete/Poisson.scala), [LegacyCountRandom.scala](../Figaro/src/main/scala/com/cra/figaro/library/atomic/discrete/LegacyCountRandom.scala). The legacy adapter uses the ambient RNG; a new detached-law adapter must preserve caller ownership. No Python/MATLAB bridge has been added.
+
+**Validation:** Neither external toolkit was installed or executed. [Test-only Commons Math probes](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FisstBoundaryTest.scala) exercised explicit RNG ownership, zero-rate bypass and resource refusal, not full distribution calibration.
+
+**Guide:** [FISST feasibility assessment](FINITE_SET_STATISTICS_RESEARCH.md); [bounded-plan review](FINITE_SET_STATISTICS_PLAN.md); [frozen protocol](FISST_VALIDATION_V1.md).
+
+<a id="rfs-04"></a>
+
+### RFS-04: Fixed-sample validation budget for the FISST foundation
+
+**Source:** Joel A. Tropp, [Probability in High Dimensions](https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf), Caltech ACM 217 lecture notes, Theorem 4.16, inspected 2026-12-12 (statement of the bounded Bernstein inequality, not an originating paper).
+
+**Role:** Independent fixed-budget design. The bounded normalized-likelihood variance calculation, fixture-specific envelopes and multiplicity allocation are Figaro test design, not a stopping rule.
+
+**Code:** [ProtocolTests and schedule](../tools/test_fisst_stage1.py), test-only; no production implementation.
+
+**Validation:** Checked analytic peak bounds, fixed-budget inequalities and seed uniqueness. No candidate streams sampled; no empirical coverage or timing claim.
+
+**Guide:** [Frozen FISST validation](FISST_VALIDATION_V1.md).
 
 <a id="dec-01"></a>
 
