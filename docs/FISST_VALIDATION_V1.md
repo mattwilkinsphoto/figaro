@@ -1,6 +1,6 @@
 # FISST-S1-v1: frozen foundation validation
 
-**Current status:** [Stage 1 passed locally after repair](#2026-12-13-repair-rerun).
+**Current status:** [Stage 1 closed on 7.4.2](#stage-1-closeout-on-742).
 
 Frozen 2026-12-12, before runtime implementation. **Initial result: hold.** The independent
 references agree, but the released importance evidence accessor fails the constant
@@ -241,5 +241,6 @@ thin JAR (SHA-256 `971e9c8591268efc65f4e64df0ddc52a671f3f24dcfcea91b44d8a93d57ad
 No sampler override was present. This includes all twelve public evidence
 cases and the separate weight check. All ten independent Python controls and
 all three digests passed. The original failure remains recorded above.
-Development CI runs both suites. Stage 1 establishes the engine boundaries
+The [Stage 1 branch run](https://github.com/mattwilkinsphoto/figaro/actions/runs/49351819239)
+passed both suites and the separate importance evidence regressions on `9cf2da3`. Stage 1 establishes the engine boundaries
 and reference calculations only. It does not qualify a set-valued candidate.
