@@ -25,13 +25,13 @@ from zipfile import ZipFile
 from build_release_bundle import archive_bytes
 
 REPO = 'mattwilkinsphoto/figaro'
-VERSION = os.environ.get('FIGARO_CENTRAL_VERSION', '7.4.2')
-if VERSION == '7.4.2':
-    REVISION = '97a311e0740073c35e3f3d3daf3f69482ce0bc46'
-    RELEASE_SHA = '24ec2ca37452777536e35e6c78da2d857cc561d9fdd9bad42bc1f9635099ab5d'
-elif VERSION == '6.1.1':
-    REVISION = '84bc2b1b03e6d1a9825ff7627032f14c8f43c4c7'
-    RELEASE_SHA = '83b873cea6ffa3e15916498af07a0fc5a670147e7d6c7895898496d152e44eb4'
+VERSION = os.environ.get('FIGARO_CENTRAL_VERSION', '7.5.0')
+if VERSION == '7.5.0':
+    REVISION = '54ae593d252c3f561349f0cec553468c9f4a809e'
+    RELEASE_SHA = '3578d9fc609337907c58bad2b4ce347a6305068db73ffecfba156db0d9a76325'
+elif VERSION == '6.1.2':
+    REVISION = 'f2c002aedc63d7aaf597ee29de9d677240236de6'
+    RELEASE_SHA = 'edb1e85d372e23ca568783fa231e102167c513ad8248d44cb4e1aa92f522ca35'
 else:
     raise ValueError('Unapproved Central release version')
 PREFIX = f'io/github/mattwilkinsphoto/figaro_3/{VERSION}/'
@@ -198,7 +198,7 @@ def require_push_ci(branch, revision):
 
 
 def require_release_ci():
-    if VERSION == '6.1.1':
+    if VERSION == '6.1.2':
         # Only the publisher comes from main. Never execute maintenance code with secrets.
         if (os.environ.get('GITHUB_REPOSITORY') != REPO
                 or os.environ.get('GITHUB_REF') != 'refs/heads/main'

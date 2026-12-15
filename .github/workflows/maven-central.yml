@@ -16,8 +16,8 @@ on:
         description: 'Approved release version'
         type: choice
         required: true
-        options: ['7.4.2', '6.1.1']
-        default: '7.4.2'
+        options: ['7.5.0', '6.1.2']
+        default: '7.5.0'
       action:
         description: 'Stage for validation, publish an approved deployment, or verify Central'
         type: choice
@@ -46,7 +46,7 @@ jobs:
       - run: python3 -B tools/test_central_release.py
       - run: python3 -B tools/test_central_release.py
         env:
-          FIGARO_CENTRAL_VERSION: '6.1.1'
+          FIGARO_CENTRAL_VERSION: '6.1.2'
 
   release:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -86,16 +86,16 @@ jobs:
       - uses: sbt/setup-sbt@cee6d9f81dbca69db8dad7a6ef83ce99cbd539f7 # v1
         if: inputs.action != 'stage'
       - name: Resolve and run an independent consumer from Central only
-        if: inputs.action != 'stage' && inputs.version == '7.4.2'
+        if: inputs.action != 'stage' && inputs.version == '7.5.0'
         working-directory: tools/acceptance-consumer
         env:
           FIGARO_CENTRAL_ONLY: 'true'
-          FIGARO_VERSION: 7.4.2
+          FIGARO_VERSION: 7.5.0
           FIGARO_CAPABILITY_CHECK: 'true'
           FIGARO_BUDGET_CHECK: 'true'
           FIGARO_FIXED_BUDGET_CHECK: 'true'
           FIGARO_GUIDED_FIXED_CHECK: 'true'
-          FIGARO_EXPECTED_SHA256: 971e9c8591268efc65f4e64df0ddc52a671f3f24dcfcea91b44d8a93d57ad655
+          FIGARO_EXPECTED_SHA256: 90a79dfb1155f4c5a30db57dc298f97b39e17246d0464f372ec8c57ddb89fb8a
           JAVA_OPTS: -Xms256M -Xmx2G -Xss6M
         run: |
           sbt --server --batch "clean; update; runMain FigaroConsumerCheck"
@@ -106,13 +106,14 @@ jobs:
           sbt --server --batch "runMain GuidedFixedBudgetConsumerCheck"
           sbt --server --batch "runMain DiagnosticConsumerCheck"
           sbt --server --batch "runMain ImportanceEvidenceConsumerCheck"
-      - name: Resolve and test the 6.1.1 maintenance release from Central only
-        if: inputs.action != 'stage' && inputs.version == '6.1.1'
+          sbt --server --batch "runMain FisstConsumerCheck"
+      - name: Resolve and test the 6.1.2 maintenance release from Central only
+        if: inputs.action != 'stage' && inputs.version == '6.1.2'
         working-directory: tools/acceptance-consumer
         env:
           FIGARO_CENTRAL_ONLY: 'true'
-          FIGARO_VERSION: 6.1.1
-          FIGARO_EXPECTED_SHA256: 2f7ae98f3705992c41f0e12cc3371cb95431e154b2768aa9f7d8af38dd0d4a6f
+          FIGARO_VERSION: 6.1.2
+          FIGARO_EXPECTED_SHA256: 45181d39deab4abe329e3fba3fbc068e427532f149d9a502de975dbae1760b57
           JAVA_OPTS: -Xms256M -Xmx2G -Xss6M
         run: |
           sbt --server --batch "clean; update; runMain FigaroConsumerCheck"

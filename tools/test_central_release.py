@@ -34,39 +34,39 @@ class CentralTests(unittest.TestCase):
     def test_dispatch_and_consumers_are_isolated(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/maven-central.yml').read_text()
         self.assertIn("github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'", workflow)
-        self.assertIn("options: ['7.4.2', '6.1.1']", workflow)
+        self.assertIn("options: ['7.5.0', '6.1.2']", workflow)
         self.assertIn("FIGARO_CENTRAL_VERSION: ${{ inputs.version }}", workflow)
-        current, maintenance = workflow.split('      - name: Resolve and test the 6.1.1')
-        self.assertIn("if: inputs.action != 'stage' && inputs.version == '7.4.2'", current)
-        self.assertIn('FIGARO_VERSION: 7.4.2', current)
-        self.assertIn('FIGARO_EXPECTED_SHA256: 971e9c8591268efc65f4e64df0ddc52a671f3f24dcfcea91b44d8a93d57ad655', current)
-        self.assertEqual(current.count('runMain '), 8)
-        self.assertIn("if: inputs.action != 'stage' && inputs.version == '6.1.1'", maintenance)
+        current, maintenance = workflow.split('      - name: Resolve and test the 6.1.2')
+        self.assertIn("if: inputs.action != 'stage' && inputs.version == '7.5.0'", current)
+        self.assertIn('FIGARO_VERSION: 7.5.0', current)
+        self.assertIn('FIGARO_EXPECTED_SHA256: 90a79dfb1155f4c5a30db57dc298f97b39e17246d0464f372ec8c57ddb89fb8a', current)
+        self.assertEqual(current.count('runMain '), 9)
+        self.assertIn("if: inputs.action != 'stage' && inputs.version == '6.1.2'", maintenance)
         self.assertIn("FIGARO_CENTRAL_ONLY: 'true'", maintenance)
-        self.assertIn('FIGARO_VERSION: 6.1.1', maintenance)
-        self.assertIn('FIGARO_EXPECTED_SHA256: 2f7ae98f3705992c41f0e12cc3371cb95431e154b2768aa9f7d8af38dd0d4a6f', maintenance)
+        self.assertIn('FIGARO_VERSION: 6.1.2', maintenance)
+        self.assertIn('FIGARO_EXPECTED_SHA256: 45181d39deab4abe329e3fba3fbc068e427532f149d9a502de975dbae1760b57', maintenance)
         self.assertIn('clean; update; runMain FigaroConsumerCheck', maintenance)
         self.assertIn('runMain ImportanceEvidenceConsumerCheck', maintenance)
         self.assertEqual(maintenance.count('runMain '), 2)
 
     def test_release_pins_follow_version(self):
         pins = {
-            '7.4.2': ('97a311e0740073c35e3f3d3daf3f69482ce0bc46',
-                      '24ec2ca37452777536e35e6c78da2d857cc561d9fdd9bad42bc1f9635099ab5d'),
-            '6.1.1': ('84bc2b1b03e6d1a9825ff7627032f14c8f43c4c7',
-                      '83b873cea6ffa3e15916498af07a0fc5a670147e7d6c7895898496d152e44eb4'),
+            '7.5.0': ('54ae593d252c3f561349f0cec553468c9f4a809e',
+                      '3578d9fc609337907c58bad2b4ce347a6305068db73ffecfba156db0d9a76325'),
+            '6.1.2': ('f2c002aedc63d7aaf597ee29de9d677240236de6',
+                      'edb1e85d372e23ca568783fa231e102167c513ad8248d44cb4e1aa92f522ca35'),
         }
         self.assertEqual((central.REVISION, central.RELEASE_SHA), pins[central.VERSION])
         self.assertIn('/'+central.VERSION+'/', central.PREFIX)
 
     def test_current_release_still_requires_exact_main_source(self):
-        with patch.object(central, 'VERSION', '7.4.2'), patch.object(central, 'require_push_ci') as check:
+        with patch.object(central, 'VERSION', '7.5.0'), patch.object(central, 'require_push_ci') as check:
             central.require_release_ci()
             check.assert_called_once_with('main', central.REVISION)
 
     def test_maintenance_requires_both_successful_pushes_and_exact_tag(self):
         publisher = 'd'*40
-        source = '84bc2b1b03e6d1a9825ff7627032f14c8f43c4c7'
+        source = 'f2c002aedc63d7aaf597ee29de9d677240236de6'
         env = dict(GITHUB_REF='refs/heads/main', GITHUB_REPOSITORY=central.REPO,
                    GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_SHA=publisher)
         runs = [dict(headBranch=branch, headSha=sha, event='push', conclusion='success')
@@ -74,13 +74,13 @@ class CentralTests(unittest.TestCase):
         tag = {'object': {'type': 'commit', 'sha': source}}
         def query(args):
             if args[1] == 'api':
-                self.assertEqual(args[2], f'repos/{central.REPO}/git/ref/tags/v6.1.1')
+                self.assertEqual(args[2], f'repos/{central.REPO}/git/ref/tags/v6.1.2')
                 return json.dumps(tag)
             self.assertEqual(args[args.index('--workflow')+1], 'ci.yml')
             self.assertEqual(args[args.index('--repo')+1], central.REPO)
             sha = args[args.index('--commit')+1]
             return json.dumps([runs[[source, publisher].index(sha)]])
-        with patch.dict(central.os.environ, env), patch.object(central, 'VERSION', '6.1.1'), \
+        with patch.dict(central.os.environ, env), patch.object(central, 'VERSION', '6.1.2'), \
                 patch.object(central, 'REVISION', source), patch.object(central, 'command', side_effect=query) as cli:
             central.require_release_ci()
             self.assertEqual(cli.call_count, 3)
@@ -101,14 +101,14 @@ class CentralTests(unittest.TestCase):
         with patch.object(central, 'command', return_value=b'[]'), self.assertRaises(RuntimeError):
             central.require_push_ci('release/6.1.x', central.REVISION)
 
-    def test_current_release_runs_all_eight_central_only_consumers(self):
+    def test_current_release_runs_all_nine_central_only_consumers(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/maven-central.yml').read_text()
-        workflow = workflow.split('      - name: Resolve and test the 6.1.1')[0]
-        self.assertIn('FIGARO_VERSION: 7.4.2', workflow)
+        workflow = workflow.split('      - name: Resolve and test the 6.1.2')[0]
+        self.assertIn('FIGARO_VERSION: 7.5.0', workflow)
         for flag in ('FIGARO_CENTRAL_ONLY', 'FIGARO_CAPABILITY_CHECK', 'FIGARO_BUDGET_CHECK', 'FIGARO_FIXED_BUDGET_CHECK', 'FIGARO_GUIDED_FIXED_CHECK'):
             self.assertIn(flag + ": 'true'", workflow)
         self.assertIn('clean; update; runMain FigaroConsumerCheck', workflow)
-        for main in ('FigaroConsumerCheck', 'IntegrationConsumerCheck', 'CapabilityConsumerCheck', 'BudgetConsumerCheck', 'FixedBudgetConsumerCheck', 'GuidedFixedBudgetConsumerCheck', 'DiagnosticConsumerCheck', 'ImportanceEvidenceConsumerCheck'):
+        for main in ('FigaroConsumerCheck', 'IntegrationConsumerCheck', 'CapabilityConsumerCheck', 'BudgetConsumerCheck', 'FixedBudgetConsumerCheck', 'GuidedFixedBudgetConsumerCheck', 'DiagnosticConsumerCheck', 'ImportanceEvidenceConsumerCheck', 'FisstConsumerCheck'):
             self.assertIn('runMain ' + main, workflow)
 
     def test_approved_bundle(self):

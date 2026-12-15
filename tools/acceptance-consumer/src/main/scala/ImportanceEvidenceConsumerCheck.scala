@@ -18,6 +18,13 @@ object ImportanceEvidenceConsumerCheck {
         sampler.start()
         val actual = sampler.logProbEvidence
         require(actual == weight || math.abs(actual - weight) <= 1e-10, s"$actual != $weight")
+        if (weight == Double.NegativeInfinity) {
+          try {
+            sampler.probability(target, 1)
+            throw new AssertionError("Accepted an all-zero posterior")
+          } catch { case _: com.cra.figaro.util.ZeroTotalUnnormalizedProbabilityException => () }
+          require(sampler.logProbEvidence == Double.NegativeInfinity)
+        } else require(math.abs(sampler.probability(target, 1) - 1.0) <= 1e-10)
       } finally if (sampler.isActive) sampler.kill()
     }
     println("Importance evidence regression passed: " + hash)
