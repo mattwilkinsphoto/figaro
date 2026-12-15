@@ -2,6 +2,24 @@
 
 ## Overview and current status
 
+### Zero-weight query releases
+
+**7.5.0 and 6.1.2 are available on Maven Central.** Both include the
+[zero-weight query correction](MIGRATION.md#zero-weight-posterior-queries-750).
+7.5.0 also introduces [random finite sets](FINITE_SETS.md) and
+[bounded noisy observations](FINITE_SET_OBSERVATIONS.md) for static inference.
+The maintenance release retains the 6.x API. See the [consumer quick start](#consumer-quick-start).
+
+The publisher checked each library JAR, sources JAR, API documentation JAR
+and POM against the approved GitHub bundle. The Central-only consumers
+verified the loaded library hashes. [Publisher CI](https://github.com/mattwilkinsphoto/figaro/actions/runs/49578084706)
+covers the release tooling independently of the two source commits.
+
+| Version | Signed staging | Publication and Central-only consumers | Deployment |
+| --- | --- | --- | --- |
+| [7.5.0](https://repo.maven.apache.org/maven2/io/github/mattwilkinsphoto/figaro_3/7.5.0/) | [Validated](https://github.com/mattwilkinsphoto/figaro/actions/runs/49584793887) | [Published](https://github.com/mattwilkinsphoto/figaro/actions/runs/49587708076) · [Nine checks passed](https://github.com/mattwilkinsphoto/figaro/actions/runs/49587708076) | `77053076-a721-489c-9c0b-6f12964b837f` |
+| [6.1.2](https://repo.maven.apache.org/maven2/io/github/mattwilkinsphoto/figaro_3/6.1.2/) | [Validated](https://github.com/mattwilkinsphoto/figaro/actions/runs/49584552259) | [Published](https://github.com/mattwilkinsphoto/figaro/actions/runs/49585176896) · [Two checks passed](https://github.com/mattwilkinsphoto/figaro/actions/runs/49585176896) | `0f76cdbe-048c-4ae3-95d3-a9b85354f462` |
+
 ### Importance evidence patches
 
 The [importance evidence correction](MIGRATION.md#importance-evidence-correction-742)
@@ -23,6 +41,8 @@ in addition to the maintenance source run below.
 
 | Release | Source | Final CI | Bundle SHA-256 |
 | --- | --- | --- | --- |
+| [7.5.0](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.5.0) | `54ae593d` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/49484273394) | `3578d9fc609337907c58bad2b4ce347a6305068db73ffecfba156db0d9a76325` |
+| [6.1.2](https://github.com/mattwilkinsphoto/figaro/releases/tag/v6.1.2) | `f2c002ae` | [release/6.1.x](https://github.com/mattwilkinsphoto/figaro/actions/runs/49572289612) | `edb1e85d372e23ca568783fa231e102167c513ad8248d44cb4e1aa92f522ca35` |
 | [7.4.2](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.4.2) | `97a311e0` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/49155763299) | `24ec2ca37452777536e35e6c78da2d857cc561d9fdd9bad42bc1f9635099ab5d` |
 | [6.1.1](https://github.com/mattwilkinsphoto/figaro/releases/tag/v6.1.1) | `84bc2b1b` | [release/6.1.x](https://github.com/mattwilkinsphoto/figaro/actions/runs/49155449470) | `83b873cea6ffa3e15916498af07a0fc5a670147e7d6c7895898496d152e44eb4` |
 
@@ -31,11 +51,11 @@ in addition to the maintenance source run below.
 2. Extract it and point `FIGARO_RELEASE_MAVEN_ROOT` at the extracted
    `maven` directory containing `io`.
 3. In `build.sbt`, replace the old dependency with the following settings.
-   Choose `6.1.1` instead of `7.4.2` for the 6.x line.
+   Choose `6.1.2` instead of `7.5.0` for the 6.x line.
 
    ```scala
    resolvers += "figaro-release" at file(sys.env("FIGARO_RELEASE_MAVEN_ROOT")).toURI.toString
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.4.2"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.5.0"
    ```
 
 The POM supplies the runtime dependency list. Keep Central enabled for those
@@ -209,14 +229,14 @@ belong in the next version rather than silently changing released bytes.
 
 ## Consumer quick start
 
-For an application staying on the 6.x API, substitute `6.1.1` for `7.4.2`.
+For an application staying on the 6.x API, substitute `6.1.2` for `7.5.0`.
 
 1. Use JDK 17+ and Scala 3.9.0.
 2. Add to `build.sbt`:
 
    ```scala
    scalaVersion := "3.9.0"
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.4.2"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.5.0"
    ```
 
 3. Compile and run the application normally. No `publishLocal`, local Figaro
@@ -232,7 +252,7 @@ The manually dispatched **Maven Central release** workflow only releases from
 `main`. Pushes and pull requests run in-memory tooling tests without credentials;
 they do not stage or publish anything. Actions are pinned to commit hashes.
 
-1. Select **7.4.2** (default) or **6.1.1** and choose **stage**. Keep the same
+1. Select **7.5.0** (default) or **6.1.2** and choose **stage**. Keep the same
    version for every action on that deployment. The workflow checks the CI
    requirements below and the approved GitHub bundle SHA-256. It verifies the source record,
    artifact hashes and POM metadata; signs and locally verifies all four artifacts;
@@ -251,13 +271,13 @@ they do not stage or publish anything. Actions are pinned to commit hashes.
 
 ### Source and publisher checks
 
-For **7.4.2**, a successful push CI run on `main` at the exact approved release
-commit remains mandatory. All eight Central-only consumer checks still run.
+For **7.5.0**, a successful push CI run on `main` at the exact approved release
+commit remains mandatory. All nine Central-only consumer checks run, including the finite-set example.
 
-For **6.1.1 only**, the publisher requires both a successful push CI run on
+For **6.1.2 only**, the publisher requires both a successful push CI run on
 `release/6.1.x` at the approved maintenance commit and a successful push CI run
 on `main` at the exact commit running the publisher. The lightweight tag
-`v6.1.1` must point to that maintenance commit. A manual test run or a successful
+`v6.1.2` must point to that maintenance commit. A manual test run or a successful
 development branch cannot substitute for either push. If the latest main CI
 is pending, wait for it to finish before dispatching. Signing stays on main.
 The maintenance consumer checks the 6.1 API and the evidence correction against

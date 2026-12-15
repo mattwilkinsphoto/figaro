@@ -4,13 +4,13 @@ Figaro lets you describe uncertain quantities, their relationships, and observed
 
 The source checkout uses **Scala 3.9.0 LTS, stock sbt 2.0.11, and JDK 17**. It keeps the `com.cra.figaro` packages but is a new Scala 3 artifact, not a binary-compatible replacement for `figaro_2.13`. See the [source-build tooling update](docs/MIGRATION.md#stock-sbt-2011-source-build-update).
 
-**Figaro 7.4.2 and 6.1.1 are available on Maven Central.** Both
-[verified releases](docs/MAVEN_CENTRAL.md#importance-evidence-patches)
-correct importance evidence. If you used
+**Figaro 7.5.0 and 6.1.2 are available on Maven Central.** Both
+[verified releases](docs/MAVEN_CENTRAL.md#zero-weight-query-releases)
+reject undefined posterior queries and retain the importance evidence correction. If you used
 `Importance.logProbEvidence` or incremental named evidence, read the
 [rerun guidance](docs/MIGRATION.md#importance-evidence-correction-742).
 
-**7.5.0 is under review in source.** Model [random finite sets](docs/FINITE_SETS.md)
+**New in 7.5.0.** Model [random finite sets](docs/FINITE_SETS.md)
 and [bounded noisy observations](docs/FINITE_SET_OBSERVATIONS.md). See the
 [zero-weight migration guide](docs/MIGRATION.md#zero-weight-posterior-queries-750)
 before querying importance results on either published line. Stopping rules and
@@ -82,7 +82,7 @@ The preceding 6.1 release added [partial/conditional copula workflows](docs/COPU
 MI](docs/GVM_MIXTURE_MI.md). See [installation and release gates](docs/RELEASE_6_1.md).
 
 The compiled library is available from Maven Central; no Figaro checkout or
-local publication is required. The supplemental [7.4.2 release assets](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.4.2)
+local publication is required. The supplemental [7.5.0 release assets](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.5.0)
 remain available with sources, API documentation, POM and checksums.
 See [Maven Central publication](docs/MAVEN_CENTRAL.md) for the release workflow and evidence.
 
@@ -91,11 +91,11 @@ The latest capability expansion includes [event-weighted mixtures](docs/WEIGHTED
 [extended distribution constructions](docs/EXTENDED_CONSTRUCTIONS.md), with
 [complete cost comparisons and limitations](docs/CAPABILITY_EXPANSION_ACCEPTANCE.md).
 
-Add this dependency to your application's `build.sbt`. Use `6.1.1` if you need to stay on the 6.x API.
+Add this dependency to your application's `build.sbt`. Use `6.1.2` if you need to stay on the 6.x API.
 
 ```scala
 scalaVersion := "3.9.0"
-libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.4.2"
+libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.5.0"
 ```
 
 The build resolves Figaro and its runtime dependencies from Central. Use `publishLocal` only for testing your own source changes, with an appropriately distinct development version. See [installation and integration](docs/USER_GUIDE.md#installation-and-integration), including Java and fat-JAR usage.

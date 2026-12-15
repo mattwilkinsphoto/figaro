@@ -1,6 +1,6 @@
 # Random finite sets in Figaro
 
-**Included in the 7.5.0 source candidate.** Build this checkout to use these examples. The
+**Available in [7.5.0](MAVEN_CENTRAL.md#consumer-quick-start).** The
 published 7.4.2 library supplies the corrected evidence engine but lacks this package.
 
 ## Overview

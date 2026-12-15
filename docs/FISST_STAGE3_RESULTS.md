@@ -123,7 +123,7 @@ experiment remains parked.
 and packaged-consumer checks covered the static APIs. The frozen runs above
 predate the [shared query repair](MIGRATION.md#zero-weight-posterior-queries-750).
 That guard concerns queries after total weight vanishes. The earlier results
-stand on their original inputs. Release review is pending.
+stand on their original inputs. The static APIs shipped in [7.5.0](MAVEN_CENTRAL.md#zero-weight-query-releases).
 
 ## Reproduction
 

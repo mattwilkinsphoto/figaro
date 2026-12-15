@@ -1,6 +1,6 @@
 # Inferring a population from noisy observations
 
-**Included in the 7.5.0 source candidate.** Build this checkout for the examples.
+**Available in [7.5.0](MAVEN_CENTRAL.md#consumer-quick-start).**
 Released 7.4.2 does not include this package.
 
 ## Overview

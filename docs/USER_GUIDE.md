@@ -6,9 +6,9 @@ Figaro is an embedded probabilistic programming library. A normal Scala value sa
 
 Use it to diagnose hidden causes, estimate risks, reason about evolving state, or choose actions under uncertainty. It is not a dataframe library, a neural-network trainer, or a service that learns a model from arbitrary data. You supply the model and select an inference method.
 
-This guide targets Scala 3.9.0 / stock sbt 2.0.11 / JDK 17 and published Figaro 7.4.2. Earlier release artifacts remain unchanged. For a first run in three steps, use the [root quick start](../README.md#quick-start-three-steps).
+This guide targets Scala 3.9.0 / stock sbt 2.0.11 / JDK 17 and published Figaro 7.5.0. Earlier release artifacts remain unchanged. For a first run in three steps, use the [root quick start](../README.md#quick-start-three-steps).
 
-**Importance sampling users** should install [7.4.2 or the 6.1.1 backport](MAVEN_CENTRAL.md#importance-evidence-patches)
+**Importance sampling users** should install [7.5.0 or the 6.1.2 backport](MAVEN_CENTRAL.md#zero-weight-query-releases)
 before computing absolute or incremental evidence. See [which earlier calculations to rerun](MIGRATION.md#importance-evidence-correction-742).
 
 ## The mental model
@@ -34,14 +34,14 @@ You need JDK 17 and an sbt runner. The repository pins its sbt/compiler/plugin v
 
    ```scala
    scalaVersion := "3.9.0"
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.4.2"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.5.0"
    ```
 
 3. Compile your application on JDK 17 and use the imports below.
 
-`%%` selects the Scala binary suffix `_3`. Version 7.4.2 is available from Maven Central, with its runtime dependencies declared in the POM. No custom Figaro resolver or `publishLocal` is needed. If resolution fails, check network/proxy settings and whether your build overrides Central. See [publication and validation](MAVEN_CENTRAL.md). For local development, publish a distinct development version and ensure producer and consumer use the same local repository. Do not replace a released version with modified bytes.
+`%%` selects the Scala binary suffix `_3`. Version 7.5.0 is available from Maven Central, with its runtime dependencies declared in the POM. No custom Figaro resolver or `publishLocal` is needed. If resolution fails, check network/proxy settings and whether your build overrides Central. See [publication and validation](MAVEN_CENTRAL.md). For local development, publish a distinct development version and ensure producer and consumer use the same local repository. Do not replace a released version with modified bytes.
 
-Java/Maven consumers use `io.github.mattwilkinsphoto:figaro_3:7.4.2` and the POM dependencies. The API is Scala-shaped (functions, contexts, collections). A small Scala facade can provide a simpler Java boundary. A dedicated Java compatibility test has not been performed.
+Java/Maven consumers use `io.github.mattwilkinsphoto:figaro_3:7.5.0` and the POM dependencies. The API is Scala-shaped (functions, contexts, collections). A small Scala facade can provide a simpler Java boundary. A dedicated Java compatibility test has not been performed.
 
 Prefer the normal library JAR. The `-fat.jar` bundles non-Scala runtime libraries but deliberately **omits the Scala runtime**, and is not a standalone executable application. Do not put both the thin JAR with its dependencies and the fat JAR on one classpath.
 
@@ -163,7 +163,7 @@ The [finite-set assessment](FINITE_SET_STATISTICS_RESEARCH.md) and
 [bounded plan](FINITE_SET_STATISTICS_PLAN.md) explain how set densities differ
 from variable-length collections. See the [Stage 1 record](FISST_VALIDATION_V1.md)
 and [research sources](RESEARCH_REFERENCES.md#rfs-01). Released Figaro 7.4.2
-does not ship a FISST API. The [7.5.0 source guide](FINITE_SETS.md) covers
+does not ship a FISST API. The [7.5.0 guide](FINITE_SETS.md) covers
 three population laws, direct observations and their [validation](FISST_STAGE2_RESULTS.md).
 For incomplete detections, see the [Stage 3 guide](FINITE_SET_OBSERVATIONS.md)
 and [noisy-scan validation](FISST_STAGE3_RESULTS.md). Check the [zero-weight query changes](MIGRATION.md#zero-weight-posterior-queries-750) when upgrading.

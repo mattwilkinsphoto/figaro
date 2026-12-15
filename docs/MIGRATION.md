@@ -19,7 +19,7 @@ val p = if (q.getTotalWeight == Double.NegativeInfinity) None
         else Some(q.probability(x, true))
 ```
 
-The 7.5.0 candidate also lets you handle the failure at the query itself:
+With [7.5.0 or 6.1.2](MAVEN_CENTRAL.md#zero-weight-query-releases), you can handle the failure at the query itself.
 
 ```scala
 import com.cra.figaro.util.ZeroTotalUnnormalizedProbabilityException

@@ -142,7 +142,7 @@ Recording DEC-02 through DEC-05 does not schedule their implementation.
 
 ## Random finite sets and finite set statistics
 
-**RFS-FOUNDATION-01 — Static support is in the 7.5.0 source candidate. Release review pending.**
+**RFS-FOUNDATION-01 — Static support shipped in 7.5.0.**
 The [literature-led feasibility assessment](docs/FINITE_SET_STATISTICS_RESEARCH.md)
 recommends a bounded random-finite-set distribution/likelihood foundation:
 Bernoulli, finite-intensity Poisson and IID-cluster laws, followed by small exact
@@ -154,7 +154,7 @@ protocol](docs/FISST_VALIDATION_V1.md). The original 7.4.1 evidence failure is
 retained; the [7.4.2 correction](docs/MIGRATION.md#importance-evidence-correction-742)
 passed the unchanged controls. See the [population guide](docs/FINITE_SETS.md) and
 [qualification and confirmation](docs/FISST_STAGE2_RESULTS.md). The [bounded noisy-observation API](docs/FINITE_SET_OBSERVATIONS.md)
-passed [both static panels](docs/FISST_STAGE3_RESULTS.md). See the [scope under review](docs/FISST_STAGE3_RESULTS.md#candidate-scope).
+passed [both static panels](docs/FISST_STAGE3_RESULTS.md). See the [validated scope](docs/FISST_STAGE3_RESULTS.md#candidate-scope).
 Multi-Bernoulli/labeled populations, PHD/CPHD,
 PMBM/GLMB, trajectory estimation and full-set information measures remain separate
 follow-up candidates. This milestone does not schedule a tracker,
