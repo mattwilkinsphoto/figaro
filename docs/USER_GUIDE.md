@@ -163,10 +163,10 @@ The [finite-set assessment](FINITE_SET_STATISTICS_RESEARCH.md) and
 [bounded plan](FINITE_SET_STATISTICS_PLAN.md) explain how set densities differ
 from variable-length collections. See the [Stage 1 record](FISST_VALIDATION_V1.md)
 and [research sources](RESEARCH_REFERENCES.md#rfs-01). Released Figaro 7.4.2
-does not ship a FISST API. The [Stage 2 branch guide](FINITE_SETS.md) covers
+does not ship a FISST API. The [7.5.0 source guide](FINITE_SETS.md) covers
 three population laws, direct observations and their [validation](FISST_STAGE2_RESULTS.md).
 For incomplete detections, see the [Stage 3 guide](FINITE_SET_OBSERVATIONS.md)
-and [noisy-scan validation](FISST_STAGE3_RESULTS.md).
+and [noisy-scan validation](FISST_STAGE3_RESULTS.md). Check the [zero-weight query changes](MIGRATION.md#zero-weight-posterior-queries-750) when upgrading.
 
 The root sbt project aggregates core and examples; publish `figaro`, not the root. See [JVM integration](../CONSUMER_BOUNDARY.md) for the library's dependency contract and release-readiness checklist.
 

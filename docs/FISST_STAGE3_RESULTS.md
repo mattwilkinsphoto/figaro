@@ -115,7 +115,15 @@ adverse case checks the original likelihood at an unusual scan size. A
 six-point scorer is impractical for typical scans at that clutter rate.
 No tail was removed or renormalized. The statistical panels are scalar.
 Bivariate support was checked deterministically. The optional dynamic
-experiment remains parked. Promotion requires separate review and CI.
+experiment remains parked.
+
+## Candidate scope
+
+[Stage 3 branch CI](https://github.com/mattwilkinsphoto/figaro/actions/runs/49474582586)
+and packaged-consumer checks covered the static APIs. The frozen runs above
+predate the [shared query repair](MIGRATION.md#zero-weight-posterior-queries-750).
+That guard concerns queries after total weight vanishes. The earlier results
+stand on their original inputs. Release review is pending.
 
 ## Reproduction
 

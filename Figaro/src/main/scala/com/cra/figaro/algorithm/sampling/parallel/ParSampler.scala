@@ -61,16 +61,16 @@ abstract class ParSampler(algs: Seq[ProbQuerySampler], targets: Reference[?]*)
 
   override protected[algorithm] def computeProjection[T](target: Reference[T]): List[(T, Double)] = {
     val algs = parAlgs.toList
-    val combinedTotalWeight = getTotalWeight
-    val flatWeightedProjections: List[(T, Double)] = algs flatMap { alg =>
-      // raise weights out of log space
-      val algWeight = math.exp(alg.getTotalWeight - combinedTotalWeight)
-
-      // projection is already raised from log space
-      val projection: List[(T, Double)] = alg.computeProjection(element(alg, target))
-      
-      // apply weight
-      projection map { case (v, w) => (v, w * algWeight) }
+    val workers = algs.map(alg => (alg, alg.getTotalWeight))
+    val combinedTotalWeight = util.logSumMany(workers.map(_._2))
+    if (combinedTotalWeight == Double.NegativeInfinity)
+      throw new util.ZeroTotalUnnormalizedProbabilityException
+    // An empty worker contributes no mass. Its local posterior is undefined.
+    val flatWeightedProjections: List[(T, Double)] = workers.flatMap {
+      case (_, Double.NegativeInfinity) => Nil
+      case (alg, total) =>
+        val algWeight = math.exp(total - combinedTotalWeight)
+        alg.computeProjection(element(alg, target)).map { case (v, w) => (v, w * algWeight) }
     }
     val groupedByValue = flatWeightedProjections groupBy (_._1)
     val combinedWeights = groupedByValue.view.mapValues { (group: List[(T, Double)]) =>

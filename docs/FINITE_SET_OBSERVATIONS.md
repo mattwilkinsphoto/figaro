@@ -1,6 +1,6 @@
 # Inferring a population from noisy observations
 
-**Stage 3 branch candidate.** Use the FISST branch for these examples.
+**Included in the 7.5.0 source candidate.** Build this checkout for the examples.
 Released 7.4.2 does not include this package.
 
 ## Overview
@@ -142,6 +142,8 @@ catch {
   check the model and sample budget before drawing conclusions. Never query a
   normalized posterior for that run. This is possible even when the evidence
   has positive density. The example checks total weight explicitly.
+  In 7.5.0 an unguarded posterior query raises
+  [ZeroTotalUnnormalizedProbabilityException](MIGRATION.md#zero-weight-posterior-queries-750).
 - Size or visit exhaustion throws `IllegalStateException`, numeric failure
   throws `ArithmeticException`, and cancellation throws `CancellationException`.
   Abort the run on failure. No retry or partial result is supported.

@@ -1,9 +1,8 @@
 # Stage 2 results for random finite sets
 
-**Passed on 2026-12-14 within the frozen scope.** This branch adds three Gaussian
+**Passed on 2026-12-14 within the frozen scope.** Stage 2 added three Gaussian
 population laws and static Figaro composition. It leaves stopping, sampling defaults
-and existing elements unchanged. Stage 3 noisy scans, tracking and promotion remain
-separate decisions. See the [user guide](FINITE_SETS.md), [protocol](FISST_VALIDATION_V1.md)
+and existing elements unchanged. See the subsequent [static candidate scope](FISST_STAGE3_RESULTS.md#candidate-scope). Tracking remains out of scope. See the [user guide](FINITE_SETS.md), [protocol](FISST_VALIDATION_V1.md)
 and research [RFS-01](RESEARCH_REFERENCES.md#rfs-01), [RFS-03](RESEARCH_REFERENCES.md#rfs-03)
 and [RFS-04](RESEARCH_REFERENCES.md#rfs-04).
 

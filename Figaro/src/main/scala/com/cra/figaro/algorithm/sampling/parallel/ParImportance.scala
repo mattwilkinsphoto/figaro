@@ -81,10 +81,15 @@ object ParImportance {
         * This method takes care of creating and running the necessary algorithms.
         */
       override def probabilityOfEvidence(evidence: List[NamedEvidence[?]]): Double = {
-        val poes = parAlgs.toList.map { alg => 
+        // Each worker computes a ratio. Check all denominators before asserting
+        // evidence on any universe, so refusal cannot leave a partial update.
+        if (parAlgs.toList.exists(_.logProbEvidence == Double.NegativeInfinity))
+          throw new com.cra.figaro.util.ZeroTotalUnnormalizedProbabilityException
+        val poes = parAlgs.toList.map { alg =>
           alg.probabilityOfEvidence(evidence)
         }
         val total = getTotalWeight
+        if (total == Double.NegativeInfinity) return 0.0
         val weightedPOEs = algs zip poes map { case (alg, poe) =>
           // raise from log space and apply to POE
           poe * math.exp(alg.getTotalWeight - total)

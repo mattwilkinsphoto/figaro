@@ -10,6 +10,12 @@ correct importance evidence. If you used
 `Importance.logProbEvidence` or incremental named evidence, read the
 [rerun guidance](docs/MIGRATION.md#importance-evidence-correction-742).
 
+**7.5.0 is under review in source.** Model [random finite sets](docs/FINITE_SETS.md)
+and [bounded noisy observations](docs/FINITE_SET_OBSERVATIONS.md). See the
+[zero-weight migration guide](docs/MIGRATION.md#zero-weight-posterior-queries-750)
+before querying importance results on either published line. Stopping rules and
+sampling defaults are unchanged.
+
 ## Quick start: three steps
 
 Prerequisites: Git, JDK 17 on your path, and an sbt runner. sbt downloads the compiler and uses `project/build.properties`; you do not need a separate Scala installation. The first build needs internet access.

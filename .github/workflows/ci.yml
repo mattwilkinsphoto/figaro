@@ -19,7 +19,7 @@ defaults:
     shell: bash
 
 env:
-  FIGARO_VERSION: 7.4.2
+  FIGARO_VERSION: 7.5.0
   FIGARO_CAPABILITY_CHECK: 'true'
   FIGARO_BUDGET_CHECK: 'true'
   FIGARO_FIXED_BUDGET_CHECK: 'true'
@@ -109,7 +109,7 @@ jobs:
         run: |
           export FIGARO_RELEASE_MAVEN_ROOT="$GITHUB_WORKSPACE/target/capability-preflight/maven"
           export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-${FIGARO_VERSION}.jar | cut -d' ' -f1)"
-          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-local-actions" "runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck"
+          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-local-actions" "runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck; runMain FisstConsumerCheck"
       - name: Reproduce diagnostic defect in immutable published 7.4.0
         working-directory: tools/acceptance-consumer
         env:
@@ -202,7 +202,7 @@ jobs:
       - name: Compile all source sets
         run: sbt --server --batch -v "clean; compile; Test / compile"
 
-      - name: Check binary compatibility with 7.0.0 through 7.4.1
+      - name: Check binary compatibility with 7.0.0 through 7.4.2
         # Separate tasks keep a failed compatibility gate from being masked.
         run: sbt --server --batch "figaro / mimaReportBinaryIssues"
 
@@ -221,7 +221,7 @@ jobs:
         run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.modernization.FisstBoundaryTest com.cra.figaro.test.modernization.FisstStage2Test com.cra.figaro.test.modernization.FisstStage3Test"
 
       - name: Check importance evidence accounting
-        run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.algorithm.sampling.ImportanceEvidenceTest"
+        run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.algorithm.sampling.ImportanceEvidenceTest com.cra.figaro.test.algorithm.sampling.ZeroWeightQueryTest"
 
       - name: Run documented quick start and common patterns
         run: >-
@@ -541,6 +541,9 @@ jobs:
       - name: Check Scala 3 TASTy and guided client compatibility with 7.4.1
         run: sbt --server --batch "figaro / packageBin; compatibility741 / runMain CompatibilityCheck target/out/jvm/scala-3.9.0/figaro/figaro_3-$FIGARO_VERSION.jar 7.4.1"
 
+      - name: Check Scala 3 TASTy and guided client compatibility with 7.4.2
+        run: sbt --server --batch "figaro / packageBin; compatibility742 / runMain CompatibilityCheck target/out/jvm/scala-3.9.0/figaro/figaro_3-$FIGARO_VERSION.jar 7.4.2"
+
       - name: Run deterministic parallel-structure regressions
         run: |
           sbt --server --batch 'figaro / Test / testOnly com.cra.figaro.test.algorithm.filtering.ParParticleFilterTest -- -z "splitting up the particle indices over threads"'
@@ -589,7 +592,7 @@ jobs:
         working-directory: tools/acceptance-consumer
         run: |
           export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-${FIGARO_VERSION}.jar | cut -d' ' -f1)"
-          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-local-actions" "runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck"
+          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-local-actions" "runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck; runMain FisstConsumerCheck"
 
       - name: Build Maven-layout release bundle
         run: |
@@ -602,7 +605,7 @@ jobs:
         run: |
           export FIGARO_RELEASE_MAVEN_ROOT="$GITHUB_WORKSPACE/target/capability-bundle/maven"
           export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-${FIGARO_VERSION}.jar | cut -d' ' -f1)"
-          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-bundle-actions" "clean; runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck"
+          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-bundle-actions" "clean; runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck; runMain FisstConsumerCheck"
 
       - name: Generate CycloneDX SBOM from the assembled runtime
         uses: anchore/sbom-action@v0.24.0

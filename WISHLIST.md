@@ -142,7 +142,7 @@ Recording DEC-02 through DEC-05 does not schedule their implementation.
 
 ## Random finite sets and finite set statistics
 
-**RFS-FOUNDATION-01 — Stage 2 and 3 branch candidates passed both panels. No runtime API shipped.**
+**RFS-FOUNDATION-01 — Static support is in the 7.5.0 source candidate. Release review pending.**
 The [literature-led feasibility assessment](docs/FINITE_SET_STATISTICS_RESEARCH.md)
 recommends a bounded random-finite-set distribution/likelihood foundation:
 Bernoulli, finite-intensity Poisson and IID-cluster laws, followed by small exact
@@ -152,12 +152,12 @@ supply set-density semantics. See [provenance](docs/RESEARCH_REFERENCES.md#rfs-0
 The [bounded plan](docs/FINITE_SET_STATISTICS_PLAN.md) now has a [frozen validation
 protocol](docs/FISST_VALIDATION_V1.md). The original 7.4.1 evidence failure is
 retained; the [7.4.2 correction](docs/MIGRATION.md#importance-evidence-correction-742)
-passed the unchanged controls. See the [candidate guide](docs/FINITE_SETS.md) and
+passed the unchanged controls. See the [population guide](docs/FINITE_SETS.md) and
 [qualification and confirmation](docs/FISST_STAGE2_RESULTS.md). The [bounded noisy-observation API](docs/FINITE_SET_OBSERVATIONS.md)
-passed [both static panels](docs/FISST_STAGE3_RESULTS.md). Promotion requires separate review.
+passed [both static panels](docs/FISST_STAGE3_RESULTS.md). See the [scope under review](docs/FISST_STAGE3_RESULTS.md#candidate-scope).
 Multi-Bernoulli/labeled populations, PHD/CPHD,
 PMBM/GLMB, trajectory estimation and full-set information measures remain separate
-follow-up candidates. This candidate does not schedule a tracker,
+follow-up candidates. This milestone does not schedule a tracker,
 reopen parked experiments, change released stopping or defaults, or supersede the
 separate finite-horizon MDP review. Promotion requires an approved bounded contract
 and independent validation.

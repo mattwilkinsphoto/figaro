@@ -1,6 +1,6 @@
 # Random finite sets in Figaro
 
-**Stage 2 branch candidate.** Build this checkout to use these examples. The
+**Included in the 7.5.0 source candidate.** Build this checkout to use these examples. The
 published 7.4.2 library supplies the corrected evidence engine but lacks this package.
 
 ## Overview
@@ -16,7 +16,7 @@ sequence instead if order matters or identical coordinates are meaningful.
 
 ## Quick start
 
-1. In the branch's Figaro Scala console, import the types and choose explicit
+1. In the checkout's Figaro Scala console, import the types and choose explicit
    limits. The Gaussian's second argument is a **standard deviation**.
 
 ```scala

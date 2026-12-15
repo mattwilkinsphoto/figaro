@@ -9,7 +9,7 @@ Documentation integration approved 2026-12-11. The subsequent
 controls after separate implementation authorization. Its refined contracts supersede
 ambiguities in the initial outline below; documenting them does not approve coding
 or promotion. **2026-12-13 update:** [Stage 1 validation](FISST_VALIDATION_V1.md)
-passed locally after the evidence repair. FISST remains test-only.
+passed locally after the evidence repair. At that stage FISST remained test-only. See the [subsequent static implementation](FINITE_SET_STATISTICS_PLAN.md) for the 7.5.0 candidate.
 
 Research provenance: [RFS-01](RESEARCH_REFERENCES.md#rfs-01),
 [RFS-02](RESEARCH_REFERENCES.md#rfs-02), [RFS-03](RESEARCH_REFERENCES.md#rfs-03).

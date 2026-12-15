@@ -28,6 +28,11 @@ Compile / unmanagedSourceDirectories ++= {
   if (sys.env.get("FIGARO_GUIDED_FIXED_CHECK").contains("true")) Seq(baseDirectory.value / "src" / "guided" / "scala")
   else Seq.empty
 }
+// Keep the 7.4.0 negative control and previous Central checks independent of FISST.
+Compile / unmanagedSourceDirectories ++= {
+  if (sys.env.get("FIGARO_VERSION").contains("7.5.0")) Seq(baseDirectory.value / "src" / "fisst" / "scala")
+  else Seq.empty
+}
 // When testing the release bundle, exclude Ivy local so a cached publishLocal
 // cannot hide a broken Maven layout or POM.
 externalResolvers ~= { defaults =>
