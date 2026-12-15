@@ -18,7 +18,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from check_acceptance_artifacts import LEGAL, validate
 
-VERSION = '6.1.1'
+VERSION = '6.1.2'
 PREFIX = f'maven/io/github/mattwilkinsphoto/figaro_3/{VERSION}/'
 
 

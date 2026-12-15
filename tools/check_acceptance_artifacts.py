@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 LEGAL = {'META-INF/LICENSE': 'LICENSE', 'META-INF/FigaroAttributions.txt': 'FigaroAttributions.txt',
          'META-INF/ArviZ-LICENSE.txt': 'ArviZ-LICENSE.txt'}
-FAT_LICENSE = 'META-INF/LICENSE_figaro-6.1.1'
+FAT_LICENSE = 'META-INF/LICENSE_figaro-6.1.2'
 REQUIRED = ('com/cra/figaro/language/Universe.class',
             'com/cra/figaro/library/atomic/continuous/ConditionalCopulaDistribution.class',
             'com/cra/figaro/library/atomic/continuous/GaussVonMisesMixtureFit$.class',
@@ -119,7 +119,7 @@ def main():
     args = parser.parse_args()
     legal = {key: (args.legal_root / value).read_bytes() for key, value in LEGAL.items()}
     for kind, suffix in (('thin',''),('fat','-fat'),('sources','-sources'),('javadoc','-javadoc')):
-        path = args.directory / f'figaro_3-6.1.1{suffix}.jar'
+        path = args.directory / f'figaro_3-6.1.2{suffix}.jar'
         with ZipFile(path) as archive:
             entries = validate(archive,kind,legal)
         print(json.dumps({'artifact':path.name,'entries':entries,

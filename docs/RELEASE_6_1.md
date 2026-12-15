@@ -1,8 +1,17 @@
 # Figaro 6.1 release and acceptance
 
+## 6.1.2 maintenance release
+
+Use `"io.github.mattwilkinsphoto" %% "figaro" % "6.1.2"` for the
+[zero-weight query correction](MIGRATION.md#zero-weight-posterior-queries-612).
+This patch retains the 6.1.1 evidence correction and the 6.x API. It rejects
+undefined posterior queries and ignores empty workers when combining a valid
+parallel posterior. Check older results for NaNs, especially with sparse evidence.
+Sampling defaults and stopping are unchanged.
+
 ## 6.1.1 corrective release
 
-Use `"io.github.mattwilkinsphoto" %% "figaro" % "6.1.1"` for the
+Version 6.1.1 introduced the
 [importance evidence correction](MIGRATION.md#importance-evidence-correction-611).
 Review affected absolute and incremental evidence from 6.1.0. The patch changes
 only the initial and reset log sum, without altering sampling, stopping or defaults.

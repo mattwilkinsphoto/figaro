@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - codex/importance-evidence-611
+      - codex/zero-weight-612
       - modernize/**
       - release/**
   pull_request:
@@ -43,7 +44,7 @@ jobs:
         working-directory: tools/acceptance-consumer
         run: |
           export FIGARO_RELEASE_MAVEN_ROOT="$GITHUB_WORKSPACE/target/release61-preflight/maven"
-          export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1.jar | cut -d' ' -f1)"
+          export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2.jar | cut -d' ' -f1)"
           sbt --server --batch "runMain FigaroConsumerCheck; runMain ImportanceEvidenceConsumerCheck"
 
   gvm-bhattacharyya-research:
@@ -427,8 +428,8 @@ jobs:
       - name: Record artifact checksums
         run: |
           sha256sum \
-            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1.jar \
-            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1-fat.jar \
+            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2.jar \
+            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2-fat.jar \
             > "$RUNNER_TEMP/figaro-artifacts.sha256"
 
       - name: Verify clean rebuild is byte-for-byte reproducible
@@ -441,7 +442,7 @@ jobs:
           sha256sum --check "$RUNNER_TEMP/figaro-artifacts.sha256"
 
       - name: Check importance evidence accounting
-        run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.algorithm.sampling.ImportanceEvidenceTest"
+        run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.algorithm.sampling.ImportanceEvidenceTest com.cra.figaro.test.algorithm.sampling.ZeroWeightQueryTest"
       - name: Build classifiers and verify local Maven publication
         run: >-
           sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-repro-b"
@@ -453,7 +454,7 @@ jobs:
       - name: Verify independently published consumer
         working-directory: tools/acceptance-consumer
         run: |
-          export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1.jar | cut -d' ' -f1)"
+          export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2.jar | cut -d' ' -f1)"
           sbt --server --batch "runMain FigaroConsumerCheck; runMain ImportanceEvidenceConsumerCheck"
 
       - name: Build Maven-layout release bundle
@@ -463,13 +464,13 @@ jobs:
         working-directory: tools/acceptance-consumer
         run: |
           export FIGARO_RELEASE_MAVEN_ROOT="$GITHUB_WORKSPACE/target/release61-bundle/maven"
-          export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1.jar | cut -d' ' -f1)"
+          export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2.jar | cut -d' ' -f1)"
           sbt --server --batch "clean; runMain FigaroConsumerCheck; runMain ImportanceEvidenceConsumerCheck"
 
       - name: Generate CycloneDX SBOM from the assembled runtime
         uses: anchore/sbom-action@v0.24.0
         with:
-          file: target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1-fat.jar
+          file: target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2-fat.jar
           format: cyclonedx-json
           output-file: Figaro.cdx.json
           artifact-name: figaro-cyclonedx-sbom
@@ -480,11 +481,11 @@ jobs:
         with:
           name: figaro-java17-scala3-sbt2
           path: |
-            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1.jar
-            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1-fat.jar
-            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1-sources.jar
-            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1-javadoc.jar
-            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.1.pom
-            target/release61-bundle/figaro-6.1.1-maven.zip
-            target/release61-bundle/figaro-6.1.1-maven.zip.sha256
+            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2.jar
+            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2-fat.jar
+            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2-sources.jar
+            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2-javadoc.jar
+            target/out/jvm/scala-3.9.0/figaro/figaro_3-6.1.2.pom
+            target/release61-bundle/figaro-6.1.2-maven.zip
+            target/release61-bundle/figaro-6.1.2-maven.zip.sha256
           if-no-files-found: error

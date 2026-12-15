@@ -136,6 +136,7 @@ object Importance {
        */
       override def probabilityOfEvidence(evidence: List[NamedEvidence[?]]): Double = {
         val logPartition = logProbEvidence
+        if (logPartition == Double.NegativeInfinity) throw new ZeroTotalUnnormalizedProbabilityException
         this.universe.assertEvidence(evidence)
         if (active) kill()
         start()
@@ -150,9 +151,8 @@ object Importance {
   def probability[T](target: Element[T], predicate: T => Boolean)(implicit universe: Universe): Double = {
     val alg = Importance(10000, target)(using universe)
     alg.start()
-    val result = alg.probability(target, predicate)
-    alg.kill()
-    result
+    try alg.probability(target, predicate)
+    finally alg.kill()
   }
 
   /**
@@ -168,9 +168,8 @@ object Importance {
     val jointElement = Container[Any](targets.asInstanceOf[Seq[Element[Any]]]*).foldLeft(List[Any]())((l: List[Any], i: Any) => l :+ i)
     val alg = Importance(10000, jointElement)(using universe)
     alg.start()
-    val posterior = alg.sampleFromPosterior(jointElement)
-    alg.kill()
-    posterior
+    try alg.sampleFromPosterior(jointElement)
+    finally alg.kill()
   }
 
   /**

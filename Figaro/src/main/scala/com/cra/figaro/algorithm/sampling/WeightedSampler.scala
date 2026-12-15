@@ -79,7 +79,10 @@ abstract class WeightedSampler(override val universe: Universe, targets: Element
 
   override protected[algorithm] def computeProjection[T](target: Element[T]): List[(T, Double)] = {
     val weightSeen = allWeightsSeen.find(_._1 == target).get._2.asInstanceOf[Map[T, Double]]
-    weightSeen.view.mapValues(s => math.exp(s - getTotalWeight)).toList
+    val total = getTotalWeight
+    // A zero total has a valid log evidence estimate but no normalized posterior.
+    if (total == Double.NegativeInfinity) throw new ZeroTotalUnnormalizedProbabilityException
+    weightSeen.view.mapValues(s => math.exp(s - total)).toList
   }
   
   def sampleFromPosterior[T](element: Element[T]): LazyList[T] = {

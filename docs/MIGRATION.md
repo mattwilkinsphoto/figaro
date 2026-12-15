@@ -1,5 +1,48 @@
 # Migrating to Scala 3 and sbt 2
 
+## Zero-weight posterior queries (6.1.2)
+
+**Check earlier importance results for NaNs**, especially when every draw
+misses a narrow region of positive likelihood. The same failure occurs on
+6.1.0 and 6.1.1 with four draws of a constant whose log constraint always
+returns negative infinity. The evidence estimate is zero, so its logarithm
+is negative infinity. The posterior would require dividing zero by zero.
+The earlier [evidence correction](#importance-evidence-correction-611)
+addresses a different accumulator.
+
+With an active sampler `q` and a Boolean target `x`, older code could silently
+propagate a NaN from `val p = q.probability(x, true)`. This guard works across
+versions for a completed serial run:
+
+```scala
+val p = if (q.getTotalWeight == Double.NegativeInfinity) None
+        else Some(q.probability(x, true))
+```
+
+The 6.1.2 patch also lets you handle the failure at the query itself:
+
+```scala
+import com.cra.figaro.util.ZeroTotalUnnormalizedProbabilityException
+val p = try Some(q.probability(x, true))
+        catch { case _: ZeroTotalUnnormalizedProbabilityException => None }
+```
+
+- Weighted posterior probabilities, expectations and distributions now
+  refuse an all-zero sample, consistent with posterior draws. You can still
+  read `getTotalWeight` and `Importance.logProbEvidence`. Always release
+  the algorithm in a `finally` block. No retry or fallback is automatic.
+- A finite log weight such as −1000 counts as positive even if exponentiating
+  it gives zero. Check the log total directly. A missing posterior is a reason
+  to inspect support, evidence, proposals and sample budget. A finite run
+  alone cannot establish whether evidence is impossible.
+- Parallel posterior queries ignore workers with no mass. Earlier versions
+  could produce NaN even with a positive combined total. Check those results
+  separately. Stop an anytime sampler before reading a stable result.
+- Incremental `probabilityOfEvidence` needs a positive baseline. The parallel
+  implementation computes a ratio per worker, so it refuses even one zero
+  baseline before changing any worker. A zero numerator over valid baselines
+  gives probability zero. The existing positive-weight estimator is unchanged.
+
 ## Importance evidence correction (6.1.1)
 
 **Review prior work that used absolute or incremental evidence.** The problem
