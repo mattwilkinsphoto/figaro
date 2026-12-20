@@ -285,6 +285,46 @@ they do not stage or publish anything. Actions are pinned to commit hashes.
    exercises the integration checks. Choose **verify** to repeat these read-only
    availability and consumer checks later.
 
+### Estimate publication size
+
+The development build posts a size table in the GitHub Actions job summary
+and includes `publication-size.json` with the JVM artifacts. This is an
+advisory estimate. It has no size cutoff and uses no publishing credentials.
+A malformed bundle fails validation regardless of size.
+
+To inspect a locally built release bundle, run the following from the repository
+root, substituting the version and path for your build.
+
+```sh
+python3 -B tools/publication_size.py target/capability-bundle/figaro-7.6.0-maven.zip 7.6.0
+```
+
+The report verifies the four artifact hashes against the bundle manifest.
+It counts the library, sources, Scaladoc and POM once each. The publisher adds
+four checksums per file and a detached signature. The estimate uses the
+observed 659 bytes per signature. The GitHub assembly, enclosing ZIP and
+GitHub-only metadata are excluded. The total is a file-size estimate, not
+a reading of the account. The monthly rows show additional decimal MB for
+one through four similarly sized releases. Repeated CI builds use no Central
+publication capacity.
+
+Before a release, check the organization in the
+[Usage Center](https://central.sonatype.com/publishing/usage).
+Append `--used-bytes` followed by the current calendar month's usage in bytes
+to project the total after **one** new release. Include all namespaces and
+maintenance lines in that input. Do not add a release that is already counted.
+Use Sonatype's [publishing limits](https://central.sonatype.org/publish/maven-central-publishing-limits/)
+and [size guidance](https://central.sonatype.org/publish/reducing-publishing-usage/)
+when comparing the projection with available capacity.
+
+After verifying a new public release, record its four file sizes in
+`HISTORY` in `tools/publication_size.py` and the published total in
+`tools/test_publication_size.py`. Use the
+[Central version directories](https://repo.maven.apache.org/maven2/io/github/mattwilkinsphoto/figaro_3/).
+The table compares against earlier recorded versions on the same major line.
+Refresh the signature estimate if the signing format changes. These records
+are independent of the publishing pins and release eligibility policy.
+
 ### Source and publisher checks
 
 For **7.6.0**, a successful push CI run on `main` at the exact approved release

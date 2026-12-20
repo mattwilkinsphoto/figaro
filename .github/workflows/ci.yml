@@ -606,6 +606,11 @@ jobs:
           if [[ "$FIGARO_VERSION" == *-SNAPSHOT ]]; then candidate_args+=(--candidate); fi
           python3 -B tools/build_release_bundle.py target/out/jvm/scala-3.9.0/figaro target/capability-bundle "${candidate_args[@]}" --version "$FIGARO_VERSION"
 
+      - name: Report projected Maven Central publication size
+        run: |
+          python3 -B tools/test_publication_size.py
+          python3 -B tools/publication_size.py "target/capability-bundle/figaro-${FIGARO_VERSION}-maven.zip" "$FIGARO_VERSION" --json target/publication-size.json >> "$GITHUB_STEP_SUMMARY"
+
       - name: Verify release-bundle consumer without Ivy local
         working-directory: tools/acceptance-consumer
         run: |
@@ -633,5 +638,6 @@ jobs:
             target/out/jvm/scala-3.9.0/figaro/figaro_3-${{ env.FIGARO_VERSION }}-javadoc.jar
             target/out/jvm/scala-3.9.0/figaro/figaro_3-${{ env.FIGARO_VERSION }}.pom
             target/capability-bundle/figaro-${{ env.FIGARO_VERSION }}-maven.zip
+            target/publication-size.json
             target/capability-bundle/figaro-${{ env.FIGARO_VERSION }}-maven.zip.sha256
           if-no-files-found: error
