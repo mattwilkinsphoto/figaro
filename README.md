@@ -10,6 +10,11 @@ reject undefined posterior queries and retain the importance evidence correction
 `Importance.logProbEvidence` or incremental named evidence, read the
 [rerun guidance](docs/MIGRATION.md#importance-evidence-correction-742).
 
+**7.6.0 preview, pending publication.** [Finite-horizon MDPs](docs/FINITE_HORIZON_MDP.md)
+let you evaluate a known policy, optimize actions by stage and query short trajectories.
+See the [qualification record](docs/FINITE_HORIZON_MDP_RESULTS.md). The dependency
+instructions below still target the published library.
+
 **New in 7.5.0.** Model [random finite sets](docs/FINITE_SETS.md)
 and [bounded noisy observations](docs/FINITE_SET_OBSERVATIONS.md). See the
 [zero-weight migration guide](docs/MIGRATION.md#zero-weight-posterior-queries-750)

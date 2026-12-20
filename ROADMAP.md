@@ -68,10 +68,11 @@ calibration or default changes follow.
 
 ### Finite-horizon decisions
 
-DEC-01 has a [local finite-horizon candidate](docs/FINITE_HORIZON_MDP.md).
-[Local validation](docs/FINITE_HORIZON_MDP_RESULTS.md) passed. Remote CI and independent
-review are required before promotion. Partial observability and information gathering
-remain separate candidates. Fixed-budget boundary-sensitive mixture reduction is parked.
+**DEC-01 qualified for 7.6.0.** The [finite-horizon planner](docs/FINITE_HORIZON_MDP.md)
+evaluates and optimizes deterministic policies for known, fully observed models.
+[Independent checks and branch CI](docs/FINITE_HORIZON_MDP_RESULTS.md) passed.
+Publication is pending. Partial observability and information gathering remain
+separate candidates. Fixed-budget boundary-sensitive mixture reduction is parked.
 Stopping and defaults remain unchanged.
 
 ### Released and completed milestones

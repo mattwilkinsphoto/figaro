@@ -1,6 +1,6 @@
 # DEC-01 qualification record
 
-**Local candidate only. Promotion remains on hold.** [Guide](FINITE_HORIZON_MDP.md) ·
+**Qualified for 7.6.0. Publication pending.** [Guide](FINITE_HORIZON_MDP.md) ·
 [Plan](FINITE_HORIZON_MDP_PLAN.md) · [DEC-01](RESEARCH_REFERENCES.md#dec-01) ·
 [MDP-01](RESEARCH_REFERENCES.md#mdp-01) · [MDP-02](RESEARCH_REFERENCES.md#mdp-02)
 
@@ -47,7 +47,7 @@ consumer compiled against the resulting candidate JAR and runtime dependencies,
 checked the class origin and ran fixed-policy evaluation, optimization and trajectory
 queries on one replacement table. All 80 cases were checked again on this JAR.
 The 43 existing tests and seven [new controls](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FiniteHorizonTest.scala)
-passed together. This local packaging exercise does not replace the sbt CI pipeline.
+passed together. The subsequent remote checks are recorded below.
 
 The 30 resource configurations cover horizons 1, 8 and 32, states 4, 16 and 64, actions
 2 and 4, with fanout four and dense transitions (coincident cases counted once).
@@ -66,8 +66,39 @@ construction, optimization and query took about 73, 141 and 17 ms. Tabular const
 optimization and graph query took about 14, 4 and 11 ms. Run order, startup and class
 loading make these observations unsuitable for estimating speedup.
 
+## Independent promotion review
+
+[Branch CI for 02c2c0d2](https://github.com/mattwilkinsphoto/figaro/actions/runs/50579037665)
+passed all five jobs, including 21 tests across the new and existing decision suites.
+An external Scala consumer ran the original controls and fresh checks against the CI
+library, also verified inside the Maven bundle. Its build still used the 7.5.0
+version string. Only the original published 7.5.0 is available under that coordinate.
+The review compared all 2,443 existing class and TASTy entries with the published JAR.
+Every one matched. All 32 additions belonged to FiniteHorizon.
+
+| Additional check | Finding |
+| --- | --- |
+| Forward enumeration of 52 fresh models | 23,731 rational path evaluations and zero observed optimal-policy regret |
+| Optimized, first legal and last legal policies | All 156 evaluations agreed on values and path distributions across 1,135 support entries. Six optimal action comparisons were ambiguous under the original rule. |
+| Independent probability-flow optimization | All 52 fresh and 64 larger original initial values agreed within 2.14 × 10⁻¹⁴. These panels overlap. |
+| Work and cleanup | Exactly 1,000 paths succeeded. At 1,001 the query callback was never entered. Underflow was refused and a failed query restored the caller’s context. |
+
+The fresh panel used CPython 3.12, seed 75122026, 48 generated short models and four
+controls covering information timing, early payment, ties and zero horizon. It
+enumerated deterministic policies, expanded paths forward and accumulated discounted
+returns with rational arithmetic. The original tolerance and tie rules remained in force.
+The separate linear program used one nonnegative flow per legal stage, state and
+action, with inflow equal to outflow, discounted transition rewards and horizon salvage.
+It checks the initial optimum. Unreachable states still need the all-state comparison.
+See [MDP-02](RESEARCH_REFERENCES.md#mdp-02) for the method.
+
+The checks used separate algorithms and a separately compiled consumer. No external
+human review is claimed. The [original control programs](../tools/finite-horizon/README.md)
+cover the 80-case panel. The fresh panel was a separate review exercise.
+
 ## Promotion decision
 
-Keep the candidate separate from published releases. Remote CI and independent review
-of information and reward semantics are still required. No release, merge, new default,
-stopping change or general POMDP support is implied.
+Accept the bounded, opt-in API for 7.6.0. The table uses the observable state at the
+time of decision. The trajectory bridge follows an already chosen policy. No change
+to existing inference defaults or stopping rules is required. General POMDPs,
+unbounded graphs and guarantees for ill-conditioned near ties remain outside scope.

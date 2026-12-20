@@ -1,7 +1,10 @@
 # Finite-horizon decisions
 
-**Development candidate.** This API is absent from published 7.5.0. Use a build containing
-[FiniteHorizon.scala](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizon.scala).
+**Qualified for 7.6.0, pending publication.** Published 7.5.0 does not include this API.
+To try it before publication, use a source checkout containing
+[FiniteHorizon.scala](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizon.scala)
+and run `sbt "figaro / console"` from the repository root. Paste the Scala examples in order.
+
 See the [qualification record](FINITE_HORIZON_MDP_RESULTS.md), [plan](FINITE_HORIZON_MDP_PLAN.md)
 and [MDP-01](RESEARCH_REFERENCES.md#mdp-01).
 
@@ -108,12 +111,15 @@ Handle the left branch explicitly. A refusal produces no partial policy.
 `Model` exposes initial, rows, discount, salvage, terminal, horizon, work and corrections.
 `Work(entries,cells,operations)` records structural counts. Each
 `Correction(stage,state,action,rowSum,maxChange)` reports the original sum and largest
-absolute adjustment. Stage and state are −1 for initial probabilities. Positive entries
-are preserved, exact zeros removed. Rows outside an absolute 1e-12 sum tolerance fail.
+absolute adjustment. Stage and state are −1 for initial probabilities. The initial vector retains all state
+indices, including zeros. Transition rows omit only exact zero weights. Rows outside an absolute 1e-12 sum tolerance fail.
 
 `Solution` exposes model, values, policy, gaps and expected. The gap is the difference
 between the best and second-best one-step alternatives under that continuation, with
-None for fewer than two options. Inspect small gaps before acting. Double arithmetic
+None for fewer than two options. A fixed policy can choose a lower-ranked action.
+For example, if the three returns are 7, 5 and −10, the gap is 2 even if the policy
+chooses −10. Its one-step loss is 17. Compare the two solutions’ expected returns
+to measure the cost of following a policy over the whole horizon. Inspect small gaps before acting. Double arithmetic
 can obscure close choices. The generated [method inventory](api/com.cra.figaro.library.decision.md)
 includes compiler-generated methods.
 

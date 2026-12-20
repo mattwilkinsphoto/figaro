@@ -2,8 +2,8 @@
 
 ## Overview
 
-For the separate development candidate see [finite-horizon planning](FINITE_HORIZON_MDP.md).
-The examples in that guide need a candidate build.
+For a known, fully observed decision problem, see [finite-horizon planning](FINITE_HORIZON_MDP.md).
+Its examples require the 7.6.0 candidate. Published 7.5.0 users can still use the existing decision APIs.
 
 Figaro is an embedded probabilistic programming library. A normal Scala value says “the temperature is 20.” An `Element[Double]` describes a distribution of possible temperatures. Connect elements to describe a model, attach observations, and ask an inference algorithm for probabilities or expectations.
 
@@ -156,11 +156,11 @@ For concurrent Monte Carlo, start with the opt-in [seeded parallel importance sa
 | `util` | Numeric, collection, and display helpers |
 | `FigaroExamples` / sbt `examples` | Runnable models depending on core; not a dependency for your application |
 
-Existing decision/utility APIs are building blocks for sequential decisions, not a
-dedicated MDP/POMDP toolkit. Streamlined finite-horizon MDP support and related
-planning extensions are [wishlist candidates](../WISHLIST.md#decision-making-and-planning),
-not shipped APIs. See [decision research provenance](RESEARCH_REFERENCES.md#dec-01)
-for the legacy tutorial and current source/test mapping.
+Use [FiniteHorizon](FINITE_HORIZON_MDP.md) to compare a fixed policy with the best
+time-dependent one on a finite table. Use `Decision` and utility elements for a manually
+constructed influence diagram. A sensor reading alone need not reveal the state.
+Belief-space planning remains on the [wishlist](../WISHLIST.md#decision-making-and-planning).
+See the [decision references](RESEARCH_REFERENCES.md#dec-01).
 
 The [finite-set assessment](FINITE_SET_STATISTICS_RESEARCH.md) and
 [bounded plan](FINITE_SET_STATISTICS_PLAN.md) explain how set densities differ

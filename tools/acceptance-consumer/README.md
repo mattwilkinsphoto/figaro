@@ -1,5 +1,11 @@
 # Independent Figaro consumer check
 
+With `FIGARO_VERSION=7.6.0`, include `runMain FiniteHorizonConsumerCheck` after
+`runMain FisstConsumerCheck` in both consumer runs. Supply the independently recorded
+thin JAR digest as `FIGARO_EXPECTED_SHA256`. The planner check exercises the
+[three-shift replacement example](../../docs/FINITE_HORIZON_MDP.md) against
+the packaged API. Earlier published coordinates exclude the new source.
+
 This standalone build tests the published dependency boundary, not a source-project
 dependency. It exists to catch stale snapshots, missing runtime dependencies and example/
 test classpath leakage that an in-repository example could miss.

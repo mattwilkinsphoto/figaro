@@ -75,19 +75,15 @@ and [INF-17](docs/RESEARCH_REFERENCES.md#inf-17). Caller-specified blocks also r
 
 ## Decision-making and planning
 
-**DEC-01 approved for bounded development.** [Plan and gates](docs/FINITE_HORIZON_MDP_PLAN.md). DEC-02 through DEC-05 remain unscheduled.
+**DEC-01 qualified for 7.6.0, pending publication.** DEC-02 through DEC-05
+remain unscheduled. The [bounded plan](docs/FINITE_HORIZON_MDP_PLAN.md) defines
+the distinction between a fully observed state and a belief about hidden state.
 
-The goal is streamlined basic Markov decision process (MDP) support: describe states,
-actions, transitions and rewards once, rather than repeatedly hand-building a
-time-unrolled decision graph. Reuse existing Figaro machinery where appropriate;
-do not build a universal planning or reinforcement-learning framework first.
-
-Figaro already has `Decision`, utility elements, single-decision algorithms and
-`MultiDecision*` algorithms using backward induction over ordered decisions.
-These are foundations, not a dedicated, validated MDP/POMDP toolkit. See the legacy
-tutorial and source/test map in [DEC-01](docs/RESEARCH_REFERENCES.md#dec-01).
-These candidates do not change released stopping estimators, inference defaults,
-or the disposition of parked research.
+Use the planner when legal actions, transition probabilities and rewards are known.
+For manually structured utility models, Figaro still provides `Decision` and
+`MultiDecision*` algorithms. See [DEC-01](docs/RESEARCH_REFERENCES.md#dec-01)
+for the tutorial and source mapping. Existing inference defaults, stopping rules
+and parked research remain unchanged.
 
 | ID | Capability class | First useful scope | Later extensions / boundaries |
 | --- | --- | --- | --- |
@@ -102,9 +98,9 @@ or the disposition of parked research.
 The [assessment](docs/FINITE_HORIZON_MDP_RESEARCH.md) supports comparing the
 existing decision algorithms with exact finite tabular planning and trajectory queries.
 
-The [local candidate](docs/FINITE_HORIZON_MDP.md) covers fixed-policy evaluation,
-optimization and bounded trajectory queries. See the [qualification and remaining gates](docs/FINITE_HORIZON_MDP_RESULTS.md).
-No published MDP API or later planning milestone is implied.
+The [planner](docs/FINITE_HORIZON_MDP.md) covers fixed-policy evaluation,
+optimization and bounded trajectory queries. The [qualification record](docs/FINITE_HORIZON_MDP_RESULTS.md)
+explains why the table can solve models that exceed the path budget.
 
 ## Random finite sets and finite set statistics
 

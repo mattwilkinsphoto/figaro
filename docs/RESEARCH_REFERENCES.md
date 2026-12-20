@@ -62,7 +62,7 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 | Common families, matrix/correlation priors | [DIST-01](#dist-01), [DIST-02](#dist-02), [DIST-03](#dist-03) |
 | Conditional copulas and observation semantics | [MOD-01](#mod-01), [MOD-02](#mod-02) |
 | JVM collection benchmarking and forked-worker completion validation | [ENG-01](#eng-01) |
-| Existing decision algorithms and proposed streamlined MDP support | [DEC-01](#dec-01), [MDP-01](#mdp-01), [MDP-02](#mdp-02) |
+| Existing decision algorithms and qualified finite-horizon MDP support | [DEC-01](#dec-01), [MDP-01](#mdp-01), [MDP-02](#mdp-02) |
 | Random-finite-set semantics, filtering candidates, controls and fixed budgets | [RFS-01](#rfs-01), [RFS-02](#rfs-02), [RFS-03](#rfs-03), [RFS-04](#rfs-04) |
 
 ## Reference-to-code mappings
@@ -125,19 +125,19 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 
 <a id="dec-01"></a>
 
-### DEC-01: Decision-theoretic foundation and MDP wishlist
+### DEC-01: Decision-theoretic foundation and finite-horizon planning
 
 **Source:** Charles River Analytics, [Figaro Tutorial](https://cra.com/wp-content/uploads/2021/05/Figaro_Tutorial.pdf), Chapter 7, especially sections 7.4–7.5 on single and multiple decisions. Legacy documentation describes backward induction and decision policies; its historical syntax is not a current Scala 3 API specification.
 
-**Role:** Existing decision building blocks and qualification comparator for the bounded MDP candidate. Later planning classes remain optional.
+**Role:** Existing decision building blocks and qualification comparator for the bounded MDP planner. Later planning classes remain optional.
 
 **Code:** [Decision.scala](../Figaro/src/main/scala/com/cra/figaro/library/decision/Decision.scala); [MultiDecisionAlgorithm.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/decision/MultiDecisionAlgorithm.scala); [DecisionVariableElimination.scala](../Figaro/src/main/scala/com/cra/figaro/algorithm/decision/DecisionVariableElimination.scala); [MultiDecision example](../FigaroExamples/src/main/scala/com/cra/figaro/example/MultiDecision.scala). These are existing foundations, not a new MDP implementation.
 
-**Validation:** [DecisionVETest](../Figaro/src/test/scala/com/cra/figaro/test/algorithm/decision/DecisionVETest.scala); [MultiDecisionVETest](../Figaro/src/test/scala/com/cra/figaro/test/algorithm/decision/MultiDecisionVETest.scala); [MultiDecisionTest](../Figaro/src/test/scala/com/cra/figaro/test/example/MultiDecisionTest.scala). Existing suites and manual comparison passed locally.
+**Validation:** [DecisionVETest](../Figaro/src/test/scala/com/cra/figaro/test/algorithm/decision/DecisionVETest.scala); [MultiDecisionVETest](../Figaro/src/test/scala/com/cra/figaro/test/algorithm/decision/MultiDecisionVETest.scala); [MultiDecisionTest](../Figaro/src/test/scala/com/cra/figaro/test/example/MultiDecisionTest.scala). The [manual comparison](../tools/finite-horizon/ManualComparison.scala) and existing decision controls passed. See the [CI and review results](FINITE_HORIZON_MDP_RESULTS.md).
 
-**Guide:** [USER GUIDE](USER_GUIDE.md); [FINITE HORIZON MDP RESEARCH](FINITE_HORIZON_MDP_RESEARCH.md); [FINITE HORIZON MDP PLAN](FINITE_HORIZON_MDP_PLAN.md). [Candidate](FINITE_HORIZON_MDP.md) and [qualification](FINITE_HORIZON_MDP_RESULTS.md).
+**Guide:** [USER GUIDE](USER_GUIDE.md); [FINITE HORIZON MDP RESEARCH](FINITE_HORIZON_MDP_RESEARCH.md); [FINITE HORIZON MDP PLAN](FINITE_HORIZON_MDP_PLAN.md). [Planner](FINITE_HORIZON_MDP.md) and [qualification](FINITE_HORIZON_MDP_RESULTS.md).
 
-The proposed scope is recorded in the [decision-making and planning wishlist](../WISHLIST.md#decision-making-and-planning).
+Follow-up scope is recorded in the [decision-making and planning wishlist](../WISHLIST.md#decision-making-and-planning).
 
 <a id="mdp-01"></a>
 
@@ -149,23 +149,23 @@ The proposed scope is recorded in the [decision-making and planning wishlist](..
 
 **Code:** [FiniteHorizon](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizon.scala) implements the recurrence and fixed-policy bridge. No decision-circuit backend.
 
-**Validation:** [FiniteHorizonTest](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FiniteHorizonTest.scala), exact rational controls and local consumer results in the [record](FINITE_HORIZON_MDP_RESULTS.md).
+**Validation:** [FiniteHorizonTest](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FiniteHorizonTest.scala), rational controls, full path distributions and packaged consumer results in the [record](FINITE_HORIZON_MDP_RESULTS.md).
 
-**Guide:** [FINITE HORIZON MDP RESEARCH](FINITE_HORIZON_MDP_RESEARCH.md); [FINITE HORIZON MDP PLAN](FINITE_HORIZON_MDP_PLAN.md). [Candidate](FINITE_HORIZON_MDP.md) and [qualification](FINITE_HORIZON_MDP_RESULTS.md).
+**Guide:** [FINITE HORIZON MDP RESEARCH](FINITE_HORIZON_MDP_RESEARCH.md); [FINITE HORIZON MDP PLAN](FINITE_HORIZON_MDP_PLAN.md). [Planner](FINITE_HORIZON_MDP.md) and [qualification](FINITE_HORIZON_MDP_RESULTS.md).
 
 <a id="mdp-02"></a>
 
 ### MDP-02: Existing finite-horizon planning interfaces and comparators
 
-**Source:** Python MDP Toolbox [FiniteHorizon documentation](https://pymdptoolbox.readthedocs.io/en/latest/api/mdp.html) and [source](https://pymdptoolbox.readthedocs.io/en/latest/_modules/mdptoolbox/mdp.html#FiniteHorizon); JuliaPOMDP [QuickPOMDPs interface](https://juliapomdp.github.io/QuickPOMDPs.jl/stable/quick/) and [FiniteHorizonPOMDPs source](https://github.com/JuliaPOMDP/FiniteHorizonPOMDPs.jl/tree/83a83b23258ad2f36d273557607db01d7cc875bb); BURLAP [SparseSampling exact-mode source](https://github.com/jmacglashan/burlap/blob/cc3b09de81f33e6bed8154144a3183dee8595e32/src/main/java/burlap/behavior/singleagent/planning/stochastic/sparsesampling/SparseSampling.java). Official documentation/source and repository metadata reviewed 2026-11-27; exact revisions and license evidence are in the assessment.
+**Source:** Duksang Lee and Dabeen Lee, [Online Resource Allocation in Episodic Markov Decision Processes](https://dabeenl.github.io/resource_allocation_mdp.pdf#page=5), Section 3, and the [SciPy linear programming interface](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html). Python MDP Toolbox [FiniteHorizon documentation](https://pymdptoolbox.readthedocs.io/en/latest/api/mdp.html) and [source](https://pymdptoolbox.readthedocs.io/en/latest/_modules/mdptoolbox/mdp.html#FiniteHorizon); JuliaPOMDP [QuickPOMDPs interface](https://juliapomdp.github.io/QuickPOMDPs.jl/stable/quick/) and [FiniteHorizonPOMDPs source](https://github.com/JuliaPOMDP/FiniteHorizonPOMDPs.jl/tree/83a83b23258ad2f36d273557607db01d7cc875bb); BURLAP [SparseSampling exact-mode source](https://github.com/jmacglashan/burlap/blob/cc3b09de81f33e6bed8154144a3183dee8595e32/src/main/java/burlap/behavior/singleagent/planning/stochastic/sparsesampling/SparseSampling.java). Official documentation/source and repository metadata reviewed 2026-11-27; exact revisions and license evidence are in the assessment.
 
-**Role:** External reference and interface comparison. Only Python MDP Toolbox ran as a numerical comparator. No added library dependency.
+**Role:** External reference and interface comparison. Python MDP Toolbox and a separate SciPy linear program served as numerical controls. No added library dependency.
 
 **Code:** No new integration implementation or third-party code incorporated. Existing [MultiDecision example](../FigaroExamples/src/main/scala/com/cra/figaro/example/MultiDecision.scala) is a Figaro comparison starting point, not an implementation of these tools.
 
-**Validation:** [PyPI 4.0-b3](https://pypi.org/project/pymdptoolbox/4.0b3/) source ZIP SHA-256 `49a4e4653b3baea832b333f8623ae832ee7d572815396d9c57356bd64b18d982` used on 36 stationary finite cases. [Qualification results](FINITE_HORIZON_MDP_RESULTS.md).
+**Validation:** A separate flow formulation checked 116 initial optima using [SciPy linprog](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html) 1.16.3 with HiGHS dual simplex. The probability-flow constraints follow [Lee and Lee, Section 3](https://dabeenl.github.io/resource_allocation_mdp.pdf#page=5) specialized to known finite dynamics. No online resource allocation or learning result is assumed. [PyPI 4.0-b3](https://pypi.org/project/pymdptoolbox/4.0b3/) source ZIP SHA-256 `49a4e4653b3baea832b333f8623ae832ee7d572815396d9c57356bd64b18d982` used on 36 stationary finite cases. [Qualification results](FINITE_HORIZON_MDP_RESULTS.md).
 
-**Guide:** [FINITE HORIZON MDP RESEARCH](FINITE_HORIZON_MDP_RESEARCH.md); [FINITE HORIZON MDP PLAN](FINITE_HORIZON_MDP_PLAN.md). [Candidate](FINITE_HORIZON_MDP.md) and [qualification](FINITE_HORIZON_MDP_RESULTS.md).
+**Guide:** [FINITE HORIZON MDP RESEARCH](FINITE_HORIZON_MDP_RESEARCH.md); [FINITE HORIZON MDP PLAN](FINITE_HORIZON_MDP_PLAN.md). [Planner](FINITE_HORIZON_MDP.md) and [qualification](FINITE_HORIZON_MDP_RESULTS.md).
 
 <a id="rng-01"></a>
 

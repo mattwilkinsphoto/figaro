@@ -1,5 +1,26 @@
 # Modernization release notes
 
+## 7.6.0 — prepared for review, unpublished
+
+[FiniteHorizon](FINITE_HORIZON_MDP.md) adds an opt-in Scala API for fully observed,
+finite-state Markov decision processes with known dynamics. Compare a fixed policy
+with an optimized one, inspect action values, simulate a seeded rollout or query
+a bounded trajectory with variable elimination. No migration is required for existing
+models. Existing decision algorithms, sampling defaults and stopping estimators are unchanged.
+
+The table supports up to 64 stages, 128 states, eight actions per row and one million
+transition entries. The graph has smaller limits including at most 1,000 complete
+paths. A refusal leaves the table solution usable. No automatic approximation is
+performed. See [qualification and limitations](FINITE_HORIZON_MDP_RESULTS.md).
+Use the [current Central instructions](MAVEN_CENTRAL.md) for published artifacts.
+
+## 7.5.0 and 6.1.2 — published and verified
+
+Both [published versions](MAVEN_CENTRAL.md#zero-weight-query-releases) reject
+undefined queries when every weight is zero. See [migration guidance](MIGRATION.md#zero-weight-posterior-queries-750).
+7.5.0 also introduced [static random finite sets](FINITE_SETS.md) and
+[bounded observation likelihoods](FINITE_SET_OBSERVATIONS.md).
+
 ## 7.4.2 and 6.1.1 — importance evidence correction
 
 Both patches are [published and verified on Maven Central](MAVEN_CENTRAL.md#importance-evidence-patches).

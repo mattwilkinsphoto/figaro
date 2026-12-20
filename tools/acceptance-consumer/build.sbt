@@ -30,7 +30,12 @@ Compile / unmanagedSourceDirectories ++= {
 }
 // Keep the 7.4.0 negative control and previous Central checks independent of FISST.
 Compile / unmanagedSourceDirectories ++= {
-  if (sys.env.get("FIGARO_VERSION").contains("7.5.0")) Seq(baseDirectory.value / "src" / "fisst" / "scala")
+  if (sys.env.get("FIGARO_VERSION").exists(Set("7.5.0", "7.6.0"))) Seq(baseDirectory.value / "src" / "fisst" / "scala")
+  else Seq.empty
+}
+// Keep the planner out of builds against immutable earlier coordinates.
+Compile / unmanagedSourceDirectories ++= {
+  if (sys.env.get("FIGARO_VERSION").contains("7.6.0")) Seq(baseDirectory.value / "src" / "mdp" / "scala")
   else Seq.empty
 }
 // When testing the release bundle, exclude Ivy local so a cached publishLocal
