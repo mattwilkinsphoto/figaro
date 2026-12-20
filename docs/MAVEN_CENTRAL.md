@@ -2,6 +2,20 @@
 
 ## Overview and current status
 
+### Figaro 7.6.0 on GitHub
+
+Use the [7.6.0 Maven bundle](#optional-github-bundles) for [finite-horizon planning](FINITE_HORIZON_MDP.md).
+For Central-only builds, use **7.5.0** on the current line or **6.1.2** on the
+maintenance line. These versions predate the planner.
+
+The [publisher checks](https://github.com/mattwilkinsphoto/figaro/actions/runs/50590871485)
+and [signature verification and staging](https://github.com/mattwilkinsphoto/figaro/actions/runs/50591005858)
+passed. The [publication attempt](https://github.com/mattwilkinsphoto/figaro/actions/runs/50591132749)
+returned HTTP 400. The [status check](https://github.com/mattwilkinsphoto/figaro/actions/runs/50591615725)
+confirmed a failed deployment due to the organization’s monthly release-size limit.
+All ten consumer checks passed against the signed library. Central-only resolution
+and comparison of public artifacts remain outstanding.
+
 ### Zero-weight query releases
 
 **7.5.0 and 6.1.2 are available on Maven Central.** Both include the
@@ -37,10 +51,11 @@ evidence correction with ordinary, tiny and zero weights.
 The 6.1.1 release also required [main publisher CI](https://github.com/mattwilkinsphoto/figaro/actions/runs/49170381119)
 in addition to the maintenance source run below.
 
-#### Optional GitHub bundles
+### Optional GitHub bundles
 
 | Release | Source | Final CI | Bundle SHA-256 |
 | --- | --- | --- | --- |
+| [7.6.0](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.6.0) | `9f404b68` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/50586245917) | `eb4e851b932f97b02b96734f95f0d1376409d48ac448e549788bca2ab96961f9` |
 | [7.5.0](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.5.0) | `54ae593d` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/49484273394) | `3578d9fc609337907c58bad2b4ce347a6305068db73ffecfba156db0d9a76325` |
 | [6.1.2](https://github.com/mattwilkinsphoto/figaro/releases/tag/v6.1.2) | `f2c002ae` | [release/6.1.x](https://github.com/mattwilkinsphoto/figaro/actions/runs/49572289612) | `edb1e85d372e23ca568783fa231e102167c513ad8248d44cb4e1aa92f522ca35` |
 | [7.4.2](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.4.2) | `97a311e0` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/49155763299) | `24ec2ca37452777536e35e6c78da2d857cc561d9fdd9bad42bc1f9635099ab5d` |
@@ -51,16 +66,17 @@ in addition to the maintenance source run below.
 2. Extract it and point `FIGARO_RELEASE_MAVEN_ROOT` at the extracted
    `maven` directory containing `io`.
 3. In `build.sbt`, replace the old dependency with the following settings.
-   Choose `6.1.2` instead of `7.5.0` for the 6.x line.
+   Use the version matching the downloaded ZIP. For the 6.x line choose `6.1.2`.
 
    ```scala
    resolvers += "figaro-release" at file(sys.env("FIGARO_RELEASE_MAVEN_ROOT")).toURI.toString
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.5.0"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.6.0"
    ```
 
 The POM supplies the runtime dependency list. Keep Central enabled for those
-dependencies. If you previously used either bundle, you can remove the local
-resolver and keep the same version to resolve Figaro from Central.
+dependencies. Keep the local resolver until your version has been verified on Central.
+For 7.6.0, verify that the thin JAR has SHA-256
+`8945bed75a293f0578d0b2865f92a4220ad3ba7a622aaf00c87884a502369264`.
 
 ### Historical 7.4.1 publication
 
@@ -252,7 +268,7 @@ The manually dispatched **Maven Central release** workflow only releases from
 `main`. Pushes and pull requests run in-memory tooling tests without credentials;
 they do not stage or publish anything. Actions are pinned to commit hashes.
 
-1. Select **7.5.0** (default) or **6.1.2** and choose **stage**. Keep the same
+1. Select **7.6.0** (default) or **6.1.2** and choose **stage**. Keep the same
    version for every action on that deployment. The workflow checks the CI
    requirements below and the approved GitHub bundle SHA-256. It verifies the source record,
    artifact hashes and POM metadata; signs and locally verifies all four artifacts;
@@ -271,8 +287,8 @@ they do not stage or publish anything. Actions are pinned to commit hashes.
 
 ### Source and publisher checks
 
-For **7.5.0**, a successful push CI run on `main` at the exact approved release
-commit remains mandatory. All nine Central-only consumer checks run, including the finite-set example.
+For **7.6.0**, a successful push CI run on `main` at the exact approved release
+commit remains mandatory. All ten Central-only consumer checks must pass, including the finite-set and finite-horizon examples.
 
 For **6.1.2 only**, the publisher requires both a successful push CI run on
 `release/6.1.x` at the approved maintenance commit and a successful push CI run
@@ -312,6 +328,11 @@ of the human workflow; publishing never requires exposing a private key to chat.
 
 ## Gotchas and failure handling
 
+- Choose **status** with the version and deployment UUID to inspect an existing
+  deployment without signing, uploading or publishing. A successful status workflow
+  means the lookup succeeded. Check the returned deployment state and errors.
+  For a size-limit failure, confirm sufficient capacity in the [Usage Center](https://central.sonatype.com/publishing/usage)
+  before staging the approved bundle again. A failed deployment cannot be published.
 - **Do not re-upload blindly after a timeout.** Upload is not automatically retried:
   the server may have accepted it despite a lost response. Inspect the Portal for
   the deployment name/UUID. Validation failures remain available for diagnosis.

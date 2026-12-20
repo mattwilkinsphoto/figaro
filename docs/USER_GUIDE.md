@@ -3,7 +3,7 @@
 ## Overview
 
 For a known, fully observed decision problem, see [finite-horizon planning](FINITE_HORIZON_MDP.md).
-Its examples require the 7.6.0 candidate. Published 7.5.0 users can still use the existing decision APIs.
+Its examples require the [7.6.0 GitHub bundle](MAVEN_CENTRAL.md#optional-github-bundles). Published 7.5.0 users can still use the existing decision APIs.
 
 Figaro is an embedded probabilistic programming library. A normal Scala value says “the temperature is 20.” An `Element[Double]` describes a distribution of possible temperatures. Connect elements to describe a model, attach observations, and ask an inference algorithm for probabilities or expectations.
 

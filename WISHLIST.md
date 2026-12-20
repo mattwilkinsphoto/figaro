@@ -75,7 +75,7 @@ and [INF-17](docs/RESEARCH_REFERENCES.md#inf-17). Caller-specified blocks also r
 
 ## Decision-making and planning
 
-**DEC-01 qualified for 7.6.0, pending publication.** DEC-02 through DEC-05
+**DEC-01 is available in the [7.6.0 GitHub bundle](docs/MAVEN_CENTRAL.md#optional-github-bundles).** DEC-02 through DEC-05
 remain unscheduled. The [bounded plan](docs/FINITE_HORIZON_MDP_PLAN.md) defines
 the distinction between a fully observed state and a belief about hidden state.
 

@@ -1,6 +1,6 @@
 # DEC-01 qualification record
 
-**Qualified for 7.6.0. Publication pending.** [Guide](FINITE_HORIZON_MDP.md) ·
+**[7.6.0 GitHub release](MAVEN_CENTRAL.md#figaro-760-on-github). Central publication pending.** [Guide](FINITE_HORIZON_MDP.md) ·
 [Plan](FINITE_HORIZON_MDP_PLAN.md) · [DEC-01](RESEARCH_REFERENCES.md#dec-01) ·
 [MDP-01](RESEARCH_REFERENCES.md#mdp-01) · [MDP-02](RESEARCH_REFERENCES.md#mdp-02)
 
