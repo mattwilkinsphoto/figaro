@@ -37,11 +37,11 @@ class CentralTests(unittest.TestCase):
         self.assertIn("options: ['7.6.0', '6.1.2']", workflow)
         self.assertIn("FIGARO_CENTRAL_VERSION: ${{ inputs.version }}", workflow)
         current, maintenance = workflow.split('      - name: Resolve and test the 6.1.2')
-        self.assertIn("if: inputs.action != 'stage' && inputs.version == '7.6.0'", current)
+        self.assertIn("if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '7.6.0'", current)
         self.assertIn('FIGARO_VERSION: 7.6.0', current)
         self.assertIn('FIGARO_EXPECTED_SHA256: 8945bed75a293f0578d0b2865f92a4220ad3ba7a622aaf00c87884a502369264', current)
         self.assertEqual(current.count('runMain '), 10)
-        self.assertIn("if: inputs.action != 'stage' && inputs.version == '6.1.2'", maintenance)
+        self.assertIn("if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '6.1.2'", maintenance)
         self.assertIn("FIGARO_CENTRAL_ONLY: 'true'", maintenance)
         self.assertIn('FIGARO_VERSION: 6.1.2', maintenance)
         self.assertIn('FIGARO_EXPECTED_SHA256: 45181d39deab4abe329e3fba3fbc068e427532f149d9a502de975dbae1760b57', maintenance)
@@ -110,6 +110,34 @@ class CentralTests(unittest.TestCase):
         self.assertIn('clean; update; runMain FigaroConsumerCheck', workflow)
         for main in ('FigaroConsumerCheck', 'IntegrationConsumerCheck', 'CapabilityConsumerCheck', 'BudgetConsumerCheck', 'FixedBudgetConsumerCheck', 'GuidedFixedBudgetConsumerCheck', 'DiagnosticConsumerCheck', 'ImportanceEvidenceConsumerCheck', 'FisstConsumerCheck', 'FiniteHorizonConsumerCheck'):
             self.assertIn('runMain ' + main, workflow)
+
+    def test_status_checks_identity_and_only_reads_the_requested_deployment(self):
+        for state in ('VALIDATED', 'FAILED', 'PUBLISHED'):
+            value = dict(deploymentId=ID, deploymentName=central.DEPLOYMENT_NAME,
+                         deploymentState=state, purls=[central.PURL], errors={'sample': ['reason']})
+            with patch.object(central, 'portal_request', return_value=json.dumps(value)) as request, \
+                    patch('builtins.print') as output:
+                central.inspect_status(ID, 'test')
+                request.assert_called_once_with('status?id='+ID, 'test')
+                self.assertEqual('reason' in str(output.call_args_list), state == 'FAILED')
+            value['deploymentName'] = 'different'
+            with patch.object(central, 'portal_request', return_value=json.dumps(value)), \
+                    patch('builtins.print') as output, self.assertRaises(ValueError):
+                central.inspect_status(ID, 'test')
+            self.assertNotIn('reason', str(output.call_args_list))
+
+    def test_status_mode_never_publishes(self):
+        with patch.object(central.os, 'name', 'posix'), \
+                patch.dict(central.os.environ, MAVEN_CENTRAL_USERNAME='sample', MAVEN_CENTRAL_PASSWORD='sample'), \
+                patch('sys.argv', ['cli', 'status', '--deployment', ID, '--output', 'unused']), \
+                patch.object(central, 'Path') as path, \
+                patch.object(central, 'command', return_value=json.dumps(dict(draft=False, prerelease=False))), \
+                patch.object(central, 'require_release_ci'), patch.object(central, 'approved_payload'), \
+                patch.object(central, 'inspect_status') as inspect, patch.object(central, 'portal_request') as request:
+            central.main()
+            inspect.assert_called_once()
+            self.assertEqual(inspect.call_args.args[0], ID)
+            request.assert_not_called()
 
     def test_approved_bundle(self):
         packed = fixture()

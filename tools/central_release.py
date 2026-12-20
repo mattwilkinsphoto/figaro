@@ -149,6 +149,12 @@ def status_of(identifier, token):
     return value
 
 
+def inspect_status(identifier, token):
+    value = status_of(deployment_id(identifier), token)
+    if value['deploymentState'] == 'FAILED':
+        print('Central deployment errors: '+json.dumps(value.get('errors', {})), flush=True)
+
+
 def wait_status(identifier, token, desired):
     for _ in range(40):
         value = status_of(identifier, token)
@@ -215,7 +221,7 @@ def require_release_ci():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('stage', 'publish', 'verify'))
+    parser.add_argument('mode', choices=('stage', 'publish', 'verify', 'status'))
     parser.add_argument('--deployment', default='')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -238,6 +244,10 @@ def main():
         raise RuntimeError('Missing Central credentials')
     token = base64.b64encode((secrets['MAVEN_CENTRAL_USERNAME']+':'+secrets['MAVEN_CENTRAL_PASSWORD']).encode()).decode()
     identifier = args.deployment
+    if args.mode == 'status':
+        # Read only. Never enter the upload or publish branches on a status check.
+        inspect_status(identifier, token)
+        return
     if args.mode == 'stage':
         fingerprint = secrets['GPG_FINGERPRINT'].strip()
         if not re.fullmatch('[0-9A-F]{40}', fingerprint) or not secrets['GPG_PRIVATE_KEY'] or not secrets['GPG_PASSPHRASE']:

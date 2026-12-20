@@ -19,12 +19,12 @@ on:
         options: ['7.6.0', '6.1.2']
         default: '7.6.0'
       action:
-        description: 'Stage for validation, publish an approved deployment, or verify Central'
+        description: 'Stage, publish, verify Central or inspect deployment status'
         type: choice
-        options: [stage, publish, verify]
+        options: [stage, publish, verify, status]
         default: stage
       deployment:
-        description: 'Exact deployment UUID from the successful stage run (publish only)'
+        description: 'Exact deployment UUID from the stage run (publish or status)'
         type: string
         default: ''
 
@@ -79,14 +79,14 @@ jobs:
             ${{ runner.temp }}/central-release/central-bundle.zip
           if-no-files-found: ignore
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
-        if: inputs.action != 'stage'
+        if: (inputs.action == 'publish' || inputs.action == 'verify')
         with:
           distribution: temurin
           java-version: '17'
       - uses: sbt/setup-sbt@cee6d9f81dbca69db8dad7a6ef83ce99cbd539f7 # v1
-        if: inputs.action != 'stage'
+        if: (inputs.action == 'publish' || inputs.action == 'verify')
       - name: Resolve and run an independent consumer from Central only
-        if: inputs.action != 'stage' && inputs.version == '7.6.0'
+        if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '7.6.0'
         working-directory: tools/acceptance-consumer
         env:
           FIGARO_CENTRAL_ONLY: 'true'
@@ -109,7 +109,7 @@ jobs:
           sbt --server --batch "runMain FisstConsumerCheck"
           sbt --server --batch "runMain FiniteHorizonConsumerCheck"
       - name: Resolve and test the 6.1.2 maintenance release from Central only
-        if: inputs.action != 'stage' && inputs.version == '6.1.2'
+        if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '6.1.2'
         working-directory: tools/acceptance-consumer
         env:
           FIGARO_CENTRAL_ONLY: 'true'
