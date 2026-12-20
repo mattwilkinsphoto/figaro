@@ -7,9 +7,12 @@ not an active queue.
 
 ## Current baseline
 
-**Figaro 7.4.2 and the 6.1.1 maintenance backport correct importance evidence.**
-Check [availability and installation](docs/MAVEN_CENTRAL.md#importance-evidence-patches)
-and [which results to rerun](docs/MIGRATION.md#importance-evidence-correction-742).
+**Figaro 7.5.0 and maintenance release 6.1.2 are published.** Both include
+the [zero-weight query and earlier evidence corrections](docs/MIGRATION.md#zero-weight-posterior-queries-750).
+See [Central verification](docs/MAVEN_CENTRAL.md). Version 7.5.0 also includes
+[static random finite sets](docs/FINITE_SETS.md) and [bounded observation likelihoods](docs/FINITE_SET_OBSERVATIONS.md).
+Dynamic tracking remains experimental.
+
 The Java 17 / Scala 3 / sbt 2 modernization and approved core performance,
 distribution and modeling milestones are integrated. See the
 [release scope](docs/INFERENCE_INTEGRATION.md), [installation and publication](docs/MAVEN_CENTRAL.md),
@@ -55,20 +58,21 @@ full-outcome results, original thresholds and no-promotion decisions.
 | Multi-root coordinate warm-up and budget scaling | Not promoted. More retained work repaired product-target failures, but original-fixture requalification still failed on dependence. No automatic dimension-to-budget law follows. |
 | Learned transformed-block pilot | Closed after reliability and total-cost failures. Correct adapter/Jacobian controls do not qualify the learned workflow. Its original audit and no-promotion outcome remain unchanged by the separate diagnostic repair. |
 
-### Joint-block bounded implementation approved; independent gates required
+### Transformed joint blocks
 
-The bounded review of **caller-specified transformed joint-block proposals** is
-complete and its bounded three-stage plan is approved. The milestone covers owned constant-parameter
-Normal/Gamma/Beta roots, with caller-supplied fixed geometry, not automatic learning.
-Existing [Normal-only fixed-covariance blocks](docs/BLOCKED_PROPOSALS.md) remain
-the supported starting point. The proposal specifies support/Jacobian/rollback
-and ownership contracts and requires independent validation before public promotion.
-The [bounded API review](docs/TRANSFORMED_JOINT_BLOCK_API_REVIEW.md) recommends a
-complete fixed-budget scheme with explicit coordinate covariance and a staged
-independent-validation plan. Implementation and validation are next, not shipped code.
-No automatic covariance learning, calibration relaxation, hidden fallback,
-universal performance claim or arbitrary-graph support is approved by this review.
-Finite-population mode loss and unsupported numerical ranges remain separate limits.
+The caller-specified transformed-block study closed without promotion. Correlated
+fixtures benefited, but independent fixtures failed utility and the eight-dimensional
+case missed accuracy. Retain [supported Normal blocks](docs/BLOCKED_PROPOSALS.md)
+and the [original review](docs/TRANSFORMED_JOINT_BLOCK_API_REVIEW.md). No pilot,
+calibration or default changes follow.
+
+### Finite-horizon decisions
+
+DEC-01 has a [local finite-horizon candidate](docs/FINITE_HORIZON_MDP.md).
+[Local validation](docs/FINITE_HORIZON_MDP_RESULTS.md) passed. Remote CI and independent
+review are required before promotion. Partial observability and information gathering
+remain separate candidates. Fixed-budget boundary-sensitive mixture reduction is parked.
+Stopping and defaults remain unchanged.
 
 ### Released and completed milestones
 

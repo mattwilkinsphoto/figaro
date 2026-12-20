@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "pages": 1049,
+  "pages": 1064,
   "excluded_nonpublic": 752,
   "methods": [
     {
@@ -238625,6 +238625,520 @@
       "example": "receiver.makePolicy(alg)",
       "object": false,
       "page": "com/cra/figaro/library/decision/ExactPolicyMaker.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Action",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Action.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Action",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Action.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Correction",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Correction.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Correction",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Correction.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Edge",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Edge.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Edge",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Edge.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Failure.Invalid",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Invalid.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Failure.Invalid",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Invalid.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Failure.Limit",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Limit.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Failure.Limit",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Limit.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Failure.Numerical",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Numerical.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Failure.Numerical",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Numerical.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Failure.Unsupported",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Unsupported.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Failure.Unsupported",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Unsupported.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.GraphLimits",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$GraphLimits.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.GraphLimits",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$GraphLimits.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Limits",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Limits.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Limits",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Limits.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Model",
+      "name": "evaluate",
+      "anchor": "evaluate-892",
+      "signature": "def evaluate(policy: Policy): Result[Solution]",
+      "type_parameters": [],
+      "parameter_lists": [
+        {
+          "contextual": false,
+          "parameters": [
+            "policy: Policy"
+          ]
+        }
+      ],
+      "returns": "Result[Solution]",
+      "summary": "Evaluate one complete time-dependent policy including unreachable states.",
+      "contract": "Evaluate one complete time-dependent policy including unreachable states. Attributes",
+      "example": "receiver.evaluate(policy)",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Model.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Model",
+      "name": "solve",
+      "anchor": "solve-fffffba9",
+      "signature": "def solve(): Result[Solution]",
+      "type_parameters": [],
+      "parameter_lists": [
+        {
+          "contextual": false,
+          "parameters": []
+        }
+      ],
+      "returns": "Result[Solution]",
+      "summary": "Optimize expected return for every stage and state without using random draws.",
+      "contract": "Optimize expected return for every stage and state without using random draws. Attributes",
+      "example": "receiver.solve()",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Model.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Path",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Path.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Path",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Path.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Solution",
+      "name": "action",
+      "anchor": "action-fffffbc9",
+      "signature": "def action(t: Int, i: Int): Result[Option[String]]",
+      "type_parameters": [],
+      "parameter_lists": [
+        {
+          "contextual": false,
+          "parameters": [
+            "t: Int",
+            "i: Int"
+          ]
+        }
+      ],
+      "returns": "Result[Option[String]]",
+      "summary": "Returns None at the horizon or after termination.",
+      "contract": "Returns None at the horizon or after termination. Attributes",
+      "example": "receiver.action(t, i)",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Solution.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Solution",
+      "name": "graphReturn",
+      "anchor": "graphReturn-ffffff61",
+      "signature": "def graphReturn(limits: GraphLimits, seed: Long): Result[Double]",
+      "type_parameters": [],
+      "parameter_lists": [
+        {
+          "contextual": false,
+          "parameters": [
+            "limits: GraphLimits",
+            "seed: Long"
+          ]
+        }
+      ],
+      "returns": "Result[Double]",
+      "summary": "Query the trajectory return with variable elimination over one atomic path element.",
+      "contract": "Query the trajectory return with variable elimination over one atomic path element. Attributes",
+      "example": "receiver.graphReturn(limits, seed)",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Solution.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Solution",
+      "name": "q",
+      "anchor": "q-c04",
+      "signature": "def q(t: Int, i: Int, id: String): Result[Double]",
+      "type_parameters": [],
+      "parameter_lists": [
+        {
+          "contextual": false,
+          "parameters": [
+            "t: Int",
+            "i: Int",
+            "id: String"
+          ]
+        }
+      ],
+      "returns": "Result[Double]",
+      "summary": "Expected value of one legal action followed by this policy.",
+      "contract": "Expected value of one legal action followed by this policy. Attributes",
+      "example": "receiver.q(t, i, id)",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Solution.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Solution",
+      "name": "rollout",
+      "anchor": "rollout-fffff5e5",
+      "signature": "def rollout(seed: Long): Result[Path]",
+      "type_parameters": [],
+      "parameter_lists": [
+        {
+          "contextual": false,
+          "parameters": [
+            "seed: Long"
+          ]
+        }
+      ],
+      "returns": "Result[Path]",
+      "summary": "Sample one trajectory using a fresh explicitly seeded Figaro stream.",
+      "contract": "Sample one trajectory using a fresh explicitly seeded Figaro stream. Attributes",
+      "example": "receiver.rollout(seed)",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Solution.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Solution",
+      "name": "trajectory",
+      "anchor": "trajectory-fffff431",
+      "signature": "def trajectory[A](limits: GraphLimits, seed: Long)(query: Element[Path] => A): Result[A]",
+      "type_parameters": [
+        "A"
+      ],
+      "parameter_lists": [
+        {
+          "contextual": false,
+          "parameters": [
+            "limits: GraphLimits",
+            "seed: Long"
+          ]
+        },
+        {
+          "contextual": false,
+          "parameters": [
+            "query: Element[Path] => A"
+          ]
+        }
+      ],
+      "returns": "Result[A]",
+      "summary": "Own one atomic distribution of complete paths during the callback. Never retain its elements.",
+      "contract": "Own one atomic distribution of complete paths during the callback. Never retain its elements. Attributes",
+      "example": "receiver.trajectory[A](limits, seed)(query)",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Solution.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Solution",
+      "name": "value",
+      "anchor": "value-fffffbc9",
+      "signature": "def value(t: Int, i: Int): Result[Double]",
+      "type_parameters": [],
+      "parameter_lists": [
+        {
+          "contextual": false,
+          "parameters": [
+            "t: Int",
+            "i: Int"
+          ]
+        }
+      ],
+      "returns": "Result[Double]",
+      "summary": "Value to go at a state, including horizon salvage at the horizon.",
+      "contract": "Value to go at a state, including horizon salvage at the horizon. Attributes",
+      "example": "receiver.value(t, i)",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Solution.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Work",
+      "name": "productElementNames",
+      "anchor": "productElementNames-0",
+      "signature": "def productElementNames: Iterator[String]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[String]",
+      "summary": "An iterator over the names of all the elements of this product.",
+      "contract": "An iterator over the names of all the elements of this product. Attributes Inherited from: Product",
+      "example": "receiver.productElementNames",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Work.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon.Work",
+      "name": "productIterator",
+      "anchor": "productIterator-0",
+      "signature": "def productIterator: Iterator[Any]",
+      "type_parameters": [],
+      "parameter_lists": [],
+      "returns": "Iterator[Any]",
+      "summary": "An iterator over all the elements of this product.",
+      "contract": "An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product",
+      "example": "receiver.productIterator",
+      "object": false,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$$Work.html"
+    },
+    {
+      "owner": "com.cra.figaro.library.decision.FiniteHorizon",
+      "name": "build",
+      "anchor": "build-9db",
+      "signature": "def build(initial: Vector[Double], rows: Vector[Vector[Vector[Action]]], discount: Double, salvage: Vector[Double], terminal: Set[Int], limits: Limits): Result[Model]",
+      "type_parameters": [],
+      "parameter_lists": [
+        {
+          "contextual": false,
+          "parameters": [
+            "initial: Vector[Double]",
+            "rows: Vector[Vector[Vector[Action]]]",
+            "discount: Double",
+            "salvage: Vector[Double]",
+            "terminal: Set[Int]",
+            "limits: Limits"
+          ]
+        }
+      ],
+      "returns": "Result[Model]",
+      "summary": "Validate immutable tables. The number of stages is rows.size. State ids are 0 until initial.size.",
+      "contract": "Validate immutable tables. The number of stages is rows.size. State ids are 0 until initial.size. Attributes",
+      "example": "com.cra.figaro.library.decision.FiniteHorizon.build(initial, rows, discount, salvage, terminal, limits)",
+      "object": true,
+      "page": "com/cra/figaro/library/decision/FiniteHorizon$.html"
     },
     {
       "owner": "com.cra.figaro.library.decision.IllegalDecisionNetwork",

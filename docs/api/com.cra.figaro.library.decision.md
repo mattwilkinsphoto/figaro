@@ -3881,6 +3881,752 @@ Invocation template:
 receiver.makePolicy(alg)
 ```
 
+## `` com.cra.figaro.library.decision.FiniteHorizon.Action.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Action.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Action.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Action.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Correction.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Correction.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Correction.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Correction.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Edge.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Edge.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Edge.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Edge.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Failure.Invalid.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Invalid.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Failure.Invalid.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Invalid.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Failure.Limit.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Limit.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Failure.Limit.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Limit.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Failure.Numerical.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Numerical.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Failure.Numerical.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Numerical.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Failure.Unsupported.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Unsupported.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Failure.Unsupported.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Failure$$Unsupported.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.GraphLimits.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$GraphLimits.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.GraphLimits.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$GraphLimits.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Limits.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Limits.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Limits.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Limits.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Model.evaluate ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Model.html#evaluate-892)
+
+```scala
+def evaluate(policy: Policy): Result[Solution]
+```
+
+Evaluate one complete time-dependent policy including unreachable states.
+
+Type parameters: none.
+
+Parameters, list 1: `` policy: Policy ``.
+
+Returns: `` Result[Solution] ``.
+
+Source contract/attributes: Evaluate one complete time-dependent policy including unreachable states. Attributes
+
+Invocation template:
+
+```scala
+receiver.evaluate(policy)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Model.solve ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Model.html#solve-fffffba9)
+
+```scala
+def solve(): Result[Solution]
+```
+
+Optimize expected return for every stage and state without using random draws.
+
+Type parameters: none.
+
+Parameters, list 1: none (empty argument list `()`).
+
+Returns: `` Result[Solution] ``.
+
+Source contract/attributes: Optimize expected return for every stage and state without using random draws. Attributes
+
+Invocation template:
+
+```scala
+receiver.solve()
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Path.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Path.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Path.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Path.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Solution.action ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Solution.html#action-fffffbc9)
+
+```scala
+def action(t: Int, i: Int): Result[Option[String]]
+```
+
+Returns None at the horizon or after termination.
+
+Type parameters: none.
+
+Parameters, list 1: `` t: Int ``; `` i: Int ``.
+
+Returns: `` Result[Option[String]] ``.
+
+Source contract/attributes: Returns None at the horizon or after termination. Attributes
+
+Invocation template:
+
+```scala
+receiver.action(t, i)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Solution.graphReturn ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Solution.html#graphReturn-ffffff61)
+
+```scala
+def graphReturn(limits: GraphLimits, seed: Long): Result[Double]
+```
+
+Query the trajectory return with variable elimination over one atomic path element.
+
+Type parameters: none.
+
+Parameters, list 1: `` limits: GraphLimits ``; `` seed: Long ``.
+
+Returns: `` Result[Double] ``.
+
+Source contract/attributes: Query the trajectory return with variable elimination over one atomic path element. Attributes
+
+Invocation template:
+
+```scala
+receiver.graphReturn(limits, seed)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Solution.q ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Solution.html#q-c04)
+
+```scala
+def q(t: Int, i: Int, id: String): Result[Double]
+```
+
+Expected value of one legal action followed by this policy.
+
+Type parameters: none.
+
+Parameters, list 1: `` t: Int ``; `` i: Int ``; `` id: String ``.
+
+Returns: `` Result[Double] ``.
+
+Source contract/attributes: Expected value of one legal action followed by this policy. Attributes
+
+Invocation template:
+
+```scala
+receiver.q(t, i, id)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Solution.rollout ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Solution.html#rollout-fffff5e5)
+
+```scala
+def rollout(seed: Long): Result[Path]
+```
+
+Sample one trajectory using a fresh explicitly seeded Figaro stream.
+
+Type parameters: none.
+
+Parameters, list 1: `` seed: Long ``.
+
+Returns: `` Result[Path] ``.
+
+Source contract/attributes: Sample one trajectory using a fresh explicitly seeded Figaro stream. Attributes
+
+Invocation template:
+
+```scala
+receiver.rollout(seed)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Solution.trajectory ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Solution.html#trajectory-fffff431)
+
+```scala
+def trajectory[A](limits: GraphLimits, seed: Long)(query: Element[Path] => A): Result[A]
+```
+
+Own one atomic distribution of complete paths during the callback. Never retain its elements.
+
+Type parameters: `` A ``.
+
+Parameters, list 1: `` limits: GraphLimits ``; `` seed: Long ``.
+
+Parameters, list 2: `` query: Element[Path] => A ``.
+
+Returns: `` Result[A] ``.
+
+Source contract/attributes: Own one atomic distribution of complete paths during the callback. Never retain its elements. Attributes
+
+Invocation template:
+
+```scala
+receiver.trajectory[A](limits, seed)(query)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Solution.value ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Solution.html#value-fffffbc9)
+
+```scala
+def value(t: Int, i: Int): Result[Double]
+```
+
+Value to go at a state, including horizon salvage at the horizon.
+
+Type parameters: none.
+
+Parameters, list 1: `` t: Int ``; `` i: Int ``.
+
+Returns: `` Result[Double] ``.
+
+Source contract/attributes: Value to go at a state, including horizon salvage at the horizon. Attributes
+
+Invocation template:
+
+```scala
+receiver.value(t, i)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Work.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Work.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.Work.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$$Work.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizon.build ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizon$.html#build-9db)
+
+```scala
+def build(initial: Vector[Double], rows: Vector[Vector[Vector[Action]]], discount: Double, salvage: Vector[Double], terminal: Set[Int], limits: Limits): Result[Model]
+```
+
+Validate immutable tables. The number of stages is rows.size. State ids are 0 until initial.size.
+
+Type parameters: none.
+
+Parameters, list 1: `` initial: Vector[Double] ``; `` rows: Vector[Vector[Vector[Action]]] ``; `` discount: Double ``; `` salvage: Vector[Double] ``; `` terminal: Set[Int] ``; `` limits: Limits ``.
+
+Returns: `` Result[Model] ``.
+
+Source contract/attributes: Validate immutable tables. The number of stages is rows.size. State ids are 0 until initial.size. Attributes
+
+Invocation template:
+
+```scala
+com.cra.figaro.library.decision.FiniteHorizon.build(initial, rows, discount, salvage, terminal, limits)
+```
+
 ## `` com.cra.figaro.library.decision.IllegalDecisionNetwork.addSuppressed ``
 
 [Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/IllegalDecisionNetwork.html#addSuppressed-4b8)

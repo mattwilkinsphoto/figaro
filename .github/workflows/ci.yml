@@ -217,6 +217,9 @@ jobs:
       - name: Check Scala 3 TASTy and guided client compatibility with 7.4.0
         run: sbt --server --batch "compatibility74 / runMain CompatibilityCheck target/out/jvm/scala-3.9.0/figaro/figaro_3-$FIGARO_VERSION.jar 7.4.0"
 
+      - name: Check finite-horizon planning and existing decision semantics
+        run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.modernization.FiniteHorizonTest com.cra.figaro.test.algorithm.decision.DecisionVETest com.cra.figaro.test.algorithm.decision.MultiDecisionVETest com.cra.figaro.test.library.decision.DecisionTest com.cra.figaro.test.library.decision.DecisionUtilTest"
+
       - name: Check frozen FISST engine boundaries
         run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.modernization.FisstBoundaryTest com.cra.figaro.test.modernization.FisstStage2Test com.cra.figaro.test.modernization.FisstStage3Test"
 

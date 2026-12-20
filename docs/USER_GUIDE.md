@@ -2,6 +2,9 @@
 
 ## Overview
 
+For the separate development candidate see [finite-horizon planning](FINITE_HORIZON_MDP.md).
+The examples in that guide need a candidate build.
+
 Figaro is an embedded probabilistic programming library. A normal Scala value says “the temperature is 20.” An `Element[Double]` describes a distribution of possible temperatures. Connect elements to describe a model, attach observations, and ask an inference algorithm for probabilities or expectations.
 
 Use it to diagnose hidden causes, estimate risks, reason about evolving state, or choose actions under uncertainty. It is not a dataframe library, a neural-network trainer, or a service that learns a model from arbitrary data. You supply the model and select an inference method.

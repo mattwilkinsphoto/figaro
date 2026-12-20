@@ -10,7 +10,7 @@ and joint linear-angular Gauss-von Mises**, as requested on 2026-09-07.
 ## How to read and extend this list
 
 This is an **optional capability backlog**, not a queue of adoption blockers.
-The [current roadmap](ROADMAP.md) puts the released 7.4.1 baseline in application-driven maintenance.
+The [current roadmap](ROADMAP.md) puts the released 7.5.0 baseline in application-driven maintenance.
 Promote an item only for a demonstrated model requirement or measured bottleneck;
 historical P0/P1 family labels below do not schedule another modernization stage.
 
@@ -27,11 +27,8 @@ outside this library program.
 The [experiment retrospective](docs/LITERATURE_EXPERIMENTS_REPORT.md) records the
 completed nonlinear-guide, higher-dimensional GVM-fitting and MCMC-adaptation
 campaigns. None of those failed promotion gates is reopened by this wishlist.
-The isolated tail-ESS correction is published in 7.4.1. The [roadmap](ROADMAP.md)
-now schedules the approved bounded caller-specified transformed-block plan.
-That approval does not ship the failed automatic pilot or promote a new public API.
-Preserve stopping/defaults and strict calibration; require a separately approved
-contract and independent evidence before any future promotion.
+The [transformed joint-block investigation](ROADMAP.md#transformed-joint-blocks)
+also closed without promotion. Preserve existing stopping, defaults and strict calibration.
 
 Status meanings: **native** = a current named Figaro element exists; **composable** =
 a mathematical construction is available but may lack a tested density/evidence API;
@@ -74,15 +71,12 @@ and special cases attached to their family instead of creating duplicate impleme
 multi-component construction did not meet the frozen delivery/total-cost gates.
 The expensive-likelihood follow-up stopped at relevance and precomputation checks.
 See the [retrospective](docs/LITERATURE_EXPERIMENTS_REPORT.md#3-can-observation-informed-proposals-become-more-automatic)
-and [INF-17](docs/RESEARCH_REFERENCES.md#inf-17). The current
-[completed review and proposed next milestone](ROADMAP.md#joint-block-review-complete-implementation-requires-approval)
-concern caller-specified transformed joint blocks, not automatic filtering guides
-or a revival of learned pilot calibration. Preserve all earlier negative results
-and released stopping/defaults.
+and [INF-17](docs/RESEARCH_REFERENCES.md#inf-17). Caller-specified blocks also remain unpromoted.
 
 ## Decision-making and planning
 
-**Status: wishlist, not a shipped MDP API or an approved implementation milestone.**
+**DEC-01 approved for bounded development.** [Plan and gates](docs/FINITE_HORIZON_MDP_PLAN.md). DEC-02 through DEC-05 remain unscheduled.
+
 The goal is streamlined basic Markov decision process (MDP) support: describe states,
 actions, transitions and rewards once, rather than repeatedly hand-building a
 time-unrolled decision graph. Reuse existing Figaro machinery where appropriate;
@@ -103,42 +97,14 @@ or the disposition of parked research.
 | DEC-04 | Duration, constraints and risk | Assess semi-Markov durations, constrained decisions and risk-sensitive objectives against concrete requirements | Expected reward is not automatically risk control or a chance constraint |
 | DEC-05 | Large/continuous models and learned policies | Assess approximate planning, simulation-based search and reinforcement-learning interoperability after the finite baseline | Distinguish a known transition model from learning one; sample-based decisions do not inherit exact-policy guarantees |
 
-### DEC-01: bounded first milestone candidate
+### DEC-01 finite-horizon planning
 
-Before implementation, audit the existing decision API and review primary
-finite-horizon dynamic-programming literature and maintained tools. Compare a thin
-Figaro adapter with explicit unrolling and an independent Bellman-recursion reference.
-Choose the smallest design that improves usability without concealing computational cost.
+The [assessment](docs/FINITE_HORIZON_MDP_RESEARCH.md) supports comparing the
+existing decision algorithms with exact finite tabular planning and trajectory queries.
 
-The proposed contract should cover states/actions, an initial state or distribution,
-legal actions, action-dependent transitions, step/terminal rewards and a finite horizon.
-Specify reward timing and discounting explicitly, including whether reward depends
-on the current state, action and next state. Separate fixed-policy evaluation from
-optimization; provide time-indexed action lookup, expected return and reproducible
-policy rollouts. Document terminal/absorbing and unreachable states, empty legal-action
-sets, ties, invalid probabilities and explicit state/graph/work budgets. Restrict each
-decision to information available at that time; never expose future outcomes accidentally.
-Distinguish exact results, approximate inference and incomplete runs.
-
-Use a neutral small inventory-control or equipment-replacement example with a
-hand-checkable horizon and an independent tabular dynamic-programming oracle.
-Check values and policies (allowing genuine optimal ties), discounting, terminal rewards,
-action legality, transition normalization and information boundaries. Compare with
-a manually constructed Figaro decision model; measure state-space growth and resource
-cost rather than promise a general speedup. Run existing decision regressions and
-packaged-consumer examples before promotion. No new MDP controls or benchmarks have
-been executed for this wishlist addition.
-
-Implementation documentation must include an overview, quick start in at most three
-steps, public API parameters/returns/examples, and three patterns: evaluate a fixed
-policy, optimize a finite-horizon policy, and simulate a policy. Explain state explosion,
-reward conventions, inference limitations and the distinction between inference and
-planning. Cross-link decision APIs, transition models, RNG ownership and filtering
-for later partial observability. Temporal grammars and application-specific behavior
-models remain outside this library milestone.
-
-Promotion requires a separately approved bounded plan and independent validation.
-Recording DEC-02 through DEC-05 does not schedule their implementation.
+The [local candidate](docs/FINITE_HORIZON_MDP.md) covers fixed-policy evaluation,
+optimization and bounded trajectory queries. See the [qualification and remaining gates](docs/FINITE_HORIZON_MDP_RESULTS.md).
+No published MDP API or later planning milestone is implied.
 
 ## Random finite sets and finite set statistics
 
@@ -159,8 +125,13 @@ Multi-Bernoulli/labeled populations, PHD/CPHD,
 PMBM/GLMB, trajectory estimation and full-set information measures remain separate
 follow-up candidates. This milestone does not schedule a tracker,
 reopen parked experiments, change released stopping or defaults, or supersede the
-separate finite-horizon MDP review. Promotion requires an approved bounded contract
+separate finite-horizon MDP milestone. Promotion requires an approved bounded contract
 and independent validation.
+
+Dynamic Bernoulli filtering is a research candidate. Keep exact short-history
+controls and require independent scaling evidence. Component protection under an
+eight-component cap is parked after the service gate failed. Neither result
+changes the static API.
 
 ## Broad families first
 

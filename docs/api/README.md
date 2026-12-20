@@ -3,7 +3,7 @@
 
 [User guide](../USER_GUIDE.md) · [Practical API guide](../API_GUIDE.md) · [Build instructions](../BUILDING.md)
 
-Compiler-derived inventory: **13258 public method entries** from **1049 Scala 3 API pages**. Excluded 752 protected/private method entries. Overloads have separate entries.
+Compiler-derived inventory: **13289 public method entries** from **1064 Scala 3 API pages**. Excluded 752 protected/private method entries. Overloads have separate entries.
 
 Scope: every public `def` exposed on the generated `com.cra.figaro` API pages, including abstract methods and compiler-generated methods shown by Scaladoc. Inherited members are included wherever Scaladoc renders them. Fields, type aliases, primary constructor signatures, inheritance diagrams, and members hidden by Scaladoc remain available in the linked full API site; this handbook does not reclassify them as functions.
 
@@ -53,7 +53,7 @@ Generate the linked searchable HTML with `sbt "figaro / Compile / doc"`. Its rel
 - [com.cra.figaro.library.cache](com.cra.figaro.library.cache.md) — 28 methods
 - [com.cra.figaro.library.collection](com.cra.figaro.library.collection.md) — 192 methods
 - [com.cra.figaro.library.compound](com.cra.figaro.library.compound.md) — 967 methods
-- [com.cra.figaro.library.decision](com.cra.figaro.library.decision.md) — 261 methods
+- [com.cra.figaro.library.decision](com.cra.figaro.library.decision.md) — 292 methods
 - [com.cra.figaro.library.rfs](com.cra.figaro.library.rfs.md) — 68 methods
 - [com.cra.figaro.patterns.learning](com.cra.figaro.patterns.learning.md) — 35 methods
 - [com.cra.figaro.util](com.cra.figaro.util.md) — 1079 methods
