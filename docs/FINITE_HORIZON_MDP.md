@@ -1,7 +1,7 @@
 # Finite-horizon decisions
 
-**Available in the [7.6.0 GitHub bundle](MAVEN_CENTRAL.md#optional-github-bundles).**
-Central-only 7.5.0 does not include this API. Alternatively, check out tag `v7.6.0` containing
+**[Install Figaro 7.6.0 from Maven Central](MAVEN_CENTRAL.md#consumer-quick-start).**
+To run from source, check out tag `v7.6.0` containing
 [FiniteHorizon.scala](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizon.scala)
 and run `sbt "figaro / console"` from the repository root. Paste the Scala examples in order.
 

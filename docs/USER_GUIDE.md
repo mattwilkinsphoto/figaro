@@ -3,15 +3,15 @@
 ## Overview
 
 For a known, fully observed decision problem, see [finite-horizon planning](FINITE_HORIZON_MDP.md).
-Its examples require the [7.6.0 GitHub bundle](MAVEN_CENTRAL.md#optional-github-bundles). Published 7.5.0 users can still use the existing decision APIs.
+The planner requires [Figaro 7.6.0](MAVEN_CENTRAL.md#consumer-quick-start) or later.
 
 Figaro is an embedded probabilistic programming library. A normal Scala value says “the temperature is 20.” An `Element[Double]` describes a distribution of possible temperatures. Connect elements to describe a model, attach observations, and ask an inference algorithm for probabilities or expectations.
 
 Use it to diagnose hidden causes, estimate risks, reason about evolving state, or choose actions under uncertainty. It is not a dataframe library, a neural-network trainer, or a service that learns a model from arbitrary data. You supply the model and select an inference method.
 
-This guide targets Scala 3.9.0 / stock sbt 2.0.11 / JDK 17 and published Figaro 7.5.0. Earlier release artifacts remain unchanged. For a first run in three steps, use the [root quick start](../README.md#quick-start-three-steps).
+This guide targets Scala 3.9.0 / stock sbt 2.0.11 / JDK 17 and published Figaro 7.6.0. Earlier release artifacts remain unchanged. For a first run in three steps, use the [root quick start](../README.md#quick-start-three-steps).
 
-**Importance sampling users** should install [7.5.0 or the 6.1.2 backport](MAVEN_CENTRAL.md#zero-weight-query-releases)
+**Importance sampling users** should install [7.6.0 or the 6.1.2 backport](MAVEN_CENTRAL.md#consumer-quick-start)
 before computing absolute or incremental evidence. See [which earlier calculations to rerun](MIGRATION.md#importance-evidence-correction-742).
 
 ## The mental model
@@ -37,14 +37,14 @@ You need JDK 17 and an sbt runner. The repository pins its sbt/compiler/plugin v
 
    ```scala
    scalaVersion := "3.9.0"
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.5.0"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.6.0"
    ```
 
 3. Compile your application on JDK 17 and use the imports below.
 
-`%%` selects the Scala binary suffix `_3`. Version 7.5.0 is available from Maven Central, with its runtime dependencies declared in the POM. No custom Figaro resolver or `publishLocal` is needed. If resolution fails, check network/proxy settings and whether your build overrides Central. See [publication and validation](MAVEN_CENTRAL.md). For local development, publish a distinct development version and ensure producer and consumer use the same local repository. Do not replace a released version with modified bytes.
+`%%` selects the Scala binary suffix `_3`. Version 7.6.0 is available from Maven Central, with its runtime dependencies declared in the POM. No custom Figaro resolver or `publishLocal` is needed. If resolution fails, check network/proxy settings and whether your build overrides Central. See [publication and validation](MAVEN_CENTRAL.md). For local development, publish a distinct development version and ensure producer and consumer use the same local repository. Do not replace a released version with modified bytes.
 
-Java/Maven consumers use `io.github.mattwilkinsphoto:figaro_3:7.5.0` and the POM dependencies. The API is Scala-shaped (functions, contexts, collections). A small Scala facade can provide a simpler Java boundary. A dedicated Java compatibility test has not been performed.
+Java/Maven consumers use `io.github.mattwilkinsphoto:figaro_3:7.6.0` and the POM dependencies. The API is Scala-shaped (functions, contexts, collections). A small Scala facade can provide a simpler Java boundary. A dedicated Java compatibility test has not been performed.
 
 Prefer the normal library JAR. The `-fat.jar` bundles non-Scala runtime libraries but deliberately **omits the Scala runtime**, and is not a standalone executable application. Do not put both the thin JAR with its dependencies and the fat JAR on one classpath.
 

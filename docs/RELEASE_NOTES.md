@@ -1,9 +1,9 @@
 # Modernization release notes
 
-## 7.6.0 — GitHub release
+## 7.6.0 — Maven Central
 
-[Install the verified GitHub bundle](MAVEN_CENTRAL.md#optional-github-bundles).
-[Central publication](MAVEN_CENTRAL.md#figaro-760-on-github) is pending.
+[Install from Central](MAVEN_CENTRAL.md#consumer-quick-start) or review the
+[verified artifacts and consumer results](MAVEN_CENTRAL.md#figaro-760-on-maven-central).
 
 [FiniteHorizon](FINITE_HORIZON_MDP.md) adds an opt-in Scala API for fully observed,
 finite-state Markov decision processes with known dynamics. Compare a fixed policy

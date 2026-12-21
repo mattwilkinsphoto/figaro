@@ -10,7 +10,7 @@ and joint linear-angular Gauss-von Mises**, as requested on 2026-09-07.
 ## How to read and extend this list
 
 This is an **optional capability backlog**, not a queue of adoption blockers.
-The [current roadmap](ROADMAP.md) puts the released 7.5.0 baseline in application-driven maintenance.
+The [current roadmap](ROADMAP.md) puts the released 7.6.0 baseline in application-driven maintenance.
 Promote an item only for a demonstrated model requirement or measured bottleneck;
 historical P0/P1 family labels below do not schedule another modernization stage.
 
@@ -75,7 +75,7 @@ and [INF-17](docs/RESEARCH_REFERENCES.md#inf-17). Caller-specified blocks also r
 
 ## Decision-making and planning
 
-**DEC-01 is available in the [7.6.0 GitHub bundle](docs/MAVEN_CENTRAL.md#optional-github-bundles).** DEC-02 through DEC-05
+**DEC-01 is available in [7.6.0 on Maven Central](docs/MAVEN_CENTRAL.md#figaro-760-on-maven-central).** DEC-02 through DEC-05
 remain unscheduled. The [bounded plan](docs/FINITE_HORIZON_MDP_PLAN.md) defines
 the distinction between a fully observed state and a belief about hidden state.
 

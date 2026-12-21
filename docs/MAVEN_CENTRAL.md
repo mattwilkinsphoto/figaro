@@ -2,19 +2,22 @@
 
 ## Overview and current status
 
-### Figaro 7.6.0 on GitHub
+### Figaro 7.6.0 on Maven Central
 
-Use the [7.6.0 Maven bundle](#optional-github-bundles) for [finite-horizon planning](FINITE_HORIZON_MDP.md).
-For Central-only builds, use **7.5.0** on the current line or **6.1.2** on the
-maintenance line. These versions predate the planner.
+[Install 7.6.0](#consumer-quick-start) to use [finite-horizon planning](FINITE_HORIZON_MDP.md).
+Applications staying on the 6.x API can continue to use 6.1.2.
 
-The [publisher checks](https://github.com/mattwilkinsphoto/figaro/actions/runs/50590871485)
-and [signature verification and staging](https://github.com/mattwilkinsphoto/figaro/actions/runs/50591005858)
-passed. The [publication attempt](https://github.com/mattwilkinsphoto/figaro/actions/runs/50591132749)
-returned HTTP 400. The [status check](https://github.com/mattwilkinsphoto/figaro/actions/runs/50591615725)
-confirmed a failed deployment due to the organization’s monthly release-size limit.
-All ten consumer checks passed against the signed library. Central-only resolution
-and comparison of public artifacts remain outstanding.
+The [first deployment](https://github.com/mattwilkinsphoto/figaro/actions/runs/50591615725)
+failed at the monthly publishing limit. After the limit increased, the
+[replacement stage](https://github.com/mattwilkinsphoto/figaro/actions/runs/50867221431)
+signed the same four payloads from the [approved GitHub bundle](#optional-github-bundles).
+The [publication request](https://github.com/mattwilkinsphoto/figaro/actions/runs/50867741880)
+timed out while Sonatype was still processing it. A [status check](https://github.com/mattwilkinsphoto/figaro/actions/runs/50870808704)
+confirmed publication of that deployment without another upload.
+[Independent verification](https://github.com/mattwilkinsphoto/figaro/actions/runs/50870850620)
+checked the [public library, sources, Scaladoc and POM](https://repo.maven.apache.org/maven2/io/github/mattwilkinsphoto/figaro_3/7.6.0/)
+byte for byte. All ten Central-only consumers passed, including the finite-horizon
+planner. The published deployment ID is `f3d27705-7e36-48bd-9116-0cfbbab643d7`.
 
 ### Zero-weight query releases
 
@@ -74,7 +77,7 @@ in addition to the maintenance source run below.
    ```
 
 The POM supplies the runtime dependency list. Keep Central enabled for those
-dependencies. Keep the local resolver until your version has been verified on Central.
+dependencies. For normal 7.6.0 builds, remove the local resolver and use Central directly.
 For 7.6.0, verify that the thin JAR has SHA-256
 `8945bed75a293f0578d0b2865f92a4220ad3ba7a622aaf00c87884a502369264`.
 
@@ -245,14 +248,14 @@ belong in the next version rather than silently changing released bytes.
 
 ## Consumer quick start
 
-For an application staying on the 6.x API, substitute `6.1.2` for `7.5.0`.
+For an application staying on the 6.x API, substitute `6.1.2` for `7.6.0`.
 
 1. Use JDK 17+ and Scala 3.9.0.
 2. Add to `build.sbt`:
 
    ```scala
    scalaVersion := "3.9.0"
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.5.0"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.6.0"
    ```
 
 3. Compile and run the application normally. No `publishLocal`, local Figaro
@@ -308,11 +311,11 @@ a reading of the account. The monthly rows show additional decimal MB for
 one through four similarly sized releases. Repeated CI builds use no Central
 publication capacity.
 
-Before a release, check the organization in the
+Before a release, check the quota and current usage for the publishing namespace in the
 [Usage Center](https://central.sonatype.com/publishing/usage).
 Append `--used-bytes` followed by the current calendar month's usage in bytes
-to project the total after **one** new release. Include all namespaces and
-maintenance lines in that input. Do not add a release that is already counted.
+to project the total after **one** new release. Include all releases counted against that quota,
+including maintenance releases. Do not add a release that is already counted.
 Use Sonatype's [publishing limits](https://central.sonatype.org/publish/maven-central-publishing-limits/)
 and [size guidance](https://central.sonatype.org/publish/reducing-publishing-usage/)
 when comparing the projection with available capacity.

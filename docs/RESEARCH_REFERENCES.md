@@ -149,7 +149,7 @@ Follow-up scope is recorded in the [decision-making and planning wishlist](../WI
 
 **Code:** [FiniteHorizon](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizon.scala) implements the recurrence and fixed-policy bridge. No decision-circuit backend.
 
-**Validation:** [FiniteHorizonTest](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FiniteHorizonTest.scala), rational controls, full path distributions and [packaged consumer](../tools/acceptance-consumer/src/mdp/scala/FiniteHorizonConsumerCheck.scala) results in the [record](FINITE_HORIZON_MDP_RESULTS.md). See [7.6.0 availability](MAVEN_CENTRAL.md#figaro-760-on-github).
+**Validation:** [FiniteHorizonTest](../Figaro/src/test/scala/com/cra/figaro/test/modernization/FiniteHorizonTest.scala), rational controls, full path distributions and [packaged consumer](../tools/acceptance-consumer/src/mdp/scala/FiniteHorizonConsumerCheck.scala) results in the [record](FINITE_HORIZON_MDP_RESULTS.md). See [7.6.0 Central verification](MAVEN_CENTRAL.md#figaro-760-on-maven-central).
 
 **Guide:** [FINITE HORIZON MDP RESEARCH](FINITE_HORIZON_MDP_RESEARCH.md); [FINITE HORIZON MDP PLAN](FINITE_HORIZON_MDP_PLAN.md). [Planner](FINITE_HORIZON_MDP.md) and [qualification](FINITE_HORIZON_MDP_RESULTS.md).
 

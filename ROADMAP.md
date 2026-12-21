@@ -7,9 +7,10 @@ not an active queue.
 
 ## Current baseline
 
-**Figaro 7.5.0 and maintenance release 6.1.2 are published.** Both include
+**Figaro 7.6.0 and maintenance release 6.1.2 are published.** Both include
 the [zero-weight query and earlier evidence corrections](docs/MIGRATION.md#zero-weight-posterior-queries-750).
-See [Central verification](docs/MAVEN_CENTRAL.md). Version 7.5.0 also includes
+See [Central verification](docs/MAVEN_CENTRAL.md). Version 7.6.0 includes
+[finite-horizon planning](docs/FINITE_HORIZON_MDP.md),
 [static random finite sets](docs/FINITE_SETS.md) and [bounded observation likelihoods](docs/FINITE_SET_OBSERVATIONS.md).
 Dynamic tracking remains experimental.
 
@@ -68,10 +69,10 @@ calibration or default changes follow.
 
 ### Finite-horizon decisions
 
-**DEC-01 released in the [7.6.0 GitHub bundle](docs/MAVEN_CENTRAL.md#optional-github-bundles).** The [finite-horizon planner](docs/FINITE_HORIZON_MDP.md)
+**DEC-01 released in [7.6.0 on Maven Central](docs/MAVEN_CENTRAL.md#figaro-760-on-maven-central).** The [finite-horizon planner](docs/FINITE_HORIZON_MDP.md)
 evaluates and optimizes deterministic policies for known, fully observed models.
 [Independent checks and branch CI](docs/FINITE_HORIZON_MDP_RESULTS.md) passed.
-Central publication is pending. Partial observability and information gathering remain
+All ten Central-only consumers passed. Partial observability and information gathering remain
 separate candidates. Fixed-budget boundary-sensitive mixture reduction is parked.
 Stopping and defaults remain unchanged.
 
