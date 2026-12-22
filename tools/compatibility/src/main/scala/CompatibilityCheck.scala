@@ -12,7 +12,8 @@ object CompatibilityCheck {
       "7.4.0" -> "0abfdadfeb007af1eee39a04b0591e49686d4cab74181402ccf8d9948abe4dbf",
       "7.4.1" -> "cdf9a7fdaa9c3beb1f3fcb1feb6ead3b525c28e5920246cd5b3bbf4d5c963adb",
       "7.4.2" -> "971e9c8591268efc65f4e64df0ddc52a671f3f24dcfcea91b44d8a93d57ad655",
-      "7.5.0" -> "90a79dfb1155f4c5a30db57dc298f97b39e17246d0464f372ec8c57ddb89fb8a")
+      "7.5.0" -> "90a79dfb1155f4c5a30db57dc298f97b39e17246d0464f372ec8c57ddb89fb8a",
+      "7.6.0" -> "8945bed75a293f0578d0b2865f92a4220ad3ba7a622aaf00c87884a502369264")
     require(hashes.contains(version), "Unreviewed compatibility baseline")
     val previous=Path.of(classOf[com.cra.figaro.language.Universe].getProtectionDomain.getCodeSource.getLocation.toURI)
     require(previous.getFileName.toString == s"figaro_3-$version.jar")
@@ -40,7 +41,7 @@ object CompatibilityCheck {
         .invoke(null,Array.empty[String].asInstanceOf[Object])
       if (version == "7.3.0") loader.loadClass("OldFixedBudgetClient").getMethod("main",classOf[Array[String]])
         .invoke(null,Array.empty[String].asInstanceOf[Object])
-      if (version == "7.4.0" || version == "7.4.1" || version == "7.4.2" || version == "7.5.0") loader.loadClass("OldGuidedClient").getMethod("main",classOf[Array[String]])
+      if (version == "7.4.0" || version == "7.4.1" || version == "7.4.2" || version == "7.5.0" || version == "7.6.0") loader.loadClass("OldGuidedClient").getMethod("main",classOf[Array[String]])
         .invoke(null,Array.empty[String].asInstanceOf[Object])
     }
     finally loader.close()

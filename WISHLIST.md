@@ -75,7 +75,7 @@ and [INF-17](docs/RESEARCH_REFERENCES.md#inf-17). Caller-specified blocks also r
 
 ## Decision-making and planning
 
-**DEC-01 is available in [7.6.0 on Maven Central](docs/MAVEN_CENTRAL.md#figaro-760-on-maven-central).** DEC-02 through DEC-05
+**DEC-01 is available in [7.6.0 on Maven Central](docs/MAVEN_CENTRAL.md#figaro-760-on-maven-central).** DEC-03 is under review. DEC-02, DEC-04 and DEC-05
 remain unscheduled. The [bounded plan](docs/FINITE_HORIZON_MDP_PLAN.md) defines
 the distinction between a fully observed state and a belief about hidden state.
 
@@ -101,6 +101,25 @@ existing decision algorithms with exact finite tabular planning and trajectory q
 The [planner](docs/FINITE_HORIZON_MDP.md) covers fixed-policy evaluation,
 optimization and bounded trajectory queries. The [qualification record](docs/FINITE_HORIZON_MDP_RESULTS.md)
 explains why the table can solve models that exceed the path budget.
+
+### DEC-03 finite-horizon decisions with hidden state
+
+The [assessment](docs/FINITE_HORIZON_POMDP_RESEARCH.md) and
+[bounded plan](docs/FINITE_HORIZON_POMDP_PLAN.md) propose three stages for
+small discrete models. [Stage 1](docs/POMDP_STAGE1.md) established independent
+references. [Stage 2](docs/POMDP_STAGE2.md) qualified the test-only adapter.
+The [test-only repair](docs/POMDP_REPAIR.md) addressed the [original failures](docs/POMDP_STAGE3.md).
+The [adaptive study](docs/POMDP_ADAPTIVE.md) found mixed performance.
+[Initialization selection](docs/POMDP_SELECTION.md) passed the matched and
+fresh cost gates. The [integrated API](docs/FINITE_HORIZON_POMDP_API.md)
+passed the numerical checks. The integrated selector missed the cost criteria.
+The [always-adaptive candidate](docs/POMDP_INTEGRATION.md) passed independent confirmation and is under integration review. No new planner ships in the released library.
+
+- **Subsequent QoI extension.** Test calibrated observation channels, missing
+  reports and persistent source uncertainty before relying on sensor quality.
+- **Subsequent VoI extension.** Measure the benefit of changing decisions after
+  observing a report. Include comparable free signals, acquisition costs and
+  lost decision opportunities. Keep information gain and expected utility distinct.
 
 ## Random finite sets and finite set statistics
 

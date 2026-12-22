@@ -72,9 +72,16 @@ calibration or default changes follow.
 **DEC-01 released in [7.6.0 on Maven Central](docs/MAVEN_CENTRAL.md#figaro-760-on-maven-central).** The [finite-horizon planner](docs/FINITE_HORIZON_MDP.md)
 evaluates and optimizes deterministic policies for known, fully observed models.
 [Independent checks and branch CI](docs/FINITE_HORIZON_MDP_RESULTS.md) passed.
-All ten Central-only consumers passed. Partial observability and information gathering remain
-separate candidates. Fixed-budget boundary-sensitive mixture reduction is parked.
-Stopping and defaults remain unchanged.
+All ten Central-only consumers passed. Fixed-budget boundary-sensitive mixture reduction
+is parked. Stopping and defaults remain unchanged.
+
+### Partial observability and information gathering
+
+**DEC-03 is under [integration review](docs/POMDP_INTEGRATION.md).**
+The [planner](docs/FINITE_HORIZON_POMDP_API.md) supports short finite
+horizons from one prior. The original selector failed the cost gate.
+The always-adaptive candidate passed fresh confirmation. Packaging and
+compatibility are separate gates. QoI and VoI remain deferred.
 
 ### Released and completed milestones
 

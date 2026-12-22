@@ -4627,6 +4627,1342 @@ Invocation template:
 com.cra.figaro.library.decision.FiniteHorizon.build(initial, rows, discount, salvage, terminal, limits)
 ```
 
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Action.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Action.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Action.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Action.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Belief.predict ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Belief.html#predict-fffffbe4)
+
+```scala
+def predict(action: String): Result[Forecast]
+```
+
+Forecast a legal action independently of the recommended policy.
+
+Type parameters: none.
+
+Parameters, list 1: `` action: String ``.
+
+Returns: `` Result[Forecast] ``.
+
+Source contract/attributes: Forecast a legal action independently of the recommended policy. Attributes
+
+Invocation template:
+
+```scala
+receiver.predict(action)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Belief.probabilities ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Belief.html#probabilities-0)
+
+```scala
+def probabilities: Vector[Double]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Vector[Double] ``.
+
+Invocation template:
+
+```scala
+receiver.probabilities
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Belief.stage ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Belief.html#stage-0)
+
+```scala
+def stage: Int
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Int ``.
+
+Invocation template:
+
+```scala
+receiver.stage
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.ChannelCorrection.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$ChannelCorrection.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.ChannelCorrection.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$ChannelCorrection.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Comparison.nearTie ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Comparison.html#nearTie-0)
+
+```scala
+def nearTie: Boolean
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Boolean ``.
+
+Invocation template:
+
+```scala
+receiver.nearTie
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Comparison.runnerUp ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Comparison.html#runnerUp-0)
+
+```scala
+def runnerUp: Option[Score]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Option[Score] ``.
+
+Invocation template:
+
+```scala
+receiver.runnerUp
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Comparison.scores ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Comparison.html#scores-0)
+
+```scala
+def scores: Vector[Score]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Vector[Score] ``.
+
+Invocation template:
+
+```scala
+receiver.scores
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Diagnostics.arithmetic ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Diagnostics.html#arithmetic-0)
+
+```scala
+def arithmetic: Arithmetic
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Arithmetic ``.
+
+Invocation template:
+
+```scala
+receiver.arithmetic
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Diagnostics.channelCorrections ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Diagnostics.html#channelCorrections-0)
+
+```scala
+def channelCorrections: Vector[ChannelCorrection]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Vector[ChannelCorrection] ``.
+
+Invocation template:
+
+```scala
+receiver.channelCorrections
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Diagnostics.construction ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Diagnostics.html#construction-0)
+
+```scala
+def construction: Work
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Work ``.
+
+Invocation template:
+
+```scala
+receiver.construction
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Diagnostics.corrections ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Diagnostics.html#corrections-0)
+
+```scala
+def corrections: Vector[Correction]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Vector[Correction] ``.
+
+Invocation template:
+
+```scala
+receiver.corrections
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Diagnostics.limits ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Diagnostics.html#limits-0)
+
+```scala
+def limits: Limits
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Limits ``.
+
+Invocation template:
+
+```scala
+receiver.limits
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Diagnostics.maxFractionBits ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Diagnostics.html#maxFractionBits-0)
+
+```scala
+def maxFractionBits: Int
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Int ``.
+
+Invocation template:
+
+```scala
+receiver.maxFractionBits
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Diagnostics.required ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Diagnostics.html#required-0)
+
+```scala
+def required: Work
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Work ``.
+
+Invocation template:
+
+```scala
+receiver.required
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Impossible.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Impossible.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Impossible.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Impossible.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Invalid.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Invalid.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Invalid.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Invalid.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Limit.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Limit.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Limit.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Limit.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Numerical.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Numerical.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Numerical.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Numerical.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Unsupported.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Unsupported.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Failure.Unsupported.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Failure$$Unsupported.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Forecast.observe ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Forecast.html#observe-fffffbe4)
+
+```scala
+def observe(report: String): Result[Belief]
+```
+
+Read the cached posterior or report an impossible or unknown symbol.
+
+Type parameters: none.
+
+Parameters, list 1: `` report: String ``.
+
+Returns: `` Result[Belief] ``.
+
+Source contract/attributes: Read the cached posterior or report an impossible or unknown symbol. Attributes
+
+Invocation template:
+
+```scala
+receiver.observe(report)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Forecast.predicted ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Forecast.html#predicted-0)
+
+```scala
+def predicted: Vector[Double]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Vector[Double] ``.
+
+Invocation template:
+
+```scala
+receiver.predicted
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Forecast.reports ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Forecast.html#reports-0)
+
+```scala
+def reports: Vector[Report]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Vector[Report] ``.
+
+Invocation template:
+
+```scala
+receiver.reports
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Forecast.work ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Forecast.html#work-0)
+
+```scala
+def work: Work
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Work ``.
+
+Invocation template:
+
+```scala
+receiver.work
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Limits.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Limits.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Limits.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Limits.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Model.diagnostics ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Model.html#diagnostics-0)
+
+```scala
+def diagnostics: Diagnostics
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Diagnostics ``.
+
+Invocation template:
+
+```scala
+receiver.diagnostics
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Model.evaluate ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Model.html#evaluate-fffff70c)
+
+```scala
+def evaluate(policy: Option[Plan]): Result[Solution]
+```
+
+Score one complete plan. Pass None only at horizon zero.
+
+Type parameters: none.
+
+Parameters, list 1: `` policy: Option[Plan] ``.
+
+Returns: `` Result[Solution] ``.
+
+Source contract/attributes: Score one complete plan. Pass None only at horizon zero. Attributes
+
+Invocation template:
+
+```scala
+receiver.evaluate(policy)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Model.horizon ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Model.html#horizon-0)
+
+```scala
+def horizon: Int
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Int ``.
+
+Invocation template:
+
+```scala
+receiver.horizon
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Model.solve ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Model.html#solve-fffffba9)
+
+```scala
+def solve(): Result[Solution]
+```
+
+Optimize over all positive histories. The first maximum in menu order wins.
+
+Type parameters: none.
+
+Parameters, list 1: none (empty argument list `()`).
+
+Returns: `` Result[Solution] ``.
+
+Source contract/attributes: Optimize over all positive histories. The first maximum in menu order wins. Attributes
+
+Invocation template:
+
+```scala
+receiver.solve()
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Model.start ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Model.html#start-0)
+
+```scala
+def start: Belief
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Belief ``.
+
+Invocation template:
+
+```scala
+receiver.start
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Node.action ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Node.html#action-0)
+
+```scala
+def action: Option[String]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Option[String] ``.
+
+Invocation template:
+
+```scala
+receiver.action
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Node.belief ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Node.html#belief-0)
+
+```scala
+def belief: Belief
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Belief ``.
+
+Invocation template:
+
+```scala
+receiver.belief
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Node.comparison ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Node.html#comparison-0)
+
+```scala
+def comparison: Option[Comparison]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Option[Comparison] ``.
+
+Invocation template:
+
+```scala
+receiver.comparison
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Node.follow ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Node.html#follow-fffff61f)
+
+```scala
+def follow(taken: String, report: String): Result[Node]
+```
+
+Read the saved continuation after verifying the actual action.
+
+Type parameters: none.
+
+Parameters, list 1: `` taken: String ``; `` report: String ``.
+
+Returns: `` Result[Node] ``.
+
+Source contract/attributes: Read the saved continuation after verifying the actual action. Attributes
+
+Invocation template:
+
+```scala
+receiver.follow(taken, report)
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Node.reports ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Node.html#reports-0)
+
+```scala
+def reports: Vector[Report]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Vector[Report] ``.
+
+Invocation template:
+
+```scala
+receiver.reports
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Node.stage ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Node.html#stage-0)
+
+```scala
+def stage: Int
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Int ``.
+
+Invocation template:
+
+```scala
+receiver.stage
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Node.value ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Node.html#value-0)
+
+```scala
+def value: Double
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Double ``.
+
+Invocation template:
+
+```scala
+receiver.value
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Plan.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Plan.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Plan.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Plan.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Report.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Report.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Report.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Report.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Score.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Score.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Score.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Score.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Solution.expected ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Solution.html#expected-0)
+
+```scala
+def expected: Double
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Double ``.
+
+Invocation template:
+
+```scala
+receiver.expected
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Solution.policy ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Solution.html#policy-0)
+
+```scala
+def policy: Option[Plan]
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Option[Plan] ``.
+
+Invocation template:
+
+```scala
+receiver.policy
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Solution.root ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Solution.html#root-0)
+
+```scala
+def root: Node
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Node ``.
+
+Invocation template:
+
+```scala
+receiver.root
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Solution.work ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Solution.html#work-0)
+
+```scala
+def work: Work
+```
+
+No behavioral summary was supplied in the source Scaladoc; inspect the full entry and implementation before using this low-level API.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Work ``.
+
+Invocation template:
+
+```scala
+receiver.work
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Work.productElementNames ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Work.html#productElementNames-0)
+
+```scala
+def productElementNames: Iterator[String]
+```
+
+An iterator over the names of all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[String] ``.
+
+Source contract/attributes: An iterator over the names of all the elements of this product. Attributes Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productElementNames
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.Work.productIterator ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$$Work.html#productIterator-0)
+
+```scala
+def productIterator: Iterator[Any]
+```
+
+An iterator over all the elements of this product.
+
+Type parameters: none.
+
+Parameters: none (parameterless member; do not append `()`).
+
+Returns: `` Iterator[Any] ``.
+
+Source contract/attributes: An iterator over all the elements of this product. Attributes Returns in the default implementation, an Iterator[Any] Inherited from: Product
+
+Invocation template:
+
+```scala
+receiver.productIterator
+```
+
+## `` com.cra.figaro.library.decision.FiniteHorizonPOMDP.build ``
+
+[Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/FiniteHorizonPOMDP$.html#build-67)
+
+```scala
+def build(initial: Vector[Double], stages: Vector[Vector[Action]], discount: Double, salvage: Vector[Double], limits: Limits): Result[Model]
+```
+
+Validate all rows, including unreachable successors. Limits cover a full solve even if the caller only intends to forecast or evaluate a single plan.
+
+Type parameters: none.
+
+Parameters, list 1: `` initial: Vector[Double] ``; `` stages: Vector[Vector[Action]] ``; `` discount: Double ``; `` salvage: Vector[Double] ``; `` limits: Limits ``.
+
+Returns: `` Result[Model] ``.
+
+Source contract/attributes: Validate all rows, including unreachable successors. Limits cover a full solve even if the caller only intends to forecast or evaluate a single plan. Attributes
+
+Invocation template:
+
+```scala
+com.cra.figaro.library.decision.FiniteHorizonPOMDP.build(initial, stages, discount, salvage, limits)
+```
+
 ## `` com.cra.figaro.library.decision.IllegalDecisionNetwork.addSuppressed ``
 
 [Full Scaladoc entry](../../target/out/jvm/scala-3.9.0/figaro/api/com/cra/figaro/library/decision/IllegalDecisionNetwork.html#addSuppressed-4b8)
