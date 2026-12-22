@@ -34,13 +34,13 @@ class CentralTests(unittest.TestCase):
     def test_dispatch_and_consumers_are_isolated(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/maven-central.yml').read_text()
         self.assertIn("github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'", workflow)
-        self.assertIn("options: ['7.6.0', '6.1.2']", workflow)
+        self.assertIn("options: ['7.7.0', '6.1.2']", workflow)
         self.assertIn("FIGARO_CENTRAL_VERSION: ${{ inputs.version }}", workflow)
         current, maintenance = workflow.split('      - name: Resolve and test the 6.1.2')
-        self.assertIn("if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '7.6.0'", current)
-        self.assertIn('FIGARO_VERSION: 7.6.0', current)
-        self.assertIn('FIGARO_EXPECTED_SHA256: 8945bed75a293f0578d0b2865f92a4220ad3ba7a622aaf00c87884a502369264', current)
-        self.assertEqual(current.count('runMain '), 10)
+        self.assertIn("if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '7.7.0'", current)
+        self.assertIn('FIGARO_VERSION: 7.7.0', current)
+        self.assertIn('FIGARO_EXPECTED_SHA256: 4fd57c82d1c193e3def7c02c98f96e963c0e87d2a623aa073e926b3d62eb53a8', current)
+        self.assertEqual(current.count('runMain '), 11)
         self.assertIn("if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '6.1.2'", maintenance)
         self.assertIn("FIGARO_CENTRAL_ONLY: 'true'", maintenance)
         self.assertIn('FIGARO_VERSION: 6.1.2', maintenance)
@@ -51,8 +51,8 @@ class CentralTests(unittest.TestCase):
 
     def test_release_pins_follow_version(self):
         pins = {
-            '7.6.0': ('9f404b683231b438856acdf349efcd4d9e8c185f',
-                      'eb4e851b932f97b02b96734f95f0d1376409d48ac448e549788bca2ab96961f9'),
+            '7.7.0': ('a484f9ab9353546161449ab2fb5ee867e17c6e52',
+                      'adf51221f5d23e36f055005a83032c09ccbf8871890c510e82fb6fc3f8bd34bd'),
             '6.1.2': ('f2c002aedc63d7aaf597ee29de9d677240236de6',
                       'edb1e85d372e23ca568783fa231e102167c513ad8248d44cb4e1aa92f522ca35'),
         }
@@ -60,7 +60,7 @@ class CentralTests(unittest.TestCase):
         self.assertIn('/'+central.VERSION+'/', central.PREFIX)
 
     def test_current_release_still_requires_exact_main_source(self):
-        with patch.object(central, 'VERSION', '7.6.0'), patch.object(central, 'require_push_ci') as check:
+        with patch.object(central, 'VERSION', '7.7.0'), patch.object(central, 'require_push_ci') as check:
             central.require_release_ci()
             check.assert_called_once_with('main', central.REVISION)
 
@@ -101,14 +101,14 @@ class CentralTests(unittest.TestCase):
         with patch.object(central, 'command', return_value=b'[]'), self.assertRaises(RuntimeError):
             central.require_push_ci('release/6.1.x', central.REVISION)
 
-    def test_current_release_runs_all_ten_central_only_consumers(self):
+    def test_current_release_runs_all_eleven_central_only_consumers(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/maven-central.yml').read_text()
         workflow = workflow.split('      - name: Resolve and test the 6.1.2')[0]
-        self.assertIn('FIGARO_VERSION: 7.6.0', workflow)
+        self.assertIn('FIGARO_VERSION: 7.7.0', workflow)
         for flag in ('FIGARO_CENTRAL_ONLY', 'FIGARO_CAPABILITY_CHECK', 'FIGARO_BUDGET_CHECK', 'FIGARO_FIXED_BUDGET_CHECK', 'FIGARO_GUIDED_FIXED_CHECK'):
             self.assertIn(flag + ": 'true'", workflow)
         self.assertIn('clean; update; runMain FigaroConsumerCheck', workflow)
-        for main in ('FigaroConsumerCheck', 'IntegrationConsumerCheck', 'CapabilityConsumerCheck', 'BudgetConsumerCheck', 'FixedBudgetConsumerCheck', 'GuidedFixedBudgetConsumerCheck', 'DiagnosticConsumerCheck', 'ImportanceEvidenceConsumerCheck', 'FisstConsumerCheck', 'FiniteHorizonConsumerCheck'):
+        for main in ('FigaroConsumerCheck', 'IntegrationConsumerCheck', 'CapabilityConsumerCheck', 'BudgetConsumerCheck', 'FixedBudgetConsumerCheck', 'GuidedFixedBudgetConsumerCheck', 'DiagnosticConsumerCheck', 'ImportanceEvidenceConsumerCheck', 'FisstConsumerCheck', 'FiniteHorizonConsumerCheck', 'FiniteHorizonPOMDPConsumerCheck'):
             self.assertIn('runMain ' + main, workflow)
 
     def test_status_checks_identity_and_only_reads_the_requested_deployment(self):

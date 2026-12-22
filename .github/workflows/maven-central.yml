@@ -16,8 +16,8 @@ on:
         description: 'Approved release version'
         type: choice
         required: true
-        options: ['7.6.0', '6.1.2']
-        default: '7.6.0'
+        options: ['7.7.0', '6.1.2']
+        default: '7.7.0'
       action:
         description: 'Stage, publish, verify Central or inspect deployment status'
         type: choice
@@ -86,16 +86,16 @@ jobs:
       - uses: sbt/setup-sbt@cee6d9f81dbca69db8dad7a6ef83ce99cbd539f7 # v1
         if: (inputs.action == 'publish' || inputs.action == 'verify')
       - name: Resolve and run an independent consumer from Central only
-        if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '7.6.0'
+        if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '7.7.0'
         working-directory: tools/acceptance-consumer
         env:
           FIGARO_CENTRAL_ONLY: 'true'
-          FIGARO_VERSION: 7.6.0
+          FIGARO_VERSION: 7.7.0
           FIGARO_CAPABILITY_CHECK: 'true'
           FIGARO_BUDGET_CHECK: 'true'
           FIGARO_FIXED_BUDGET_CHECK: 'true'
           FIGARO_GUIDED_FIXED_CHECK: 'true'
-          FIGARO_EXPECTED_SHA256: 8945bed75a293f0578d0b2865f92a4220ad3ba7a622aaf00c87884a502369264
+          FIGARO_EXPECTED_SHA256: 4fd57c82d1c193e3def7c02c98f96e963c0e87d2a623aa073e926b3d62eb53a8
           JAVA_OPTS: -Xms256M -Xmx2G -Xss6M
         run: |
           sbt --server --batch "clean; update; runMain FigaroConsumerCheck"
@@ -108,6 +108,7 @@ jobs:
           sbt --server --batch "runMain ImportanceEvidenceConsumerCheck"
           sbt --server --batch "runMain FisstConsumerCheck"
           sbt --server --batch "runMain FiniteHorizonConsumerCheck"
+          sbt --server --batch "runMain FiniteHorizonPOMDPConsumerCheck"
       - name: Resolve and test the 6.1.2 maintenance release from Central only
         if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '6.1.2'
         working-directory: tools/acceptance-consumer
