@@ -1,5 +1,29 @@
 # Modernization release notes
 
+## 7.7.0 — prepared for review, publication pending
+
+[FiniteHorizonPOMDP](FINITE_HORIZON_POMDP_API.md) adds opt-in finite-horizon
+planning when states and rewards are hidden. Start from one known prior,
+compare a fixed conditional plan with the optimum, forecast report probabilities
+and follow the chosen plan as reports arrive. In the guide, a 75% accurate
+inspection costing 0.20 raises expected utility from 0.50 to 0.55. Raising
+the cost to 0.30 makes waiting preferable.
+
+- Use a common action menu at each stage, dense transitions and report
+  likelihoods conditional on the successor state. Supply explicit work limits.
+- The hard ceilings are eight states, four actions per stage, four reports
+  per action and six stages. The full tree must also fit 50,000 nodes,
+  400,000 belief entries and 5,000,000 visits. There is no sampling fallback.
+- Intermediate operations escalate to exact arithmetic when necessary.
+  Check near ties, numerical failures and impossible reports separately.
+- Existing MDPs, inference defaults and stopping rules are unchanged.
+  No migration is required for existing users.
+
+See the [qualification and compatibility record](POMDP_INTEGRATION.md).
+Use the source checkout for this API until publication. The current
+[Central installation instructions](MAVEN_CENTRAL.md#consumer-quick-start)
+are for 7.6.0.
+
 ## 7.6.0 — Maven Central
 
 [Install from Central](MAVEN_CENTRAL.md#consumer-quick-start) or review the

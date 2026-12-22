@@ -1,5 +1,12 @@
 # Independent Figaro consumer check
 
+For the 7.7.0 candidate, use `FIGARO_VERSION=7.7.0` with the local Maven
+layout and expected thin JAR SHA-256. Run the ten 7.6.0 checks below, then
+`runMain FiniteHorizonPOMDPConsumerCheck`. The [new check](src/pomdp/scala/FiniteHorizonPOMDPConsumerCheck.scala)
+covers a noisy report, conditional decisions, an impossible observation,
+a budget refusal, corrected probabilities and shared-model replay. Keep
+older coordinates separate. The 7.6.0 library has no POMDP entry point.
+
 With `FIGARO_VERSION=7.6.0`, include `runMain FiniteHorizonConsumerCheck` after
 `runMain FisstConsumerCheck` in both consumer runs. Supply the independently recorded
 thin JAR digest as `FIGARO_EXPECTED_SHA256`. The planner check exercises the

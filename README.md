@@ -10,7 +10,10 @@ reject undefined posterior queries and retain the importance evidence correction
 `Importance.logProbEvidence` or incremental named evidence, read the
 [rerun guidance](docs/MIGRATION.md#importance-evidence-correction-742).
 
-**In development.** [Finite-horizon POMDPs](docs/FINITE_HORIZON_POMDP_API.md) plan from one prior when actions can reveal information. This API requires a branch build.
+**7.7.0 is prepared for review.** With [finite-horizon POMDPs](docs/FINITE_HORIZON_POMDP_API.md)
+you can decide whether to pay for information and what to do after each possible
+report. Try the examples from this source tree. Publication is pending.
+See the [release notes](docs/RELEASE_NOTES.md) and [integration results](docs/POMDP_INTEGRATION.md).
 
 **New in 7.6.0.** [Finite-horizon MDPs](docs/FINITE_HORIZON_MDP.md)
 let you evaluate a known policy, optimize actions by stage and query short trajectories.

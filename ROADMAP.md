@@ -77,11 +77,14 @@ is parked. Stopping and defaults remain unchanged.
 
 ### Partial observability and information gathering
 
-**DEC-03 is under [integration review](docs/POMDP_INTEGRATION.md).**
-The [planner](docs/FINITE_HORIZON_POMDP_API.md) supports short finite
-horizons from one prior. The original selector failed the cost gate.
-The always-adaptive candidate passed fresh confirmation. Packaging and
-compatibility are separate gates. QoI and VoI remain deferred.
+**DEC-03 passed [production integration review](docs/POMDP_INTEGRATION.md).**
+The [7.7.0 planner](docs/FINITE_HORIZON_POMDP_API.md) optimizes conditional
+actions from one prior. Publication is pending. The original precision selector
+missed the cost gate. Adaptive arithmetic with exact escalation passed fresh
+independent confirmation and packaged acceptance.
+
+Next, assess calibrated observation quality (QoI), then the expected
+decision value of information (VoI). Both remain [proposals](WISHLIST.md#decision-making-and-planning).
 
 ### Released and completed milestones
 

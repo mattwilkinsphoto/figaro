@@ -8,6 +8,9 @@ and run `sbt "figaro / console"` from the repository root. Paste the Scala examp
 See the [qualification record](FINITE_HORIZON_MDP_RESULTS.md), [plan](FINITE_HORIZON_MDP_PLAN.md)
 and [MDP-01](RESEARCH_REFERENCES.md#mdp-01).
 
+If you receive a noisy report instead of the state itself, see
+[finite-horizon POMDPs](FINITE_HORIZON_POMDP_API.md) in the 7.7.0 source tree.
+
 ## Overview
 
 A machine may keep working, wear out or fail. At the beginning of each shift you see its

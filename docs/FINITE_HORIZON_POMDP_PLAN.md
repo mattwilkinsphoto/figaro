@@ -5,9 +5,11 @@
 [repair](POMDP_REPAIR.md) passed fresh independent confirmation with the
 [frozen gates](POMDP_VALIDATION_V1.md). [Adaptive precision](POMDP_ADAPTIVE.md) passed the same gates with mixed costs.
 [Initialization selection](POMDP_SELECTION.md) qualified for API review.
-The separate [public API milestone](FINITE_HORIZON_POMDP_API.md) has reached
-[Stage 3](FINITE_HORIZON_POMDP_API.md#stage-3-promotion-review). The integrated planner passed the numerical gates.
-Promotion is on hold because the selection rule failed the cost gates. The original adapter remains test-only. Read the [literature assessment](FINITE_HORIZON_POMDP_RESEARCH.md)
+The [public planner](FINITE_HORIZON_POMDP_API.md) passed numerical checks.
+The [initial selector](FINITE_HORIZON_POMDP_API.md#stage-3-promotion-review)
+missed its cost gates. The [always-adaptive replacement](POMDP_INTEGRATION.md)
+passed fresh confirmation and production integration review for 7.7.0.
+The original adapter remains test-only. Read the [literature assessment](FINITE_HORIZON_POMDP_RESEARCH.md)
 and [DEC-01 guide](FINITE_HORIZON_MDP.md). All Figaro defaults remain unchanged.
 
 ## What a caller should be able to do

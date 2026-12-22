@@ -159,7 +159,13 @@ For concurrent Monte Carlo, start with the opt-in [seeded parallel importance sa
 Use [FiniteHorizon](FINITE_HORIZON_MDP.md) to compare a fixed policy with the best
 time-dependent one on a finite table. Use `Decision` and utility elements for a manually
 constructed influence diagram. A sensor reading alone need not reveal the state.
-Belief-space planning remains on the [wishlist](../WISHLIST.md#decision-making-and-planning).
+When a report only partially reveals the state, use [FiniteHorizonPOMDP](FINITE_HORIZON_POMDP_API.md)
+in the 7.7.0 source tree. Specify a prior and a report table for each action.
+Call `solve()` to choose a conditional plan. After taking the recommended
+action, call `follow(action, report)` on the current node. If you took another
+action, use `belief.predict(action)` and update with `observe(report)`.
+The update alone does not replan. Published 7.6.0 includes only the fully
+observed planner of these two APIs.
 See the [decision references](RESEARCH_REFERENCES.md#dec-01).
 
 The [finite-set assessment](FINITE_SET_STATISTICS_RESEARCH.md) and

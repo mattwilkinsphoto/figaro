@@ -1,9 +1,10 @@
 # DEC-03 · Finite-horizon POMDP public API
 
-**Unreleased candidate. [Always-adaptive integration review](POMDP_INTEGRATION.md) in progress.** The [planner](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizonPOMDP.scala) is
-available in this source tree under `com.cra.figaro.library.decision`.
-Build this revision to try the examples. Figaro 7.6.0 does not contain
-these calls. See the [earlier selector results and cost decision](#stage-3-promotion-review).
+**Approved for 7.7.0. Publication is pending.** Run `sbt "figaro / console"`
+from this source checkout and paste the six Scala examples in order.
+The [planner](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizonPOMDP.scala)
+is in `com.cra.figaro.library.decision`. Figaro 7.6.0 does not include it.
+See [production integration results](POMDP_INTEGRATION.md#production-integration-results).
 
 ## Overview
 
@@ -364,7 +365,7 @@ lifetime work guarantee. Validate fixed plans against bounded depth and
 branch counts before descending. The figures bound logical work. They
 provide no hard memory or latency guarantee.
 
-## Arithmetic on this branch
+## Arithmetic in 7.7.0
 
 All models start with adaptive arithmetic. Operations that cannot certify
 an exact binary64 intermediate escalate to exact arithmetic. The returned
@@ -404,7 +405,7 @@ The local JAR used the Scala compiler directly. Stage 3 below adds fresh confirm
 
 ## Stage 3 promotion review
 
-**Hold promotion.** The planner passed the independent accuracy checks.
+**Historical decision for the superseded selector.** The planner passed the independent accuracy checks.
 The rule that chooses arithmetic when building a model missed the
 [predeclared cost criteria](POMDP_SELECTION_PROTOCOL.md). Neither a
 change to inference defaults nor a switch of planner arithmetic follows
@@ -448,7 +449,7 @@ three excluded by the public types. Nine separately encoded stationary
 problems agreed with the R comparator. Computational independence here
 does not imply external peer review.
 
-### Why the timing result blocks promotion
+### Why the timing result blocked the selector
 
 Each strategy ran in three fresh JVMs with the same shuffled order, a 1 GiB
 heap and rotating strategy order. Workflow time sums model preparation,
@@ -480,16 +481,10 @@ establish that the selector check itself accounts for the penalty.
 
 ### Disposition
 
-Keep the frozen candidate out of a release. Review a simpler always-adaptive
-candidate with exact escalation and the exact-only reference as a control.
-Require a new freeze and fresh independent confirmation before changing
-the implementation. Do not reuse these data to tune the threshold.
-
-Local checks passed for 99 tests, six guide snippets, ten isolated consumer
-programs and TASTy comparisons against 7.5.0 and 7.6.0, including older
-filter clients. These used a directly compiled library JAR. Full branch CI,
-sbt packaging, the complete compatibility matrix and publication acceptance
-are outstanding. The build version and existing inference behavior are unchanged.
+The selector was excluded. Its timing data were retained, without tuning
+the threshold. The replacement uses adaptive arithmetic on every model,
+with exact escalation as needed. See the [new qualification and integration
+results](POMDP_INTEGRATION.md) for the separate freeze and fresh confirmation.
 
 ## Review decisions and remaining risks
 
@@ -498,26 +493,16 @@ are outstanding. The build version and existing inference behavior are unchanged
 | Add a sibling `FiniteHorizonPOMDP` | Preserve the existing MDP entry points and use their Edge, Work and Correction types. Avoid hidden-state queries and dispatch based on model shape. A separate failure enum adds Impossible without altering DEC-01 pattern matches. |
 | Accept action-centered dense rows and named reports | One shared menu and one alphabet per action make alignment explicit. This rules out the common error of choosing legal actions by hidden state. Validate row-to-index correspondence and ordering in the adapter. |
 | Separate forecasting from plan execution | [POMDPs.jl](https://juliapomdp.github.io/POMDPs.jl/stable/api/) documents updating a belief with the actual action and report. [Hahsler and Cassandra](https://journal.r-project.org/articles/RJ-2024-021/) describe finite-horizon policy trees. The candidate offers both operations while keeping the plan tied to one starting belief. |
-| Retain only chosen executable branches | Preserve ordered alternative scores for comparison. Avoid exposing the entire search tree or implying support for arbitrary priors. Confirm that losing branches can be discarded without changing work or scores. Measure retained heap for unrounded belief snapshots, including long-significand and tiny probabilities. |
-| Expose arithmetic diagnostics only | The [test-only selector](POMDP_SELECTION.md) narrowly cleared the initial cost threshold. The integrated selector failed fresh confirmation. Always-adaptive was faster over the combined panel. Keep the cutoff internal and retain the exact implementation as the comparator. No public speed guarantee or precision knob. |
+| Retain only chosen executable branches | Preserve ordered alternative scores for comparison. Avoid exposing the entire search tree or implying support for arbitrary priors. Six object-graph checks found one branch and one belief per selected history. They do not bound peak heap usage. |
+| Expose arithmetic diagnostics only | The [test-only selector](POMDP_SELECTION.md) narrowly cleared the initial cost threshold. The integrated selector failed fresh confirmation. Always-adaptive was faster over the combined panel. The model-level cutoff is retired. The exact-only implementation remains a research comparator. No public speed guarantee or precision knob. |
 
-### Requirements before any production promotion
+### Scope of approval
 
-1. **Keep the approved scope.** The planner adds no graph callbacks,
-   automatic replanning, sensor selection, QoI calibration, VoI optimization,
-   continuous models or solver fallback. Existing stopping and defaults stay unchanged.
-2. **Retain the public boundary tests.** Check the same examples against
-   the release package. Preserve coverage of report labels and successor
-   ordering, corrections, structural zeros, tiny probabilities, zero horizon
-   and discount, policy shape, actual action checks, final observations,
-   unrounded updates, arithmetic diagnostics and work limits.
-3. **Requalify the implementation.** Retain all 520 models, 37 refusals,
-   original numerical gates, both arithmetic paths and adverse cases.
-   Use a test-only observer to check discarded branches. Require fresh
-   independent confirmation on a frozen production candidate, measured
-   cost including preparation, DEC-01 and filtering regressions, CI and
-   packaged-consumer acceptance. A passing prototype alone cannot authorize
-   a release.
+[Integration review](POMDP_INTEGRATION.md#production-integration-results)
+covered this implementation and its explicit budgets. Changed planner
+arithmetic requires a new freeze and independent confirmation. The API
+does not include graph callbacks, automatic replanning, sensor selection,
+QoI calibration, general VoI optimization or continuous-state models.
 
 [Research basis](RESEARCH_REFERENCES.md#pomdp-01) ·
 [Validation and reuse](RESEARCH_REFERENCES.md#pomdp-02) ·

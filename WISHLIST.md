@@ -75,7 +75,7 @@ and [INF-17](docs/RESEARCH_REFERENCES.md#inf-17). Caller-specified blocks also r
 
 ## Decision-making and planning
 
-**DEC-01 is available in [7.6.0 on Maven Central](docs/MAVEN_CENTRAL.md#figaro-760-on-maven-central).** DEC-03 is under review. DEC-02, DEC-04 and DEC-05
+**DEC-01 is available in [7.6.0 on Maven Central](docs/MAVEN_CENTRAL.md#figaro-760-on-maven-central).** DEC-03 is approved for 7.7.0, pending publication. DEC-02, DEC-04 and DEC-05
 remain unscheduled. The [bounded plan](docs/FINITE_HORIZON_MDP_PLAN.md) defines
 the distinction between a fully observed state and a belief about hidden state.
 
@@ -89,7 +89,7 @@ and parked research remain unchanged.
 | --- | --- | --- | --- |
 | DEC-01 | Basic fully observed MDPs | Finite discrete states/actions and finite horizon; transition/reward specification, policy evaluation and optimization | Time-dependent policies and legal actions; no implicit infinite-horizon or continuous-state guarantee |
 | DEC-02 | Repeated/infinite-horizon planning | Assess discounted finite-state value iteration and policy iteration | Explicit convergence/error contracts; average-reward and stochastic-shortest-path problems need separate assumptions |
-| DEC-03 | Partial observability and information gathering | Observation models, belief updates and a bounded POMDP planning use case | Filtering supplies beliefs, not an optimal action policy; belief-space planning and approximate search require separate validation |
+| DEC-03 | Partial observability and information gathering | Finite observation tables, belief updates and conditional planning from a specified prior | QoI calibration, VoI extensions and approximate search require separate validation |
 | DEC-04 | Duration, constraints and risk | Assess semi-Markov durations, constrained decisions and risk-sensitive objectives against concrete requirements | Expected reward is not automatically risk control or a chance constraint |
 | DEC-05 | Large/continuous models and learned policies | Assess approximate planning, simulation-based search and reinforcement-learning interoperability after the finite baseline | Distinguish a known transition model from learning one; sample-based decisions do not inherit exact-policy guarantees |
 
@@ -113,7 +113,7 @@ The [adaptive study](docs/POMDP_ADAPTIVE.md) found mixed performance.
 [Initialization selection](docs/POMDP_SELECTION.md) passed the matched and
 fresh cost gates. The [integrated API](docs/FINITE_HORIZON_POMDP_API.md)
 passed the numerical checks. The integrated selector missed the cost criteria.
-The [always-adaptive candidate](docs/POMDP_INTEGRATION.md) passed independent confirmation and is under integration review. No new planner ships in the released library.
+The [always-adaptive implementation](docs/POMDP_INTEGRATION.md) passed fresh independent confirmation and packaged acceptance. Use a source build until 7.7.0 is published.
 
 - **Subsequent QoI extension.** Test calibrated observation channels, missing
   reports and persistent source uncertainty before relying on sensor quality.

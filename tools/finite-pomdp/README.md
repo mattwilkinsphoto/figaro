@@ -1,7 +1,7 @@
 # Finite-horizon POMDP reference controls
 
 These are isolated validation tools. Read the [protocol](../../docs/POMDP_VALIDATION_V1.md)
-and [Stage 1 results](../../docs/POMDP_STAGE1.md). Stage 1 adds no runtime solver. For the later branch candidate see the [integration review](../../docs/POMDP_INTEGRATION.md).
+and [Stage 1 results](../../docs/POMDP_STAGE1.md). Stage 1 adds no runtime solver. For the approved 7.7.0 implementation see the [integration review](../../docs/POMDP_INTEGRATION.md).
 
 ## Reproduce Stage 1
 

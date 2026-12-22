@@ -1,6 +1,6 @@
 # DEC-03 • Always-adaptive arithmetic with exact escalation
 
-**Decision — advance to API and integration review only.** The candidate passed the revised independent confirmation with the frozen tolerances and performance requirements. The initial confirmation was blocked by a checker assumption and remains a failed attempt. Neither study changed the published library, stopping estimator or inference defaults.
+**Approved for the 7.7.0 source tree. Publication is pending.** The candidate passed the revised independent confirmation with the frozen tolerances and performance requirements. The initial confirmation was blocked by a checker assumption and remains a failed attempt. Neither study changed the published library, stopping estimator or inference defaults.
 
 ## Why the change helped
 
@@ -55,7 +55,7 @@ The workflow is synthetic and bounded. Three rounds on one host establish neithe
 
 ## Integration review
 
-The [API guide](FINITE_HORIZON_POMDP_API.md) describes this branch candidate.
+The [API guide](FINITE_HORIZON_POMDP_API.md) describes the 7.7.0 planner.
 The [older selector](POMDP_SELECTION.md) remains a research comparator. All models
 now report `Arithmetic.Adaptive`, even when individual operations escalate.
 `ExactIntermediates` is retained for interpreting comparisons. There is no
@@ -76,6 +76,25 @@ checks a zero-mass report, a budget refusal, corrected row width and repeated
 concurrent use of one model. This bounded check gives no general guarantee
 for mutable Figaro graphs.
 
-This candidate adds a separate planner. It leaves existing inference, stopping
-and defaults unchanged. No release or merge is implied by this review.
+## Production integration results
+
+[All five CI jobs](https://github.com/mattwilkinsphoto/figaro/actions/runs/50988619117)
+passed on [the integration snapshot](https://github.com/mattwilkinsphoto/figaro/commit/f9f15638ae45c174674860e687db1fcedafedbca).
+The source and tests matched the confirmed implementation. Two clean sbt
+builds produced identical thin and fat JARs. The following results concern
+that snapshot. Publication and final-coordinate acceptance are separate steps.
+
+| Check | Result |
+| --- | --- |
+| Packaged replay against frozen references | 892 models, 50,855 histories, 27,449 forecasts and 328 impossible reports matched. The correction and width report matched byte for byte. |
+| Adverse inputs | All 34 public refusal cases passed. The public types exclude the other three raw unsupported settings. |
+| Compatibility | Binary checks passed across nine 7.x releases through 7.6.0. Scala 3 TASTy checks passed on seven from 7.2.0 through 7.6.0. All 2,475 prior class and TASTy entries were byte-identical. |
+| Independent client tests | Eleven clients passed against the downloaded JAR. All ten existing clients compiled against 7.6.0 also ran with the replacement alone. Six guide examples and 99 planner, decision and filtering tests passed. |
+| Resource checks | Four threads completed 64 solves and policy replays on one model. Six object traversals found one retained branch and belief per selected history. Tiger at horizon four retained 31 of 1,555 visited histories. |
+
+This replay exercised the previous independent holdout again. It supplied
+no new timing measurement or additional independent panel. A planner change
+requires fresh independent confirmation. Existing inference, stopping and
+defaults remain unchanged.
+
 See [POMDP-01](RESEARCH_REFERENCES.md#pomdp-01) and [POMDP-02](RESEARCH_REFERENCES.md#pomdp-02).

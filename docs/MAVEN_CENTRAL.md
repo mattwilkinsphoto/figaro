@@ -2,6 +2,9 @@
 
 ## Overview and current status
 
+[7.7.0](RELEASE_NOTES.md) is prepared for review. Its POMDP API is available
+from source. Keep using the verified coordinates below until publication.
+
 ### Figaro 7.6.0 on Maven Central
 
 [Install 7.6.0](#consumer-quick-start) to use [finite-horizon planning](FINITE_HORIZON_MDP.md).
