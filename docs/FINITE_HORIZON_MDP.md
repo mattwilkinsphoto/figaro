@@ -1,7 +1,7 @@
 # Finite-horizon decisions
 
-**[Install Figaro 7.6.0 from Maven Central](MAVEN_CENTRAL.md#consumer-quick-start).**
-To run from source, check out tag `v7.6.0` containing
+**[Install Figaro 7.7.0 from Maven Central](MAVEN_CENTRAL.md#consumer-quick-start).**
+To run from source, check out tag `v7.7.0` containing
 [FiniteHorizon.scala](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizon.scala)
 and run `sbt "figaro / console"` from the repository root. Paste the Scala examples in order.
 
@@ -9,7 +9,7 @@ See the [qualification record](FINITE_HORIZON_MDP_RESULTS.md), [plan](FINITE_HOR
 and [MDP-01](RESEARCH_REFERENCES.md#mdp-01).
 
 If you receive a noisy report instead of the state itself, see
-[finite-horizon POMDPs](FINITE_HORIZON_POMDP_API.md) in the 7.7.0 source tree.
+[finite-horizon POMDPs](FINITE_HORIZON_POMDP_API.md) in Figaro 7.7.0.
 
 ## Overview
 

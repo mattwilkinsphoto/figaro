@@ -1,7 +1,8 @@
 # DEC-03 · Finite-horizon POMDP public API
 
-**Approved for 7.7.0. Publication is pending.** Run `sbt "figaro / console"`
-from this source checkout and paste the six Scala examples in order.
+**[Install Figaro 7.7.0 from Maven Central](MAVEN_CENTRAL.md#consumer-quick-start).**
+Start `sbt console` in the application or run `sbt "figaro / console"` from
+the Figaro checkout at `v7.7.0`. Paste the six Scala examples in order.
 The [planner](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizonPOMDP.scala)
 is in `com.cra.figaro.library.decision`. Figaro 7.6.0 does not include it.
 See [production integration results](POMDP_INTEGRATION.md#production-integration-results).

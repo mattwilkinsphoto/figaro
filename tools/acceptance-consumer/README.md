@@ -1,8 +1,7 @@
 # Independent Figaro consumer check
 
-For the 7.7.0 candidate, use `FIGARO_VERSION=7.7.0` with the local Maven
-layout and expected thin JAR SHA-256. Run the ten 7.6.0 checks below, then
-`runMain FiniteHorizonPOMDPConsumerCheck`. The [new check](src/pomdp/scala/FiniteHorizonPOMDPConsumerCheck.scala)
+The [7.7.0 release](../../docs/MAVEN_CENTRAL.md#figaro-770-on-maven-central)
+passed all eleven checks from Central. The [new check](src/pomdp/scala/FiniteHorizonPOMDPConsumerCheck.scala)
 covers a noisy report, conditional decisions, an impossible observation,
 a budget refusal, corrected probabilities and shared-model replay. Keep
 older coordinates separate. The 7.6.0 library has no POMDP entry point.
@@ -35,14 +34,15 @@ Figaro 6.1 additionally checks exact-coordinate conditional copulas, bounded GVM
 mixture fitting and full-mixture linear/angular mutual information.
 
 To test Maven Central in a fresh environment, set `FIGARO_CENTRAL_ONLY=true`,
-`FIGARO_VERSION=7.4.0`, and
-`FIGARO_EXPECTED_SHA256=0abfdadfeb007af1eee39a04b0591e49686d4cab74181402ccf8d9948abe4dbf`.
+`FIGARO_VERSION=7.7.0`, and
+`FIGARO_EXPECTED_SHA256=4fd57c82d1c193e3def7c02c98f96e963c0e87d2a623aa073e926b3d62eb53a8`.
 Also set `FIGARO_CAPABILITY_CHECK=true`, `FIGARO_BUDGET_CHECK=true` and
 `FIGARO_FIXED_BUDGET_CHECK=true` and `FIGARO_GUIDED_FIXED_CHECK=true`, then run each of
 `FigaroConsumerCheck`, `IntegrationConsumerCheck`, `CapabilityConsumerCheck`,
-`BudgetConsumerCheck`, `FixedBudgetConsumerCheck` and `GuidedFixedBudgetConsumerCheck`
-with `sbt "runMain <name>"` here. All six passed against
-published 7.4.0. This mode excludes Ivy local and
+`BudgetConsumerCheck`, `FixedBudgetConsumerCheck`, `GuidedFixedBudgetConsumerCheck`,
+`DiagnosticConsumerCheck`, `ImportanceEvidenceConsumerCheck`, `FisstConsumerCheck`,
+`FiniteHorizonConsumerCheck` and `FiniteHorizonPOMDPConsumerCheck`
+with `sbt "runMain <name>"` here. This mode excludes Ivy local and
 the downloaded file repository. The [Central workflow](../../docs/MAVEN_CENTRAL.md)
 runs it on a fresh runner without restoring dependency caches.
 
@@ -70,7 +70,7 @@ it cannot pass by silently loading an earlier `publishLocal` artifact.
 
 For 7.4.0 and later, set `FIGARO_GUIDED_FIXED_CHECK=true` and
 run `runMain GuidedFixedBudgetConsumerCheck` with the other five consumers.
-Use the hash of the exact candidate/published JAR; the quick start pins published 7.4.0.
+Use the hash of the exact candidate/published JAR; the quick start pins published 7.7.0.
 This separately compiled check exercises guided initialization/propagation,
 auxiliary resampling, carry steps and proposal diagnostics under both methods.
 Leave the flag unset for releases before 7.4.0. Central availability is tracked
@@ -138,5 +138,4 @@ constant-tail behavior. `--expect-legacy-tie-defect` is a separate negative cont
 restricted to the immutable 7.4.0 JAR; it must reproduce the old missing-tail result.
 It is never an alternative success mode for the 7.4.1 candidate. Development CI
 runs all six existing consumers plus this seventh check, including the Maven-layout
-path without Ivy local. The existing Central publication workflow remains pinned
-to 7.4.0 until publication of a new version is separately approved.
+path without Ivy local. See the [current publisher checks](../../docs/MAVEN_CENTRAL.md#source-and-publisher-checks).

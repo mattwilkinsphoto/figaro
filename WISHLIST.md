@@ -75,7 +75,7 @@ and [INF-17](docs/RESEARCH_REFERENCES.md#inf-17). Caller-specified blocks also r
 
 ## Decision-making and planning
 
-**DEC-01 is available in [7.6.0 on Maven Central](docs/MAVEN_CENTRAL.md#figaro-760-on-maven-central).** DEC-03 is approved for 7.7.0, pending publication. DEC-02, DEC-04 and DEC-05
+**DEC-01 is available in [7.6.0 on Maven Central](docs/MAVEN_CENTRAL.md#figaro-760-on-maven-central).** DEC-03 is available in [7.7.0](docs/MAVEN_CENTRAL.md#figaro-770-on-maven-central). DEC-02, DEC-04 and DEC-05
 remain unscheduled. The [bounded plan](docs/FINITE_HORIZON_MDP_PLAN.md) defines
 the distinction between a fully observed state and a belief about hidden state.
 
@@ -113,7 +113,7 @@ The [adaptive study](docs/POMDP_ADAPTIVE.md) found mixed performance.
 [Initialization selection](docs/POMDP_SELECTION.md) passed the matched and
 fresh cost gates. The [integrated API](docs/FINITE_HORIZON_POMDP_API.md)
 passed the numerical checks. The integrated selector missed the cost criteria.
-The [always-adaptive implementation](docs/POMDP_INTEGRATION.md) passed fresh independent confirmation and packaged acceptance. Use a source build until 7.7.0 is published.
+The [always-adaptive implementation](docs/POMDP_INTEGRATION.md) passed fresh independent confirmation and packaged acceptance. See the [POMDP guide](docs/FINITE_HORIZON_POMDP_API.md).
 
 - **Subsequent QoI extension.** Test calibrated observation channels, missing
   reports and persistent source uncertainty before relying on sensor quality.

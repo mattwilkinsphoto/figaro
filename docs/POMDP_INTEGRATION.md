@@ -1,6 +1,6 @@
 # DEC-03 • Always-adaptive arithmetic with exact escalation
 
-**Approved for the 7.7.0 source tree. Publication is pending.** The candidate passed the revised independent confirmation with the frozen tolerances and performance requirements. The initial confirmation was blocked by a checker assumption and remains a failed attempt. Neither study changed the published library, stopping estimator or inference defaults.
+**[Published and verified in 7.7.0](MAVEN_CENTRAL.md#figaro-770-on-maven-central).** The candidate passed the revised independent confirmation with the frozen tolerances and performance requirements. The initial confirmation was blocked by a checker assumption and remains a failed attempt. The release adds the opt-in planner and preserves the stopping estimator and inference defaults.
 
 ## Why the change helped
 

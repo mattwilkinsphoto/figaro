@@ -17,6 +17,7 @@ HISTORY = {
     "7.4.2": (6449454, 724218, 17383401, 2796),
     "7.5.0": (6536291, 731344, 17747289, 2796),
     "7.6.0": (6626222, 735890, 18169076, 2796),
+    "7.7.0": (6753250, 742989, 18724844, 2796),
 }
 # These releases each have four 659-byte armored signatures. Real signatures vary.
 SIGNATURE_BYTES = 659

@@ -1,6 +1,6 @@
 # Modernization release notes
 
-## 7.7.0 — prepared for review, publication pending
+## 7.7.0 — Maven Central
 
 [FiniteHorizonPOMDP](FINITE_HORIZON_POMDP_API.md) adds opt-in finite-horizon
 planning when states and rewards are hidden. Start from one known prior,
@@ -20,9 +20,9 @@ the cost to 0.30 makes waiting preferable.
   No migration is required for existing users.
 
 See the [qualification and compatibility record](POMDP_INTEGRATION.md).
-Use the source checkout for this API until publication. The current
-[Central installation instructions](MAVEN_CENTRAL.md#consumer-quick-start)
-are for 7.6.0.
+[Install 7.7.0](MAVEN_CENTRAL.md#consumer-quick-start). All four published
+files matched the release bundle and all eleven [Central-only consumer checks](MAVEN_CENTRAL.md#figaro-770-on-maven-central)
+passed, including conditional planning and shared-model replay.
 
 ## 7.6.0 — Maven Central
 
@@ -204,8 +204,7 @@ comparison limits](RELEASE_6_1.md). All modern.* entries below describe historic
 
 Figaro's original modernization baseline used Java 17, Scala 3.9.0 and sbt 2.0.8. It retains the
 `com.cra.figaro` modeling packages but publishes a different Scala binary artifact:
-`io.github.mattwilkinsphoto:figaro_3`. The current published version is
-`7.2.0`, available directly from Maven Central. A locally distributed
+`io.github.mattwilkinsphoto:figaro_3`. Version `7.2.0` was published on Maven Central. A locally distributed
 `6.0.0-modern.10-rc.1` integration bundle
 was built from `9e939349`; it is not a Maven Central release or Git tag. This documentation
 cleanup and attribution update do not alter that immutable bundle.
