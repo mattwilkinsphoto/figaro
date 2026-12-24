@@ -19,7 +19,7 @@ defaults:
     shell: bash
 
 env:
-  FIGARO_VERSION: 7.7.0
+  FIGARO_VERSION: 7.8.0-SNAPSHOT
   FIGARO_CAPABILITY_CHECK: 'true'
   FIGARO_BUDGET_CHECK: 'true'
   FIGARO_FIXED_BUDGET_CHECK: 'true'
@@ -109,7 +109,7 @@ jobs:
         run: |
           export FIGARO_RELEASE_MAVEN_ROOT="$GITHUB_WORKSPACE/target/capability-preflight/maven"
           export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-${FIGARO_VERSION}.jar | cut -d' ' -f1)"
-          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-local-actions" "runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck; runMain FisstConsumerCheck; runMain FiniteHorizonConsumerCheck; runMain FiniteHorizonPOMDPConsumerCheck"
+          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-local-actions" "runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck; runMain FisstConsumerCheck; runMain FiniteHorizonConsumerCheck; runMain FiniteHorizonPOMDPConsumerCheck; runMain ValueOfInformationConsumerCheck"
       - name: Reproduce diagnostic defect in immutable published 7.4.0
         working-directory: tools/acceptance-consumer
         env:
@@ -218,7 +218,7 @@ jobs:
         run: sbt --server --batch "compatibility74 / runMain CompatibilityCheck target/out/jvm/scala-3.9.0/figaro/figaro_3-$FIGARO_VERSION.jar 7.4.0"
 
       - name: Check finite-horizon planning and existing decision semantics
-        run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.modernization.FiniteHorizonTest com.cra.figaro.test.modernization.FiniteHorizonPOMDPTest com.cra.figaro.test.algorithm.decision.DecisionVETest com.cra.figaro.test.algorithm.decision.MultiDecisionVETest com.cra.figaro.test.library.decision.DecisionTest com.cra.figaro.test.library.decision.DecisionUtilTest"
+        run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.modernization.FiniteHorizonTest com.cra.figaro.test.modernization.FiniteHorizonPOMDPTest com.cra.figaro.test.modernization.ValueOfInformationTest com.cra.figaro.test.algorithm.decision.DecisionVETest com.cra.figaro.test.algorithm.decision.MultiDecisionVETest com.cra.figaro.test.library.decision.DecisionTest com.cra.figaro.test.library.decision.DecisionUtilTest"
 
       - name: Check frozen FISST engine boundaries
         run: sbt --server --batch "figaro / Test / testOnly com.cra.figaro.test.modernization.FisstBoundaryTest com.cra.figaro.test.modernization.FisstStage2Test com.cra.figaro.test.modernization.FisstStage3Test"
@@ -601,7 +601,7 @@ jobs:
         working-directory: tools/acceptance-consumer
         run: |
           export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-${FIGARO_VERSION}.jar | cut -d' ' -f1)"
-          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-local-actions" "runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck; runMain FisstConsumerCheck; runMain FiniteHorizonConsumerCheck; runMain FiniteHorizonPOMDPConsumerCheck"
+          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-local-actions" "runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck; runMain FisstConsumerCheck; runMain FiniteHorizonConsumerCheck; runMain FiniteHorizonPOMDPConsumerCheck; runMain ValueOfInformationConsumerCheck"
 
       - name: Build Maven-layout release bundle
         run: |
@@ -619,7 +619,7 @@ jobs:
         run: |
           export FIGARO_RELEASE_MAVEN_ROOT="$GITHUB_WORKSPACE/target/capability-bundle/maven"
           export FIGARO_EXPECTED_SHA256="$(sha256sum ../../target/out/jvm/scala-3.9.0/figaro/figaro_3-${FIGARO_VERSION}.jar | cut -d' ' -f1)"
-          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-bundle-actions" "clean; runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck; runMain FisstConsumerCheck; runMain FiniteHorizonConsumerCheck; runMain FiniteHorizonPOMDPConsumerCheck"
+          sbt --server --batch -Dsbt.global.localcache="$RUNNER_TEMP/figaro-consumer-bundle-actions" "clean; runMain FigaroConsumerCheck; runMain IntegrationConsumerCheck; runMain CapabilityConsumerCheck; runMain BudgetConsumerCheck; runMain FixedBudgetConsumerCheck; runMain GuidedFixedBudgetConsumerCheck; runMain DiagnosticConsumerCheck; runMain ImportanceEvidenceConsumerCheck; runMain FisstConsumerCheck; runMain FiniteHorizonConsumerCheck; runMain FiniteHorizonPOMDPConsumerCheck; runMain ValueOfInformationConsumerCheck"
 
       - name: Generate CycloneDX SBOM from the assembled runtime
         uses: anchore/sbom-action@v0.24.0

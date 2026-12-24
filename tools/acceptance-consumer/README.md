@@ -1,5 +1,11 @@
 # Independent Figaro consumer check
 
+In the 7.8.0-SNAPSHOT development build, run the eleven 7.7.0 checks and
+`runMain ValueOfInformationConsumerCheck` with the digest of the candidate.
+The [additional client](src/voi/scala/ValueOfInformationConsumerCheck.scala)
+checks stable acquisition and deferral across alternative channels as well
+as an aggregate budget refusal. Earlier versions omit this source.
+
 The [7.7.0 release](../../docs/MAVEN_CENTRAL.md#figaro-770-on-maven-central)
 passed all eleven checks from Central. The [new check](src/pomdp/scala/FiniteHorizonPOMDPConsumerCheck.scala)
 covers a noisy report, conditional decisions, an impossible observation,
@@ -136,6 +142,5 @@ hash-verified packaged JAR using repeated-state traces with nonconstant tails.
 The normal invocation requires the corrected tail ESS and preserves undefined
 constant-tail behavior. `--expect-legacy-tie-defect` is a separate negative control
 restricted to the immutable 7.4.0 JAR; it must reproduce the old missing-tail result.
-It is never an alternative success mode for the 7.4.1 candidate. Development CI
-runs all six existing consumers plus this seventh check, including the Maven-layout
-path without Ivy local. See the [current publisher checks](../../docs/MAVEN_CENTRAL.md#source-and-publisher-checks).
+It is never an alternative success mode for the 7.4.1 candidate. Development CI includes this check
+when testing the Maven layout without Ivy local. See the [current publisher checks](../../docs/MAVEN_CENTRAL.md#source-and-publisher-checks).

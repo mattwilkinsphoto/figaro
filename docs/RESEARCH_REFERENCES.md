@@ -63,7 +63,7 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 | Conditional copulas and observation semantics | [MOD-01](#mod-01), [MOD-02](#mod-02) |
 | JVM collection benchmarking and forked-worker completion validation | [ENG-01](#eng-01) |
 | Existing decision algorithms and qualified finite-horizon MDP support | [DEC-01](#dec-01), [MDP-01](#mdp-01), [MDP-02](#mdp-02) |
-| Hidden-state planning and proposed information acquisition | [POMDP-01](#pomdp-01), [POMDP-02](#pomdp-02), [VOI-01](#voi-01) |
+| Hidden-state planning and information acquisition | [POMDP-01](#pomdp-01), [POMDP-02](#pomdp-02), [VOI-01](#voi-01) |
 | Random-finite-set semantics, filtering candidates, controls and fixed budgets | [RFS-01](#rfs-01), [RFS-02](#rfs-02), [RFS-03](#rfs-03), [RFS-04](#rfs-04) |
 
 ## Reference-to-code mappings
@@ -200,15 +200,15 @@ Follow-up scope is recorded in the [decision-making and planning wishlist](../WI
 
 ### VOI-01: Observation quality and expected utility of information
 
-**Source:** Bisdikian, Kaplan and Srivastava (2013), [Figures 5–6 and Sections 4.1–4.2](https://doi.org/10.1145/2489253.2489265). [ISPOR analytical methods report](https://eprints.whiterose.ac.uk/id/eprint/158254/1/ISPOR_TF_Report2_Final.pdf), equations 8–10. Rauh et al. (2017), [Blackwell order, Theorem 1](https://arxiv.org/pdf/1701.07602).
+**Source:** Bisdikian, Kaplan and Srivastava (2013), [Figures 5–6 and Sections 4.1–4.2](https://doi.org/10.1145/2489253.2489265). [ISPOR analytical methods report](https://eprints.whiterose.ac.uk/id/eprint/158254/1/ISPOR_TF_Report2_Final.pdf), equations 8–10. Rauh et al. (2017), [Blackwell order, Theorem 1](https://arxiv.org/pdf/1701.07602). [Sequential information value](https://arxiv.org/abs/1912.12534) and [constraints on acting on evidence](https://arxiv.org/abs/2106.04984) provide additional context.
 
-**Role:** Subsequent proposals for likelihood calibration and expected decision value. Mapping the attribute taxonomies to a finite observation channel is a design hypothesis. Static gross information bounds require matched decision timing and action sets.
+**Role:** The Figaro candidate compares fixed responses under explicit channel alternatives. The gross comparison masks reports while retaining the same timing and actions. The net comparison also allows competing actions. The threshold, work accounting and strict support screen are engineering choices. The quality taxonomy is context for a separate calibration proposal.
 
-**Code:** [Existing decision utilities](../Figaro/src/main/scala/com/cra/figaro/algorithm/decision/DecisionVariableElimination.scala) and [information metrics](COMMON_INFORMATION_METRICS.md) are related capabilities. No QoI estimator or VoI policy is added.
+**Code:** [ValueOfInformation](../Figaro/src/main/scala/com/cra/figaro/library/decision/ValueOfInformation.scala) uses the [finite planner](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizonPOMDP.scala). [Decision utilities](../Figaro/src/main/scala/com/cra/figaro/algorithm/decision/DecisionVariableElimination.scala) and [information metrics](COMMON_INFORMATION_METRICS.md) remain separate.
 
-**Validation:** [Proposed tests](FINITE_HORIZON_POMDP_PLAN.md) separate calibration, free-signal utility and sequential acquisition costs. No qualification has run.
+**Validation:** [Analytical controls](../Figaro/src/test/scala/com/cra/figaro/test/modernization/ValueOfInformationTest.scala) and [packaged consumer](../tools/acceptance-consumer/src/voi/scala/ValueOfInformationConsumerCheck.scala) check stable decisions, costs and budget behavior.
 
-**Guide:** [Concepts and counterexamples](FINITE_HORIZON_POMDP_RESEARCH.md) and [deferred extensions](FINITE_HORIZON_POMDP_PLAN.md).
+**Guide:** [Paired comparison and limitations](VALUE_OF_INFORMATION.md), [concepts and counterexamples](FINITE_HORIZON_POMDP_RESEARCH.md) and [deferred extensions](FINITE_HORIZON_POMDP_PLAN.md).
 
 <a id="rng-01"></a>
 

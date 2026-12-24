@@ -7,6 +7,9 @@ The [planner](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHor
 is in `com.cra.figaro.library.decision`. Figaro 7.6.0 does not include it.
 See [production integration results](POMDP_INTEGRATION.md#production-integration-results).
 
+For the development candidate that compares acquiring a report with competing actions,
+see [Value of information](VALUE_OF_INFORMATION.md).
+
 ## Overview
 
 Use this planner when a decision changes what you can learn before the next

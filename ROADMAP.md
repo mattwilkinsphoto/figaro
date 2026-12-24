@@ -85,8 +85,10 @@ records how the original precision selector
 missed the cost gate. Adaptive arithmetic with exact escalation passed fresh
 independent confirmation and packaged acceptance.
 
-Next, assess calibrated observation quality (QoI), then the expected
-decision value of information (VoI). Both remain [proposals](WISHLIST.md#decision-making-and-planning).
+**In integration review.** The optional [finite-horizon value of information comparison](docs/VALUE_OF_INFORMATION.md)
+tests an acquisition against the best competing plan and checks both responses
+under alternative channels. Calibrating observation quality remains a
+[separate proposal](WISHLIST.md#decision-making-and-planning).
 
 ### Released and completed milestones
 

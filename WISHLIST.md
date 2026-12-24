@@ -117,9 +117,9 @@ The [always-adaptive implementation](docs/POMDP_INTEGRATION.md) passed fresh ind
 
 - **Subsequent QoI extension.** Test calibrated observation channels, missing
   reports and persistent source uncertainty before relying on sensor quality.
-- **Subsequent VoI extension.** Measure the benefit of changing decisions after
-  observing a report. Include comparable free signals, acquisition costs and
-  lost decision opportunities. Keep information gain and expected utility distinct.
+- **VoI integration review.** [Compare two response plans](docs/VALUE_OF_INFORMATION.md)
+  using explicit channels and costs. Keep information gain and expected utility
+  distinct. Repeated scheduling and calibration remain separate work.
 
 ## Random finite sets and finite set statistics
 
