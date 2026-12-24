@@ -1,6 +1,6 @@
 # Finite-horizon planning with hidden state
 
-**DEC-03 · Original literature assessment.** The [unreleased public interface](FINITE_HORIZON_POMDP_API.md) now implements the bounded design. See the
+**DEC-03 · Original literature assessment.** The [7.7.0 public interface](FINITE_HORIZON_POMDP_API.md) now implements the bounded design. See the
 [bounded plan](FINITE_HORIZON_POMDP_PLAN.md),
 [existing MDP API](FINITE_HORIZON_MDP.md) and
 [research index](RESEARCH_REFERENCES.md#pomdp-01).

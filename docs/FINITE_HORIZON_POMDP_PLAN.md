@@ -272,26 +272,21 @@ check unchanged stopping, defaults and compatibility. No version is reserved.
 
 ## Separate follow-ups after validation
 
-**QoI first.** Build independently calibrated discrete observation channels with
-known conditions, hidden persistent quality and shared-source errors. Hold out
-contexts and compare predicted probabilities with observed frequencies, log
-score and Brier score against a fixed-channel baseline. Include silence and
-repeated correlated measurements. Require a separately frozen calibration
-criterion before using a channel to optimize decisions.
+**QoI calibration remains experimental.** The initial synthetic investigation
+included context changes, repeated reports, hidden reliability and silence.
+[Decision-aware validation](DECISION_CALIBRATION.md) tested a narrower
+question using the released comparison. Operational use needs independent
+labeled data and an explicit treatment of rare outcomes.
 
 **VoI comparison shipped in 7.8.0.** The [bounded helper](VALUE_OF_INFORMATION.md)
 accepts a nominal model and optional caller-supplied channel alternatives.
 It compares frozen response plans. Learning those channels and scheduling a
 sequence of acquisitions remain separate research tasks.
 
-**Further validation.** Use the [decision-value definitions](FINITE_HORIZON_POMDP_RESEARCH.md#decision-value).
-Compare free signals, ignored signals, garbled signals, perfect information,
-action costs and one-step delays. Require the two-bit counterexample and
-inspect-or-guess break-even checks. Hold out estimates of sensor reliability
-and evaluate regret under misspecification. Fix a minimum consequential
-utility improvement and computation budget before any recommendation. No
-automatic sensor selection, continuous channels, asynchronous reports or
-application-specific ingestion enters this milestone.
+**Further work.** The [released comparison](VALUE_OF_INFORMATION.md#what-the-integration-tests-establish)
+has already been checked against policy enumeration. Larger capacity,
+time-varying reliability and [receding-horizon tasking](DECISION_CALIBRATION.md#after-calibration)
+need separate protocols. The finite comparison does not schedule observations.
 
 [Planning](RESEARCH_REFERENCES.md#pomdp-01) ·
 [Comparators and validation](RESEARCH_REFERENCES.md#pomdp-02) ·

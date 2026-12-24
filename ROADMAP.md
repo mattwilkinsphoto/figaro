@@ -90,8 +90,21 @@ independent confirmation and packaged acceptance.
 passed with all twelve consumer programs, including stable eight-state decisions.
 The optional [finite-horizon value of information comparison](docs/VALUE_OF_INFORMATION.md)
 tests an acquisition against the best competing plan and checks both responses
-under alternative channels. Calibrating observation quality remains a
-[separate proposal](WISHLIST.md#decision-making-and-planning).
+under alternative channels. Callers supply the observation probabilities.
+
+**Decision-aware QoI study complete.** The [offline audit](docs/DECISION_CALIBRATION.md)
+flagged all five erroneous purchases on fresh synthetic confirmation, but
+withheld seven correct declines at the primary threshold. Both original
+strategies were held fixed. No public calibration adapter is proposed.
+**Next research priority — decisions with few verified outcomes.** First
+compare a context-specific policy with pooling and a simple rule under equal
+review time. Measure the cost of deferring or checking again. Require grouped
+holdouts, uncertain-label stress tests and independent confirmation. Then
+trace how dependent or missing reports change sequential decisions before
+expanding planner limits. Study rolling acquisition under a time budget last.
+See the [proposed benchmark](docs/DECISION_CALIBRATION.md#sparse-outcome-benchmark)
+and [planning wishlist](WISHLIST.md#decision-making-and-planning).
+Released limits, stopping and defaults stay fixed.
 
 ### Released and completed milestones
 

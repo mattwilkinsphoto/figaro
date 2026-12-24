@@ -115,11 +115,34 @@ fresh cost gates. The [integrated API](docs/FINITE_HORIZON_POMDP_API.md)
 passed the numerical checks. The integrated selector missed the cost criteria.
 The [always-adaptive implementation](docs/POMDP_INTEGRATION.md) passed fresh independent confirmation and packaged acceptance. See the [POMDP guide](docs/FINITE_HORIZON_POMDP_API.md).
 
-- **Subsequent QoI extension.** Test calibrated observation channels, missing
-  reports and persistent source uncertainty before relying on sensor quality.
+- **QoI calibration.** A1–A3 tested discrete channels, informative silence,
+  shared errors and persistent quality in synthetic models. The research
+  adapter can convert a table after a failed audit. Keep it private.
+  [Decision-aware validation](docs/DECISION_CALIBRATION.md) found that
+  the interval check withheld costly errors and some sound decisions.
+  Prioritize a [small reproducible rare-event benchmark](docs/DECISION_CALIBRATION.md#sparse-outcome-benchmark).
+  Require evidence provenance, per-context support, grouped holdouts and
+  explicit abstention. Omit and recode uncertain labels separately. Compare
+  missed outcomes, regret and review minutes against a simple rule alongside
+  probability scores. Price deferral and rechecking. No automatic export.
 - **VoI comparison shipped in 7.8.0.** [Compare two response plans](docs/VALUE_OF_INFORMATION.md)
   using explicit channels and costs. Keep information gain and expected utility
   distinct. Repeated scheduling and calibration remain separate work.
+- **Sequential acquisition diagnostics, proposed.** Explain each branch of
+  a read, wait or review policy. Include correlated, delayed, obscured and
+  unavailable reports. Separate silence from missing evidence and impossible
+  events. Trace skipped readings and prevent double counting. Stress
+  dependence before increasing capacity.
+- **Capacity study, proposed.** Measure joint state growth separately from
+  report branching and planning depth. Test four through six stages within
+  planner budgets before considering larger joint tables. The VoI limit
+  remains eight joint states and three stages.
+- **Time budgets and information space receding horizon control (ISRHC),
+  exploratory.** Compare fixed, greedy, rolling and exact feedback plans.
+  Account for variable durations, reserve review time to sample skipped
+  cases and replan when another report arrives. Require fresh, independently
+  labeled real-world confirmation before promotion. See the
+  [research sequence](docs/DECISION_CALIBRATION.md#after-calibration).
 
 ## Random finite sets and finite set statistics
 

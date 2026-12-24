@@ -63,7 +63,7 @@ the [current roadmap](../ROADMAP.md) and [release scope](RELEASE_6_1.md) for del
 | Conditional copulas and observation semantics | [MOD-01](#mod-01), [MOD-02](#mod-02) |
 | JVM collection benchmarking and forked-worker completion validation | [ENG-01](#eng-01) |
 | Existing decision algorithms and qualified finite-horizon MDP support | [DEC-01](#dec-01), [MDP-01](#mdp-01), [MDP-02](#mdp-02) |
-| Hidden-state planning and information acquisition | [POMDP-01](#pomdp-01), [POMDP-02](#pomdp-02), [VOI-01](#voi-01) |
+| Hidden-state planning and information acquisition | [POMDP-01](#pomdp-01), [POMDP-02](#pomdp-02), [VOI-01](#voi-01), [QOI-01](#qoi-01), [ISRHC-01](#isrhc-01) |
 | Random-finite-set semantics, filtering candidates, controls and fixed budgets | [RFS-01](#rfs-01), [RFS-02](#rfs-02), [RFS-03](#rfs-03), [RFS-04](#rfs-04) |
 
 ## Reference-to-code mappings
@@ -196,13 +196,39 @@ Follow-up scope is recorded in the [decision-making and planning wishlist](../WI
 
 **Guide:** [Comparators](FINITE_HORIZON_POMDP_RESEARCH.md), [stage gates](FINITE_HORIZON_POMDP_PLAN.md), [adaptive precision](POMDP_ADAPTIVE.md), [initialization selection](POMDP_SELECTION.md) and [public API checks](FINITE_HORIZON_POMDP_API.md) and [Stage 3 disposition](FINITE_HORIZON_POMDP_API.md#stage-3-promotion-review).
 
+<a id="qoi-01"></a>
+### QOI-01: Decision-aware observation calibration
+
+**Source:** [Zhao et al.](https://arxiv.org/abs/2107.05719), [Rossellini et al.](https://proceedings.mlr.press/v291/rossellini25a.html), [Pérez-Lebel et al.](https://proceedings.mlr.press/v258/perez-lebel25a.html), [Angelopoulos et al.](https://arxiv.org/abs/2110.01052), [Bovy et al.](https://arxiv.org/abs/2405.04941) and [NIST binomial intervals](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm).
+
+**Role:** Motivate checking conditional probabilities and downstream losses separately. The finite corner check and abstention rules are study choices. No claim of field calibration follows.
+
+**Code:** [ValueOfInformation](../Figaro/src/main/scala/com/cra/figaro/library/decision/ValueOfInformation.scala) consumes explicit tables. No calibration adapter ships.
+
+**Validation:** [Protocol and evidence](DECISION_CALIBRATION.md) distinguish research controls from [released comparisons](VALUE_OF_INFORMATION.md). The [sparse outcome benchmark](DECISION_CALIBRATION.md#sparse-outcome-benchmark) is proposed only. [Roberts et al.](https://uni-freiburg.de/enr-biometry/wp-content/uploads/sites/386/Roberts_et_al-2017-Ecography.pdf) motivate matching holdouts to dependence and intended use. [Lakkaraju et al.](https://www.cs.cornell.edu/home/kleinber/kdd17-selective.pdf) motivate checking which outcomes become observable. The audit budget and sensitivity tests are design proposals. Neither paper validates a Figaro policy.
+
+**Guide:** [Channel audit](DECISION_CALIBRATION.md).
+
+<a id="isrhc-01"></a>
+### ISRHC-01: Receding-horizon information acquisition
+
+**Source:** [Chakravorty and Erwin, Section III and Algorithm 1](https://edplab.org/wp-content/uploads/2014/06/IRHC_ADPRL.pdf).
+
+**Role:** Motivates rolling optimization and executing the first task only. A finite feedback policy is a proposed comparator.
+
+**Code:** [FiniteHorizonPOMDP](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizonPOMDP.scala) supplies the finite planner. No scheduler is implemented.
+
+**Validation:** [Proposed benchmark](DECISION_CALIBRATION.md#after-calibration). Time budgets, exploration and replanning on arrival require fresh independent field confirmation. No ISRHC qualification.
+
+**Guide:** [Planning sequence](DECISION_CALIBRATION.md).
+
 <a id="voi-01"></a>
 
 ### VOI-01: Observation quality and expected utility of information
 
 **Source:** Bisdikian, Kaplan and Srivastava (2013), [Figures 5–6 and Sections 4.1–4.2](https://doi.org/10.1145/2489253.2489265). [ISPOR analytical methods report](https://eprints.whiterose.ac.uk/id/eprint/158254/1/ISPOR_TF_Report2_Final.pdf), equations 8–10. Rauh et al. (2017), [Blackwell order, Theorem 1](https://arxiv.org/pdf/1701.07602). [Sequential information value](https://arxiv.org/abs/1912.12534) and [constraints on acting on evidence](https://arxiv.org/abs/2106.04984) provide additional context.
 
-**Role:** The [published 7.8.0 API](MAVEN_CENTRAL.md#figaro-780-on-maven-central) compares fixed responses under explicit channel alternatives. The gross comparison masks reports while retaining the same timing and actions. The net comparison also allows competing actions. The threshold, work accounting and strict support screen are engineering choices. The quality taxonomy is context for a separate calibration proposal.
+**Role:** The [published 7.8.0 API](MAVEN_CENTRAL.md#figaro-780-on-maven-central) compares fixed responses under explicit channel alternatives. The gross comparison masks reports while retaining the same timing and actions. The net comparison also allows competing actions. The threshold, work accounting and strict support screen are engineering choices. The quality taxonomy informs the separate [calibration study](DECISION_CALIBRATION.md).
 
 **Code:** [ValueOfInformation](../Figaro/src/main/scala/com/cra/figaro/library/decision/ValueOfInformation.scala) uses the [finite planner](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizonPOMDP.scala). [Decision utilities](../Figaro/src/main/scala/com/cra/figaro/algorithm/decision/DecisionVariableElimination.scala) and [information metrics](COMMON_INFORMATION_METRICS.md) remain separate.
 
