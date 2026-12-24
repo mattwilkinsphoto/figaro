@@ -25,10 +25,10 @@ from zipfile import ZipFile
 from build_release_bundle import archive_bytes
 
 REPO = 'mattwilkinsphoto/figaro'
-VERSION = os.environ.get('FIGARO_CENTRAL_VERSION', '7.8.0')
-if VERSION == '7.8.0':
-    REVISION = 'c15493f7efcac10b1db01b01fbac65b410a2b6e3'
-    RELEASE_SHA = '68887870d6de988432db2bf40f2802e402842d1460a196386a46c12255cb57d4'
+VERSION = os.environ.get('FIGARO_CENTRAL_VERSION', '7.8.1')
+if VERSION == '7.8.1':
+    REVISION = 'e090b63dd1ab2df61bc7428eadf0d64ff1951926'
+    RELEASE_SHA = '48c431472fff633402b54df45dc560f0e3b9ade8058e33792662da38f7f5cb51'
 elif VERSION == '6.1.2':
     REVISION = 'f2c002aedc63d7aaf597ee29de9d677240236de6'
     RELEASE_SHA = 'edb1e85d372e23ca568783fa231e102167c513ad8248d44cb4e1aa92f522ca35'

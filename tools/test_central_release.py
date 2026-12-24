@@ -34,12 +34,12 @@ class CentralTests(unittest.TestCase):
     def test_dispatch_and_consumers_are_isolated(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/maven-central.yml').read_text()
         self.assertIn("github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'", workflow)
-        self.assertIn("options: ['7.8.0', '6.1.2']", workflow)
+        self.assertIn("options: ['7.8.1', '6.1.2']", workflow)
         self.assertIn("FIGARO_CENTRAL_VERSION: ${{ inputs.version }}", workflow)
         current, maintenance = workflow.split('      - name: Resolve and test the 6.1.2')
-        self.assertIn("if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '7.8.0'", current)
-        self.assertIn('FIGARO_VERSION: 7.8.0', current)
-        self.assertIn('FIGARO_EXPECTED_SHA256: 2ddc17a674d01eb24846a801f2d39fda97d57b8ae0722be2a8e6866809c6dac8', current)
+        self.assertIn("if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '7.8.1'", current)
+        self.assertIn('FIGARO_VERSION: 7.8.1', current)
+        self.assertIn('FIGARO_EXPECTED_SHA256: 4c773c10047b25fc2498dc9dd7d11b1a789837e9bf262d78fc0c927fd4651d2d', current)
         self.assertEqual(current.count('runMain '), 12)
         self.assertIn("if: (inputs.action == 'publish' || inputs.action == 'verify') && inputs.version == '6.1.2'", maintenance)
         self.assertIn("FIGARO_CENTRAL_ONLY: 'true'", maintenance)
@@ -51,8 +51,8 @@ class CentralTests(unittest.TestCase):
 
     def test_release_pins_follow_version(self):
         pins = {
-            '7.8.0': ('c15493f7efcac10b1db01b01fbac65b410a2b6e3',
-                      '68887870d6de988432db2bf40f2802e402842d1460a196386a46c12255cb57d4'),
+            '7.8.1': ('e090b63dd1ab2df61bc7428eadf0d64ff1951926',
+                      '48c431472fff633402b54df45dc560f0e3b9ade8058e33792662da38f7f5cb51'),
             '6.1.2': ('f2c002aedc63d7aaf597ee29de9d677240236de6',
                       'edb1e85d372e23ca568783fa231e102167c513ad8248d44cb4e1aa92f522ca35'),
         }
@@ -60,7 +60,7 @@ class CentralTests(unittest.TestCase):
         self.assertIn('/'+central.VERSION+'/', central.PREFIX)
 
     def test_current_release_still_requires_exact_main_source(self):
-        with patch.object(central, 'VERSION', '7.8.0'), patch.object(central, 'require_push_ci') as check:
+        with patch.object(central, 'VERSION', '7.8.1'), patch.object(central, 'require_push_ci') as check:
             central.require_release_ci()
             check.assert_called_once_with('main', central.REVISION)
 
@@ -104,7 +104,7 @@ class CentralTests(unittest.TestCase):
     def test_current_release_runs_all_twelve_central_only_consumers(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/maven-central.yml').read_text()
         workflow = workflow.split('      - name: Resolve and test the 6.1.2')[0]
-        self.assertIn('FIGARO_VERSION: 7.8.0', workflow)
+        self.assertIn('FIGARO_VERSION: 7.8.1', workflow)
         for flag in ('FIGARO_CENTRAL_ONLY', 'FIGARO_CAPABILITY_CHECK', 'FIGARO_BUDGET_CHECK', 'FIGARO_FIXED_BUDGET_CHECK', 'FIGARO_GUIDED_FIXED_CHECK'):
             self.assertIn(flag + ": 'true'", workflow)
         self.assertIn('clean; update; runMain FigaroConsumerCheck', workflow)
