@@ -1,19 +1,19 @@
 # Figaro | Finite-horizon Value of Information API
 
-**Development candidate in 7.8.0-SNAPSHOT.** The published 7.7.0 planner does not include this helper.
+**Integrated in the 7.8.0 source build, pending publication.** The published 7.7.0 planner does not include this helper.
 [Implementation](../Figaro/src/main/scala/com/cra/figaro/library/decision/ValueOfInformation.scala) · [Planner](FINITE_HORIZON_POMDP_API.md) · [Research provenance](RESEARCH_REFERENCES.md#voi-01)
 
 ## Overview
 
 Should we pay for a report now, and what should we do after it arrives? These are different decisions. A reliable signal might arrive too late. A cheaper one might reverse a critical response in a particular context. A useful comparison needs the later actions as well as the acquisition price.
 
-The candidate provides one optional entry point, `ValueOfInformation.compare(request)`. It derives matched experiments from one immutable model, freezes both nominal strategies, replays them under the supplied channels and explains the result. It never performs the acquisition. All planning stays with `FiniteHorizonPOMDP` (P) and its existing `FiniteHorizon` (M) edge type.
+The API provides one optional entry point, `ValueOfInformation.compare(request)`. It derives matched experiments from one immutable model, freezes both nominal strategies, replays them under the supplied channels and explains the result. It never performs the acquisition. All planning stays with `FiniteHorizonPOMDP` (P) and its existing `FiniteHorizon` (M) edge type.
 
-**Use 7.7.0 directly** for the nominal action choice or a first-action Q difference. Call `P.build(...).flatMap(_.solve())` and read `solution.root.comparison`. The winning plan is available through `solution.policy`. Comparing the two complete responses after the channel changes is the main reason to add this helper.
+**Use the planner directly (7.7.0 or later)** for the nominal action choice or a first-action Q difference. Call `P.build(...).flatMap(_.solve())` and read `solution.root.comparison`. The winning plan is available through `solution.policy`. Comparing the two complete responses after the channel changes is the main reason to add this helper.
 
 ## Quick start in three steps
 
-From this branch run `sbt "figaro / console"` and paste the snippets in order. The example adapts the published two-bin control. Waiting comes first to show that the ID selects inspection. Correct placement earns one unit. The 0.20 fee already appears in the supplied rewards. The observation refers to the successor state.
+From the 7.8.0 source checkout run `sbt "figaro / console"` and paste the snippets in order. The example adapts the published two-bin control. Waiting comes first to show that the ID selects inspection. Correct placement earns one unit. The 0.20 fee already appears in the supplied rewards. The observation refers to the successor state.
 
 ### 1. Describe one decision problem
 
@@ -216,6 +216,13 @@ For an incompatible scenario, inspect each Replay.Unsupported.gaps vector. A new
 The comparison uses the finite POMDP planner's published decision and observation timing. [Sequential information value](https://arxiv.org/abs/1912.12534) and [constraints on acting on evidence](https://arxiv.org/abs/2106.04984) motivate distinguishing matched gross value from net acquisition advantage. The threshold and refusal rules are Figaro study choices. The helper does not fit likelihoods or optimize an observation schedule.
 
 ## What the integration tests establish
+
+The [integration run](https://github.com/mattwilkinsphoto/figaro/actions/runs/51508620590)
+passed all five jobs. The decision suite ran 33 tests. Twelve separate programs
+passed against the preflight Maven layout, the runner’s local publication and
+the rebuilt bundle. The Linux library matched the library used for the local
+confirmation replay byte for byte. These checks cover the reviewed implementation.
+[Publication status](MAVEN_CENTRAL.md) is tracked separately.
 
 The [library checks](../Figaro/src/test/scala/com/cra/figaro/test/modernization/ValueOfInformationTest.scala) use eight equally likely states, combining four possible answers with two quality modes. With symmetric errors and accuracy p averaged over modes, the report identifies the correct answer with probability p. Acting without it succeeds with probability 1/4. A forced intervening step leaves the decision unchanged. Under unit reward, no discount and an acquisition fee f, the expected advantage is p − 1/4 − f.
 

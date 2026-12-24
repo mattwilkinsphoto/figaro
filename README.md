@@ -10,8 +10,10 @@ reject undefined posterior queries and retain the importance evidence correction
 `Importance.logProbEvidence` or incremental named evidence, read the
 [rerun guidance](docs/MIGRATION.md#importance-evidence-correction-742).
 
-**Development branch only.** [Value of information](docs/VALUE_OF_INFORMATION.md)
-compares the cost of acquiring a report with its expected decision benefit.
+**In the 7.8.0 source build, pending publication.** [Value of information](docs/VALUE_OF_INFORMATION.md)
+compares paying for a report with the best alternative. Try the inspection example
+to see how a change in report reliability can alter the response even when buying
+the report remains worthwhile. See the [release notes](docs/RELEASE_NOTES.md).
 
 **New in 7.7.0.** With [finite-horizon POMDPs](docs/FINITE_HORIZON_POMDP_API.md)
 you can decide whether to pay for information and what to do after each possible

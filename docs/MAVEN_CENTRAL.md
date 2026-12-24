@@ -2,6 +2,15 @@
 
 ## Overview and current status
 
+### Figaro 7.8.0 pending publication
+
+The [source build](VALUE_OF_INFORMATION.md) includes the opt-in value of
+information comparison. Use the [7.7.0 installation instructions](#consumer-quick-start)
+for the latest verified Central release. Local bundle acceptance does not
+establish Central availability. The 7.8.0 publication review must verify the
+approved main revision, artifact hashes and all twelve independent clients,
+including `ValueOfInformationConsumerCheck`, before claiming publication.
+
 ### Figaro 7.7.0 on Maven Central
 
 [Install 7.7.0](#consumer-quick-start) for [finite-horizon POMDPs](FINITE_HORIZON_POMDP_API.md).

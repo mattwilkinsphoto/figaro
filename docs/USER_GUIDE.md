@@ -166,6 +166,12 @@ Call `solve()` to choose a conditional plan. After taking the recommended
 action, call `follow(action, report)` on the current node. If you took another
 action, use `belief.predict(action)` and update with `observe(report)`.
 The update alone does not replan.
+
+For a different question, such as whether an inspection still pays if its
+reports become less reliable, use the [7.8.0 source example](VALUE_OF_INFORMATION.md).
+It compares buying with the best competing action and measures how much utility
+the original response plan loses under alternative channels. Inspect the
+`screen` and `reasons` before acting. The helper is pending publication.
 See the [decision references](RESEARCH_REFERENCES.md#dec-01).
 
 The [finite-set assessment](FINITE_SET_STATISTICS_RESEARCH.md) and

@@ -1,5 +1,31 @@
 # Modernization release notes
 
+## 7.8.0 — source build, pending publication
+
+[ValueOfInformation.compare](VALUE_OF_INFORMATION.md) adds an opt-in comparison
+for finite-horizon POMDPs. Ask whether an observation is worth its price and
+whether both original response plans still work when the channel changes.
+In the two-bin example, an inspection with 75% accuracy costs 0.20 and improves
+expected utility by 0.05. If the report labels reverse, acting on the original
+interpretation loses 0.45 relative to waiting. Reinterpreting the report would
+restore the gain, but requires knowing that the channel changed.
+
+- Specify a utility threshold, pricing convention and explicit work budgets.
+  An included flat fee is already in the rewards. Never subtract it twice.
+- The comparison supports 2–8 joint states, 1–3 stages, up to four actions per
+  stage, four reports per action and eight alternative acquisition channels.
+  Rewards must be constant across successors for each state and action, in
+  [−1, 1], with zero terminal salvage.
+- Check for a typed failure first. A successful report can still be
+  `Sensitive`, `Inconclusive` or `Unsupported`. A change in reachable branches
+  can prevent exact replay. No missing response is invented.
+- The [7.7.0 planner](FINITE_HORIZON_POMDP_API.md) retains its six-stage limit.
+  Existing applications require no migration. Sampling defaults and stopping
+  rules are unchanged.
+
+See the [integration evidence](VALUE_OF_INFORMATION.md#what-the-integration-tests-establish)
+and [Maven Central status](MAVEN_CENTRAL.md).
+
 ## 7.7.0 — Maven Central
 
 [FiniteHorizonPOMDP](FINITE_HORIZON_POMDP_API.md) adds opt-in finite-horizon

@@ -1,7 +1,10 @@
 # Independent Figaro consumer check
 
-In the 7.8.0-SNAPSHOT development build, run the eleven 7.7.0 checks and
-`runMain ValueOfInformationConsumerCheck` with the digest of the candidate.
+For the unpublished 7.8.0 bundle, set `FIGARO_VERSION=7.8.0`, point
+`FIGARO_RELEASE_MAVEN_ROOT` at the extracted `maven` directory, and leave
+`FIGARO_CENTRAL_ONLY` unset. Set `FIGARO_EXPECTED_SHA256` to the verified
+thin JAR digest. Enable the four feature checks listed below and run the
+eleven 7.7.0 programs plus `sbt "runMain ValueOfInformationConsumerCheck"`.
 The [additional client](src/voi/scala/ValueOfInformationConsumerCheck.scala)
 checks stable acquisition and deferral across alternative channels as well
 as an aggregate budget refusal. Earlier versions omit this source.

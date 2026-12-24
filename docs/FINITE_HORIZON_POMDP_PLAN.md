@@ -279,7 +279,12 @@ score and Brier score against a fixed-channel baseline. Include silence and
 repeated correlated measurements. Require a separately frozen calibration
 criterion before using a channel to optimize decisions.
 
-**VoI second.** Use the [decision-value definitions](FINITE_HORIZON_POMDP_RESEARCH.md#decision-value).
+**VoI comparison integrated for 7.8.0.** The [bounded helper](VALUE_OF_INFORMATION.md)
+accepts a nominal model and optional caller-supplied channel alternatives.
+It compares frozen response plans. Learning those channels and scheduling a
+sequence of acquisitions remain separate research tasks.
+
+**Further validation.** Use the [decision-value definitions](FINITE_HORIZON_POMDP_RESEARCH.md#decision-value).
 Compare free signals, ignored signals, garbled signals, perfect information,
 action costs and one-step delays. Require the two-bit counterexample and
 inspect-or-guess break-even checks. Hold out estimates of sensor reliability

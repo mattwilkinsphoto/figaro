@@ -85,7 +85,9 @@ records how the original precision selector
 missed the cost gate. Adaptive arithmetic with exact escalation passed fresh
 independent confirmation and packaged acceptance.
 
-**In integration review.** The optional [finite-horizon value of information comparison](docs/VALUE_OF_INFORMATION.md)
+**Integrated for 7.8.0, pending publication.** The [integration checks](https://github.com/mattwilkinsphoto/figaro/actions/runs/51508620590)
+passed with all twelve consumer programs, including stable eight-state decisions.
+The optional [finite-horizon value of information comparison](docs/VALUE_OF_INFORMATION.md)
 tests an acquisition against the best competing plan and checks both responses
 under alternative channels. Calibrating observation quality remains a
 [separate proposal](WISHLIST.md#decision-making-and-planning).

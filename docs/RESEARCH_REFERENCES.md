@@ -202,11 +202,11 @@ Follow-up scope is recorded in the [decision-making and planning wishlist](../WI
 
 **Source:** Bisdikian, Kaplan and Srivastava (2013), [Figures 5–6 and Sections 4.1–4.2](https://doi.org/10.1145/2489253.2489265). [ISPOR analytical methods report](https://eprints.whiterose.ac.uk/id/eprint/158254/1/ISPOR_TF_Report2_Final.pdf), equations 8–10. Rauh et al. (2017), [Blackwell order, Theorem 1](https://arxiv.org/pdf/1701.07602). [Sequential information value](https://arxiv.org/abs/1912.12534) and [constraints on acting on evidence](https://arxiv.org/abs/2106.04984) provide additional context.
 
-**Role:** The Figaro candidate compares fixed responses under explicit channel alternatives. The gross comparison masks reports while retaining the same timing and actions. The net comparison also allows competing actions. The threshold, work accounting and strict support screen are engineering choices. The quality taxonomy is context for a separate calibration proposal.
+**Role:** The opt-in 7.8.0 source API compares fixed responses under explicit channel alternatives. The gross comparison masks reports while retaining the same timing and actions. The net comparison also allows competing actions. The threshold, work accounting and strict support screen are engineering choices. The quality taxonomy is context for a separate calibration proposal.
 
 **Code:** [ValueOfInformation](../Figaro/src/main/scala/com/cra/figaro/library/decision/ValueOfInformation.scala) uses the [finite planner](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizonPOMDP.scala). [Decision utilities](../Figaro/src/main/scala/com/cra/figaro/algorithm/decision/DecisionVariableElimination.scala) and [information metrics](COMMON_INFORMATION_METRICS.md) remain separate.
 
-**Validation:** [Analytical controls](../Figaro/src/test/scala/com/cra/figaro/test/modernization/ValueOfInformationTest.scala) and [packaged consumer](../tools/acceptance-consumer/src/voi/scala/ValueOfInformationConsumerCheck.scala) check stable decisions, costs and budget behavior.
+**Validation:** [Analytical controls](../Figaro/src/test/scala/com/cra/figaro/test/modernization/ValueOfInformationTest.scala) and [packaged consumer](../tools/acceptance-consumer/src/voi/scala/ValueOfInformationConsumerCheck.scala) check stable decisions, costs and budget behavior. The [integration run](https://github.com/mattwilkinsphoto/figaro/actions/runs/51508620590) exercised both decision directions at eight states. The independent enumeration and support limits are recorded in the guide.
 
 **Guide:** [Paired comparison and limitations](VALUE_OF_INFORMATION.md), [concepts and counterexamples](FINITE_HORIZON_POMDP_RESEARCH.md) and [deferred extensions](FINITE_HORIZON_POMDP_PLAN.md).
 

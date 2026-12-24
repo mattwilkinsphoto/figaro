@@ -30,21 +30,21 @@ Compile / unmanagedSourceDirectories ++= {
 }
 // Keep the 7.4.0 negative control and previous Central checks independent of FISST.
 Compile / unmanagedSourceDirectories ++= {
-  if (sys.env.get("FIGARO_VERSION").exists(Set("7.5.0", "7.6.0", "7.7.0", "7.8.0-SNAPSHOT"))) Seq(baseDirectory.value / "src" / "fisst" / "scala")
+  if (sys.env.get("FIGARO_VERSION").exists(Set("7.5.0", "7.6.0", "7.7.0", "7.8.0"))) Seq(baseDirectory.value / "src" / "fisst" / "scala")
   else Seq.empty
 }
 // Keep the planner out of builds against immutable earlier coordinates.
 Compile / unmanagedSourceDirectories ++= {
-  if (sys.env.get("FIGARO_VERSION").exists(Set("7.6.0", "7.7.0", "7.8.0-SNAPSHOT"))) Seq(baseDirectory.value / "src" / "mdp" / "scala")
+  if (sys.env.get("FIGARO_VERSION").exists(Set("7.6.0", "7.7.0", "7.8.0"))) Seq(baseDirectory.value / "src" / "mdp" / "scala")
   else Seq.empty
 }
 Compile / unmanagedSourceDirectories ++= {
-  if (sys.env.get("FIGARO_VERSION").exists(Set("7.7.0", "7.8.0-SNAPSHOT"))) Seq(baseDirectory.value / "src" / "pomdp" / "scala")
+  if (sys.env.get("FIGARO_VERSION").exists(Set("7.7.0", "7.8.0"))) Seq(baseDirectory.value / "src" / "pomdp" / "scala")
   else Seq.empty
 }
-// Only the development candidate contains the paired comparison API.
+// Compile the paired comparison client only for the 7.8.0 API.
 Compile / unmanagedSourceDirectories ++= {
-  if (sys.env.get("FIGARO_VERSION").contains("7.8.0-SNAPSHOT")) Seq(baseDirectory.value / "src" / "voi" / "scala")
+  if (sys.env.get("FIGARO_VERSION").contains("7.8.0")) Seq(baseDirectory.value / "src" / "voi" / "scala")
   else Seq.empty
 }
 // When testing the release bundle, exclude Ivy local so a cached publishLocal
