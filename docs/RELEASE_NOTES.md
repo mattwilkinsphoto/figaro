@@ -1,5 +1,20 @@
 # Modernization release notes
 
+## 7.8.1 — packaging correction under review
+
+The library and supplemental assembly now report the sbt module version
+in `Bundle-Version` and `Implementation-Version`. Examples request the
+corresponding Figaro bundle. Obsolete Akka, Config and Scala 2 reflection
+requirements are removed. This fixes version identification. OSGi framework
+resolution remains unqualified.
+
+Check [JAR identity](MAVEN_CENTRAL.md#jar-identity) if selecting an older
+bundle by version. Existing results from a verified 7.8.0 classpath do
+not require recomputation for this metadata change. Inference arithmetic,
+stopping, defaults and public APIs are unchanged. The decision calibration
+study remains offline. Continue to use the published 7.8.0 coordinate
+until the new release has been published and independently verified.
+
 ## 7.8.0 — Maven Central
 
 [ValueOfInformation.compare](VALUE_OF_INFORMATION.md) adds an opt-in comparison

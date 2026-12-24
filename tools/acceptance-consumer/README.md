@@ -1,5 +1,11 @@
 # Independent Figaro consumer check
 
+For the **7.8.1 review build**, run all twelve 7.8.0 programs against
+the isolated Maven layout with `FIGARO_VERSION=7.8.1` and the digest
+of its own thin JAR. Keep the published 7.8.0 digest for 7.8.0 only.
+Check both runtime manifests before running the clients. These checks
+exercise the JVM classpath. OSGi framework resolution is outside their scope.
+
 The [7.8.0 release](../../docs/MAVEN_CENTRAL.md#figaro-780-on-maven-central)
 passed all twelve programs from Central. The [value of information client](src/voi/scala/ValueOfInformationConsumerCheck.scala)
 checks stable acquisition and deferral across alternative channels and
