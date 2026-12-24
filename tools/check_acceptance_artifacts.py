@@ -7,7 +7,6 @@ from zipfile import ZipFile
 
 LEGAL = {'META-INF/LICENSE': 'LICENSE', 'META-INF/FigaroAttributions.txt': 'FigaroAttributions.txt',
          'META-INF/ArviZ-LICENSE.txt': 'ArviZ-LICENSE.txt'}
-FAT_LICENSE = 'META-INF/LICENSE_figaro-6.1.0'
 REQUIRED = ('com/cra/figaro/language/Universe.class',
             'com/cra/figaro/library/atomic/continuous/ConditionalCopulaDistribution.class',
             'com/cra/figaro/library/atomic/continuous/GaussVonMisesMixtureFit$.class',
@@ -65,7 +64,29 @@ REQUIRED = ('com/cra/figaro/language/Universe.class',
             'com/cra/figaro/library/atomic/DiscreteInformation$.class')
 
 
-def validate(archive, kind, legal, version='6.1.0'):
+def check_manifest(archive, version):
+    """Check the JAR main section only. A per-entry version cannot fix a stale bundle."""
+    path = 'META-INF/MANIFEST.MF'
+    if path not in archive.namelist():
+        raise ValueError('Missing runtime manifest')
+    # JAR continuation lines begin with one space and can split UTF-8 characters.
+    main = archive.read(path).replace(b'\r\n', b'\n').replace(b'\r', b'\n').split(b'\n\n', 1)[0]
+    headers = {}
+    for line in main.replace(b'\n ', b'').splitlines():
+        key, sep, value = line.partition(b': ')
+        key = key.decode('ascii').lower()
+        if not sep or not key or key in headers:
+            raise ValueError('Malformed or duplicate main attribute: ' + key)
+        headers[key] = value.decode('utf-8')
+    expected = {'bundle-symbolicname': 'com.cra.figaro',
+                'bundle-version': version.replace('-SNAPSHOT', '.SNAPSHOT'),
+                'implementation-version': version}
+    for key, value in expected.items():
+        if headers.get(key) != value:
+            raise ValueError(f'Expected {key} {value}, got {headers.get(key)!r}')
+
+
+def validate(archive, kind, legal, version):
     names = archive.namelist()
     if len(names) != len(set(names)):
         raise ValueError('Duplicate archive entries')
@@ -82,6 +103,7 @@ def validate(archive, kind, legal, version='6.1.0'):
             if archive.read(entry).replace(b'\r\n', b'\n') != expected.replace(b'\r\n', b'\n'):
                 raise ValueError('Legal content differs beyond line endings')
     if kind in ('thin', 'fat'):
+        check_manifest(archive, version)
         if any(name not in names for name in REQUIRED):
             raise ValueError('Missing supported runtime class')
         if any(name.startswith(('org/scalatest/', 'org/scalactic/', 'scoverage/',
@@ -115,7 +137,7 @@ def validate(archive, kind, legal, version='6.1.0'):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    parser.add_argument('--version', default='6.1.0')
+    parser.add_argument('--version', required=True)
     parser.add_argument('--legal-root', type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     legal = {key: (args.legal_root / value).read_bytes() for key, value in LEGAL.items()}

@@ -37,12 +37,14 @@ correctness/integration gates passed; no new speedup claim relies on that adviso
 
 Use JDK 17, Scala 3.9.0 and sbt 2.0.8 from this checkout:
 
+For the current checker set `FIGARO_VERSION` to the built version. These historical artifacts predate its manifest checks.
+
 ```sh
 sbt "figaro / Test / testOnly com.cra.figaro.test.modernization.*"
 sbt "examples / Compile / runMain com.cra.figaro.example.documentation.CommonDistributionsExample"
 sbt "figaro / publishLocal; figaro / assembly"
 python3 -B -m unittest discover -s tools -p 'test_common_*reference.py' -v
-python3 -B tools/check_acceptance_artifacts.py target/out/jvm/scala-3.9.0/figaro
+python3 -B tools/check_acceptance_artifacts.py target/out/jvm/scala-3.9.0/figaro --version "$FIGARO_VERSION"
 ```
 
 The Python reference checks require research-only `mpmath==1.3.0`; it is not a library

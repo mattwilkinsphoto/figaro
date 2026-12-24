@@ -1,21 +1,52 @@
 import io
 import unittest
 from zipfile import ZipFile
-from check_acceptance_artifacts import FAT_LICENSE, REQUIRED, validate
+from check_acceptance_artifacts import REQUIRED, validate
+
+# Deliberately historical fixture. Real packaging supplies the requested version.
+FAT_LICENSE = 'META-INF/LICENSE_figaro-6.1.0'
+MANIFEST = ('META-INF/MANIFEST.MF', b'Manifest-Version: 1.0\r\nBundle-SymbolicName: com.cra.figaro\r\n'
+            b'Bundle-Version: 6.1.0\r\nImplementation-Version: 6.1.0\r\n\r\n')
 
 
 class AcceptanceArtifactsTest(unittest.TestCase):
-    def check(self, entries, kind='thin'):
+    def check(self, entries, kind='thin', version='6.1.0'):
         stream=io.BytesIO()
         with ZipFile(stream,'w') as archive:
             for name,data in entries: archive.writestr(name,data)
-        with ZipFile(stream) as archive: return validate(archive,kind,{'META-INF/LICENSE':b'license\n'})
+        with ZipFile(stream) as archive: return validate(archive,kind,{'META-INF/LICENSE':b'license\n'},version)
 
     def base(self):
-        return [('META-INF/LICENSE',b'license\r\n')]+[(name,b'\xca\xfe\xba\xbe\0\0\0=') for name in REQUIRED]
+        return [('META-INF/LICENSE',b'license\r\n'),MANIFEST]+[(name,b'\xca\xfe\xba\xbe\0\0\0=') for name in REQUIRED]
 
     def test_valid_thin_and_fat(self):
         for kind in ('thin','fat'): self.check(self.base(),kind)
+
+    def test_reject_stale_or_ambiguous_runtime_manifest(self):
+        entries = self.base()
+        path, data = entries.pop(1)
+        for kind in ('thin', 'fat'):
+            with self.assertRaisesRegex(ValueError, 'Missing runtime manifest'):
+                self.check(entries, kind)
+            for wrong in (data.replace(b'Bundle-Version: 6.1.0', b'Bundle-Version: 5.0.0'),
+                          data.replace(b'Implementation-Version: 6.1.0', b'Implementation-Version: 6.0.0'),
+                          data.replace(b'com.cra.figaro', b'com.cra.figaro.examples'),
+                          data.replace(b'Bundle-Version:', b'bundle-version: 6.0.0\r\nBundle-Version:'),
+                          data.replace(b'Bundle-Version:', b'\r\nName: entry\r\nBundle-Version:')):
+                with self.subTest(kind=kind, wrong=wrong), self.assertRaises(ValueError):
+                    self.check(entries+[(path,wrong)],kind)
+            with self.assertRaisesRegex(ValueError, 'bundle-version'):
+                self.check(self.base(),kind,'7.8.0')
+
+    def test_snapshot_and_folded_headers(self):
+        entries = self.base()
+        path, data = entries[1]
+        data = data.replace(b'6.1.0',b'7.10.2-SNAPSHOT')
+        entries[1] = (path,data)
+        with self.assertRaisesRegex(ValueError, 'bundle-version'):
+            self.check(entries,'thin','7.10.2-SNAPSHOT')
+        entries[1] = (path,data.replace(b'7.10.2-SNAPSHOT',b'7.10.2.SNAP\r\n SHOT',1))
+        self.check(entries,'thin','7.10.2-SNAPSHOT')
 
     def test_legal_missing_or_changed(self):
         with self.assertRaises(ValueError): self.check(self.base()[1:])

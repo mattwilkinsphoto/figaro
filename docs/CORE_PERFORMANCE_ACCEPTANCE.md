@@ -128,23 +128,26 @@ coverage, clean binary rebuild and publication checks.
 
 After building the thin/fat/source/API JARs, run these read-only checks from the root:
 
+For the current checker set `FIGARO_VERSION` to the built version. These historical artifacts predate its manifest checks.
+
 ```sh
 python3 -B -m unittest discover -s tools -p 'test_check_acceptance_artifacts.py'
-python3 -B tools/check_acceptance_artifacts.py target/out/jvm/scala-3.9.0/figaro
+python3 -B tools/check_acceptance_artifacts.py target/out/jvm/scala-3.9.0/figaro --version "$FIGARO_VERSION"
 ```
 
-The CLI requires one directory containing all four modern.10 JARs. Optional
+The current CLI requires the four JARs and their explicit version. Optional
 `--legal-root PATH` supplies a different root containing `LICENSE` and
 `FigaroAttributions.txt`; the default is this repository. It prints one JSON record per
 artifact with filename, entry count and SHA-256; any failure exits nonzero. It does not
 extract or execute archive contents, inspect dependency vulnerabilities, or establish
 that arbitrary applications work.
 
-`validate(archive, kind, legal) -> int` accepts an open `zipfile.ZipFile`, a kind of
-`thin`, `fat`, `sources` or `javadoc`, and a mapping of required archive names to expected
-legal-file bytes. It returns the entry count or raises on invalid content. For example,
-`validate(archive, 'thin', {'META-INF/LICENSE': Path('LICENSE').read_bytes()})` checks a
-thin archive and that notice; use the CLI to require **both** repository notices.
+`validate(archive, kind, legal, version) -> int` accepts an open `zipfile.ZipFile`, a kind of
+`thin`, `fat`, `sources` or `javadoc`, a mapping of archive names to expected
+legal-file bytes, and the exact Maven version string. It returns the entry count or raises on invalid content. For example,
+`validate(archive, 'thin', {'META-INF/LICENSE': Path('LICENSE').read_bytes()}, version)` checks a
+thin archive and that notice. Use the CLI for all repository notices.
+`check_manifest(archive, version)` returns None for matching runtime headers or raises ValueError. For example, call `check_manifest(jar, "7.8.1")` on a matching open ZIP archive.
 `main() -> None` parses CLI arguments, opens each artifact, calls `validate` and prints
 the records. The module has no application-library API and no write side effects.
 

@@ -19,10 +19,23 @@ assemblyRepeatableBuild := true
 lazy val DetTest = config("det").extend(Test)
 lazy val NonDetTest = config("nonDet").extend(Test)
 
-def readManifest(path: String): java.util.jar.Manifest = {
+// Keep Maven's hyphen in the JVM version. OSGi uses a fourth, dot-separated qualifier.
+def bundleVersion(revision: String): String = {
+  require(revision.matches("[0-9]+[.][0-9]+[.][0-9]+(-SNAPSHOT)?"), s"Unsupported Figaro version $revision")
+  revision.replace("-SNAPSHOT", ".SNAPSHOT")
+}
+
+def readManifest(path: String, revision: String, libraryVersion: String): java.util.jar.Manifest = {
   val stream = new java.io.FileInputStream(file(path))
-  try new java.util.jar.Manifest(stream)
-  finally stream.close()
+  val manifest = try new java.util.jar.Manifest(stream) finally stream.close()
+  val headers = manifest.getMainAttributes
+  headers.putValue("Bundle-Version", bundleVersion(revision))
+  headers.putValue("Implementation-Version", revision)
+  if (headers.getValue("Bundle-SymbolicName") == "com.cra.figaro.examples") {
+    val required = "com.cra.figaro;bundle-version=\"" + bundleVersion(libraryVersion) + "\""
+    headers.putValue("Require-Bundle", required + "," + headers.getValue("Require-Bundle"))
+  }
+  manifest
 }
 
 def legalMappings(repositoryRoot: File, converter: xsbti.FileConverter): Seq[(xsbti.HashedVirtualFileRef, String)] = Seq(
@@ -35,7 +48,8 @@ def legalMappings(repositoryRoot: File, converter: xsbti.FileConverter): Seq[(xs
 // still cache using the resulting content hashes and manifest attributes.
 lazy val legalSettings = Seq(
   Compile / packageBin / packageOptions := Def.uncached {
-    Seq(Package.JarManifest(readManifest((baseDirectory.value / "META-INF" / "MANIFEST.MF").getPath)))
+    val path = (baseDirectory.value / "META-INF" / "MANIFEST.MF").getPath
+    Seq(Package.JarManifest(readManifest(path, version.value, (LocalProject("figaro") / version).value)))
   },
   Compile / packageBin / mappings ++= Def.uncached { legalMappings(baseDirectory.value.getParentFile, fileConverter.value) },
   Compile / packageSrc / mappings ++= Def.uncached { legalMappings(baseDirectory.value.getParentFile, fileConverter.value) },

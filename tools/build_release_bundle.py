@@ -18,9 +18,6 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from check_acceptance_artifacts import LEGAL, validate
 
-VERSION = '6.1.0'
-PREFIX = f'maven/io/github/mattwilkinsphoto/figaro_3/{VERSION}/'
-
 
 def sbt_version(properties):
     matches = re.findall(r'^\s*sbt\.version\s*=\s*([^\r\n]*)', properties, re.MULTILINE)
@@ -29,7 +26,7 @@ def sbt_version(properties):
     return matches[0].strip()
 
 
-def check_pom(data, version=VERSION):
+def check_pom(data, version):
     root = ET.fromstring(data)
     ns = {'p': 'http://maven.apache.org/POM/4.0.0'}
     coordinates = tuple(root.findtext('p:'+key, namespaces=ns) for key in ('groupId', 'artifactId', 'version'))
@@ -59,20 +56,19 @@ def archive_bytes(payload):
 
 
 def main():
-    global VERSION, PREFIX
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('artifacts', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--candidate', action='store_true')
-    parser.add_argument('--version', default=VERSION)
+    parser.add_argument('--version', required=True)
     parser.add_argument('--acl-script', type=Path)
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-SNAPSHOT)?', args.version):
         raise ValueError('Invalid artifact version')
     if args.version.endswith('-SNAPSHOT') and not args.candidate:
         raise ValueError('Snapshot bundles require --candidate')
-    VERSION = args.version
-    PREFIX = f'maven/io/github/mattwilkinsphoto/figaro_3/{VERSION}/'
+    version = args.version
+    prefix = f'maven/io/github/mattwilkinsphoto/figaro_3/{version}/'
     root = Path(__file__).resolve().parents[1]
     toolchain = sbt_version((root / 'project/build.properties').read_text())
     def git(*arguments):
@@ -85,25 +81,25 @@ def main():
     payload = {}
     legal = {name: (root / path).read_bytes() for name, path in LEGAL.items()}
     for kind, suffix in (('thin', ''), ('fat', '-fat'), ('sources', '-sources'), ('javadoc', '-javadoc')):
-        name = f'figaro_3-{VERSION}{suffix}.jar'
+        name = f'figaro_3-{version}{suffix}.jar'
         path = args.artifacts / name
         with ZipFile(path) as archive:
-            validate(archive, kind, legal, VERSION)
-        payload[('supplemental/' if kind == 'fat' else PREFIX)+name] = path.read_bytes()
-    pom_name = f'figaro_3-{VERSION}.pom'
+            validate(archive, kind, legal, version)
+        payload[('supplemental/' if kind == 'fat' else prefix)+name] = path.read_bytes()
+    pom_name = f'figaro_3-{version}.pom'
     pom = (args.artifacts / pom_name).read_bytes()
-    check_pom(pom, VERSION)
-    payload[PREFIX+pom_name] = pom
+    check_pom(pom, version)
+    payload[prefix+pom_name] = pom
     for name, data in list(payload.items()):
-        if name.startswith(PREFIX):
+        if name.startswith(prefix):
             payload[name+'.sha256'] = (hashlib.sha256(data).hexdigest()+'\n').encode()
     for name in ('LICENSE', 'FigaroAttributions.txt', 'ArviZ-LICENSE.txt'):
         payload[name] = (root / name).read_bytes()
-    payload['release.json'] = (json.dumps({'version': VERSION, 'sourceRevision': revision,
+    payload['release.json'] = (json.dumps({'version': version, 'sourceRevision': revision,
         'candidate': args.candidate, 'dirtySource': dirty, 'javaMinimum': 17, 'scalaVersion': '3.9.0',
         'sbtVersion': toolchain, 'mavenCentralPublication': False,
         'artifactSha256': {name: hashlib.sha256(data).hexdigest() for name, data in sorted(payload.items()) if name.endswith(('.jar', '.pom'))}}, indent=2, sort_keys=True)+'\n').encode()
-    payload['README.md'] = f'''# Figaro {VERSION} compiled library
+    payload['README.md'] = f'''# Figaro {version} compiled library
 
 Verify the downloaded ZIP against its external `.sha256` file, then extract it.
 `SHA256SUMS` inside covers every payload file except itself.
@@ -113,7 +109,7 @@ Verify the downloaded ZIP against its external `.sha256` file, then extract it.
 
 ```scala
 resolvers += "figaro-release" at file("/absolute/path/to/extracted/maven").toURI.toString
-libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "{VERSION}"
+libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "{version}"
 ```
 
 3. Run your usual compile and tests. No local Figaro source checkout is needed.
@@ -153,7 +149,7 @@ For dirty candidates, consult the bundled source classifier and working-tree doc
         for parent in reversed(missing):
             parent.mkdir(); grant(parent)
         path.write_bytes(data); grant(path)
-    zip_name = f'figaro-{VERSION}-maven.zip'
+    zip_name = f'figaro-{version}-maven.zip'
     packed = archive_bytes(payload)
     (output / zip_name).write_bytes(packed); grant(output / zip_name)
     (output / (zip_name+'.sha256')).write_bytes(checksums({zip_name: packed})); grant(output / (zip_name+'.sha256'))

@@ -17,6 +17,17 @@ matched the approved release byte for byte. All twelve consumer programs
 passed, including the eight-state Buy and Decline checks. The signed upload
 contained 24 files totaling 27,837,355 bytes.
 
+#### JAR identity
+
+The published 7.8.0 library and supplemental assembly carry a stale OSGi
+`Bundle-Version: 6.1.0`. The inspected 7.7.0, 7.6.0 and 6.1.2 library JARs
+carry that same value. Use the resolved Maven coordinate and the
+[approved digest](#consumer-quick-start) to identify 7.8.0 on the classpath.
+Do not infer the Maven version from this header. OSGi selection by bundle
+version can distinguish these builds incorrectly. No OSGi deployment has
+been validated. The [build correction](BUILDING.md#checking-the-runtime-version)
+applies to future artifacts only. Keep existing release bytes and hashes intact.
+
 ### Figaro 7.7.0 on Maven Central
 
 Figaro 7.7.0 introduced [finite-horizon POMDPs](FINITE_HORIZON_POMDP_API.md).

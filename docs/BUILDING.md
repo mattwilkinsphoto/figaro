@@ -119,10 +119,29 @@ These functions belong to the build definition, not the published library API. S
 
 | Public build function | Parameters | Returns / behavior | Example |
 | --- | --- | --- | --- |
-| `readManifest(path: String)` | Path to a manifest readable by the build process | `java.util.jar.Manifest`; always closes its input stream; I/O/format errors propagate | `readManifest((baseDirectory.value / "META-INF" / "MANIFEST.MF").getPath)` inside a setting/task |
+| `bundleVersion(revision: String)` | Numeric release or `-SNAPSHOT` | OSGi version string. Other formats fail. | `bundleVersion("7.8.1-SNAPSHOT")` yields `7.8.1.SNAPSHOT` |
+| `readManifest(path: String, revision: String, libraryVersion: String)` | Module template path, module version and Figaro version | Returns a fresh Java manifest and closes the stream. Uses the library version for the examples requirement. | `readManifest("Figaro/META-INF/MANIFEST.MF", "7.8.1", "7.8.1")` |
 | `legalMappings(repositoryRoot: File, converter: xsbti.FileConverter)` | Repository containing `LICENSE` and `FigaroAttributions.txt`; sbt's file converter | `Seq[(xsbti.HashedVirtualFileRef, String)]`, mapping the two legal files to their archive paths | `legalMappings(baseDirectory.value.getParentFile, fileConverter.value)` inside a package-mappings task |
 
-External manifest/legal inputs are read with `Def.uncached`; the resulting content hashes and manifest attributes still feed the parent packaging tasks. Both helpers assume this repository layout. They are not general-purpose safe path parsers.
+External manifest/legal inputs are read with `Def.uncached`; the resulting content hashes and manifest attributes still feed the parent packaging tasks. The file helpers assume this repository layout. They are not general-purpose safe path parsers.
+
+## Checking the runtime version
+
+The build fills in [Bundle-Version](https://docs.osgi.org/specification/osgi.core/8.0.0/framework.module.html)
+and [Implementation-Version](https://docs.oracle.com/en/java/javase/17/docs/specs/jar/jar.html)
+when packaging the library and examples. A release uses the Maven version
+for both. For snapshots the OSGi qualifier uses a dot and the JVM version
+keeps the hyphen. The examples require the library version even if the
+examples version differs. The checked-in manifests are templates. Editing
+one to set a new release number is unnecessary.
+
+After packaging, pass the actual build version to both artifact tools with
+`--version`. The runtime check verifies the main headers of the thin and
+fat JARs. It rejects stale, missing or duplicate identity fields. Classifiers
+do not have to declare an OSGi identity. See the [published artifact caveat](MAVEN_CENTRAL.md#jar-identity).
+No OSGi resolver or container is certified. Some dependencies need separate
+bundle packaging. The historical ScalaDoc snapshot does not build the
+published Scaladoc classifier.
 
 ## Gotchas and recovery
 
