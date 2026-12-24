@@ -1,13 +1,13 @@
 # DEC-03 · Finite-horizon POMDP public API
 
-**[Install Figaro 7.7.0 from Maven Central](MAVEN_CENTRAL.md#consumer-quick-start).**
+**[Install Figaro 7.8.0 from Maven Central](MAVEN_CENTRAL.md#consumer-quick-start).**
 Start `sbt console` in the application or run `sbt "figaro / console"` from
-the Figaro checkout at `v7.7.0`. Paste the six Scala examples in order.
+the Figaro checkout at `v7.8.0`. Paste the six Scala examples in order.
 The [planner](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizonPOMDP.scala)
 is in `com.cra.figaro.library.decision`. Figaro 7.6.0 does not include it.
 See [production integration results](POMDP_INTEGRATION.md#production-integration-results).
 
-Use the [7.8.0 source build](VALUE_OF_INFORMATION.md) to compare a paid
+Use the [7.8.0 value of information API](VALUE_OF_INFORMATION.md) to compare a paid
 report with competing actions and replay both plans under alternative channels.
 The comparison has a three-stage limit. The standalone planner still allows six.
 

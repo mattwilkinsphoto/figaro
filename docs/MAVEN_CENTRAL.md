@@ -2,18 +2,24 @@
 
 ## Overview and current status
 
-### Figaro 7.8.0 pending publication
+### Figaro 7.8.0 on Maven Central
 
-The [source build](VALUE_OF_INFORMATION.md) includes the opt-in value of
-information comparison. Use the [7.7.0 installation instructions](#consumer-quick-start)
-for the latest verified Central release. Local bundle acceptance does not
-establish Central availability. The 7.8.0 publication review must verify the
-approved main revision, artifact hashes and all twelve independent clients,
-including `ValueOfInformationConsumerCheck`, before claiming publication.
+[Install 7.8.0](#consumer-quick-start) for [value of information comparisons](VALUE_OF_INFORMATION.md).
+Use 6.1.2 for applications staying on the 6.x line.
+
+[Signed staging](https://github.com/mattwilkinsphoto/figaro/actions/runs/51548587391) validated deployment
+`9bbd1a01-b1c5-4bd0-bdec-4e27d68e692e`. The [publication request](https://github.com/mattwilkinsphoto/figaro/actions/runs/51548845106)
+timed out while Central processed the release. A [read-only check](https://github.com/mattwilkinsphoto/figaro/actions/runs/51551853995)
+confirmed publication of the same deployment without a second upload.
+[Central-only verification](https://github.com/mattwilkinsphoto/figaro/actions/runs/51550882828)
+confirmed that the [library, sources, Scaladoc and POM](https://repo.maven.apache.org/maven2/io/github/mattwilkinsphoto/figaro_3/7.8.0/)
+matched the approved release byte for byte. All twelve consumer programs
+passed, including the eight-state Buy and Decline checks. The signed upload
+contained 24 files totaling 27,837,355 bytes.
 
 ### Figaro 7.7.0 on Maven Central
 
-[Install 7.7.0](#consumer-quick-start) for [finite-horizon POMDPs](FINITE_HORIZON_POMDP_API.md).
+Figaro 7.7.0 introduced [finite-horizon POMDPs](FINITE_HORIZON_POMDP_API.md).
 Use 6.1.2 for applications staying on the 6.x API.
 
 [Signed staging](https://github.com/mattwilkinsphoto/figaro/actions/runs/51197021606) validated deployment
@@ -82,6 +88,7 @@ in addition to the maintenance source run below.
 
 | Release | Source | Final CI | Bundle SHA-256 |
 | --- | --- | --- | --- |
+| [7.8.0](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.8.0) | `c15493f7` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/51523068455) | `68887870d6de988432db2bf40f2802e402842d1460a196386a46c12255cb57d4` |
 | [7.7.0](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.7.0) | `a484f9ab` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/51128731832) | `adf51221f5d23e36f055005a83032c09ccbf8871890c510e82fb6fc3f8bd34bd` |
 | [7.6.0](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.6.0) | `9f404b68` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/50586245917) | `eb4e851b932f97b02b96734f95f0d1376409d48ac448e549788bca2ab96961f9` |
 | [7.5.0](https://github.com/mattwilkinsphoto/figaro/releases/tag/v7.5.0) | `54ae593d` | [main](https://github.com/mattwilkinsphoto/figaro/actions/runs/49484273394) | `3578d9fc609337907c58bad2b4ce347a6305068db73ffecfba156db0d9a76325` |
@@ -98,13 +105,13 @@ in addition to the maintenance source run below.
 
    ```scala
    resolvers += "figaro-release" at file(sys.env("FIGARO_RELEASE_MAVEN_ROOT")).toURI.toString
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.7.0"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.8.0"
    ```
 
 The POM supplies the runtime dependency list. Keep Central enabled for those
-dependencies. For normal 7.7.0 builds, remove the local resolver and use Central directly.
-For 7.7.0, verify that the thin JAR has SHA-256
-`4fd57c82d1c193e3def7c02c98f96e963c0e87d2a623aa073e926b3d62eb53a8`.
+dependencies. For normal 7.8.0 builds, remove the local resolver and use Central directly.
+For 7.8.0, verify that the thin JAR has SHA-256
+`2ddc17a674d01eb24846a801f2d39fda97d57b8ae0722be2a8e6866809c6dac8`.
 
 ### Historical 7.4.1 publication
 
@@ -273,14 +280,14 @@ belong in the next version rather than silently changing released bytes.
 
 ## Consumer quick start
 
-For an application staying on the 6.x API, substitute `6.1.2` for `7.7.0`.
+For an application staying on the 6.x API, substitute `6.1.2` for `7.8.0`.
 
 1. Use JDK 17+ and Scala 3.9.0.
 2. Add to `build.sbt`:
 
    ```scala
    scalaVersion := "3.9.0"
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.7.0"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.8.0"
    ```
 
 3. Compile and run the application normally. No `publishLocal`, local Figaro
@@ -296,7 +303,7 @@ The manually dispatched **Maven Central release** workflow only releases from
 `main`. Pushes and pull requests run in-memory tooling tests without credentials;
 they do not stage or publish anything. Actions are pinned to commit hashes.
 
-1. Select **7.7.0** (default) or **6.1.2** and choose **stage**. Keep the same
+1. Select **7.8.0** (default) or **6.1.2** and choose **stage**. Keep the same
    version for every action on that deployment. The workflow checks the CI
    requirements below and the approved GitHub bundle SHA-256. It verifies the source record,
    artifact hashes and POM metadata; signs and locally verifies all four artifacts;
@@ -324,7 +331,7 @@ To inspect a locally built release bundle, run the following from the repository
 root, substituting the version and path for your build.
 
 ```sh
-python3 -B tools/publication_size.py target/capability-bundle/figaro-7.7.0-maven.zip 7.7.0
+python3 -B tools/publication_size.py target/capability-bundle/figaro-7.8.0-maven.zip 7.8.0
 ```
 
 The report verifies the four artifact hashes against the bundle manifest.
@@ -355,9 +362,9 @@ are independent of the publishing pins and release eligibility policy.
 
 ### Source and publisher checks
 
-For **7.7.0**, a successful push CI run on `main` at the exact approved release
-commit remains mandatory. All eleven Central-only consumer checks must pass,
-including the finite-set, MDP and POMDP examples.
+For **7.8.0**, a successful push CI run on `main` at the exact approved release
+commit remains mandatory. All twelve Central-only consumer checks must pass,
+including the finite-set, MDP, POMDP and value of information examples.
 
 For **6.1.2 only**, the publisher requires both a successful push CI run on
 `release/6.1.x` at the approved maintenance commit and a successful push CI run

@@ -279,7 +279,7 @@ score and Brier score against a fixed-channel baseline. Include silence and
 repeated correlated measurements. Require a separately frozen calibration
 criterion before using a channel to optimize decisions.
 
-**VoI comparison integrated for 7.8.0.** The [bounded helper](VALUE_OF_INFORMATION.md)
+**VoI comparison shipped in 7.8.0.** The [bounded helper](VALUE_OF_INFORMATION.md)
 accepts a nominal model and optional caller-supplied channel alternatives.
 It compares frozen response plans. Learning those channels and scheduling a
 sequence of acquisitions remain separate research tasks.

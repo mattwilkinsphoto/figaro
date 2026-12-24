@@ -41,7 +41,8 @@ class PublicationSizeTests(unittest.TestCase):
         for v, expected in [("7.6.0-SNAPSHOT", ["7.5.0", "7.4.2"]),
                             ("7.6.0", ["7.5.0", "7.4.2"]),
                             ("7.7.0", ["7.6.0", "7.5.0", "7.4.2"]),
-                            ("7.10.0", ["7.7.0", "7.6.0", "7.5.0", "7.4.2"]),
+                            ("7.8.0", ["7.7.0", "7.6.0", "7.5.0", "7.4.2"]),
+                            ("7.10.0", ["7.8.0", "7.7.0", "7.6.0", "7.5.0", "7.4.2"]),
                             ("7.5.0", ["7.4.2"]),
                             ("6.1.2", ["6.1.1"]), ("8.0.0", [])]:
             result = measure(fixture(v), v)
@@ -57,7 +58,7 @@ class PublicationSizeTests(unittest.TestCase):
 
     def test_known_totals_match_published_file_listings(self):
         totals = {"6.1.1": 22104177, "6.1.2": 22106087, "7.4.2": 24563577, "7.5.0": 25021428,
-                  "7.6.0": 25537692, "7.7.0": 26227587}
+                  "7.6.0": 25537692, "7.7.0": 26227587, "7.8.0": 27837355}
         for version, size in totals.items():
             self.assertEqual(sum(HISTORY[version]) + 3708, size)
 

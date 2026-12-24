@@ -1,16 +1,13 @@
 # Independent Figaro consumer check
 
-For the unpublished 7.8.0 bundle, set `FIGARO_VERSION=7.8.0`, point
-`FIGARO_RELEASE_MAVEN_ROOT` at the extracted `maven` directory, and leave
-`FIGARO_CENTRAL_ONLY` unset. Set `FIGARO_EXPECTED_SHA256` to the verified
-thin JAR digest. Enable the four feature checks listed below and run the
-eleven 7.7.0 programs plus `sbt "runMain ValueOfInformationConsumerCheck"`.
-The [additional client](src/voi/scala/ValueOfInformationConsumerCheck.scala)
-checks stable acquisition and deferral across alternative channels as well
-as an aggregate budget refusal. Earlier versions omit this source.
+The [7.8.0 release](../../docs/MAVEN_CENTRAL.md#figaro-780-on-maven-central)
+passed all twelve programs from Central. The [value of information client](src/voi/scala/ValueOfInformationConsumerCheck.scala)
+checks stable acquisition and deferral across alternative channels and
+an aggregate budget refusal. For 7.7.0 omit this client and use the 7.7.0 digest
+`4fd57c82d1c193e3def7c02c98f96e963c0e87d2a623aa073e926b3d62eb53a8`.
 
 The [7.7.0 release](../../docs/MAVEN_CENTRAL.md#figaro-770-on-maven-central)
-passed all eleven checks from Central. The [new check](src/pomdp/scala/FiniteHorizonPOMDPConsumerCheck.scala)
+passed all eleven checks from Central. The [POMDP check](src/pomdp/scala/FiniteHorizonPOMDPConsumerCheck.scala)
 covers a noisy report, conditional decisions, an impossible observation,
 a budget refusal, corrected probabilities and shared-model replay. Keep
 older coordinates separate. The 7.6.0 library has no POMDP entry point.
@@ -43,14 +40,15 @@ Figaro 6.1 additionally checks exact-coordinate conditional copulas, bounded GVM
 mixture fitting and full-mixture linear/angular mutual information.
 
 To test Maven Central in a fresh environment, set `FIGARO_CENTRAL_ONLY=true`,
-`FIGARO_VERSION=7.7.0`, and
-`FIGARO_EXPECTED_SHA256=4fd57c82d1c193e3def7c02c98f96e963c0e87d2a623aa073e926b3d62eb53a8`.
+`FIGARO_VERSION=7.8.0`, and
+`FIGARO_EXPECTED_SHA256=2ddc17a674d01eb24846a801f2d39fda97d57b8ae0722be2a8e6866809c6dac8`.
 Also set `FIGARO_CAPABILITY_CHECK=true`, `FIGARO_BUDGET_CHECK=true` and
 `FIGARO_FIXED_BUDGET_CHECK=true` and `FIGARO_GUIDED_FIXED_CHECK=true`, then run each of
 `FigaroConsumerCheck`, `IntegrationConsumerCheck`, `CapabilityConsumerCheck`,
 `BudgetConsumerCheck`, `FixedBudgetConsumerCheck`, `GuidedFixedBudgetConsumerCheck`,
 `DiagnosticConsumerCheck`, `ImportanceEvidenceConsumerCheck`, `FisstConsumerCheck`,
-`FiniteHorizonConsumerCheck` and `FiniteHorizonPOMDPConsumerCheck`
+`FiniteHorizonConsumerCheck`, `FiniteHorizonPOMDPConsumerCheck` and
+`ValueOfInformationConsumerCheck`
 with `sbt "runMain <name>"` here. This mode excludes Ivy local and
 the downloaded file repository. The [Central workflow](../../docs/MAVEN_CENTRAL.md)
 runs it on a fresh runner without restoring dependency caches.
@@ -79,7 +77,7 @@ it cannot pass by silently loading an earlier `publishLocal` artifact.
 
 For 7.4.0 and later, set `FIGARO_GUIDED_FIXED_CHECK=true` and
 run `runMain GuidedFixedBudgetConsumerCheck` with the other five consumers.
-Use the hash of the exact candidate/published JAR; the quick start pins published 7.7.0.
+Use the hash of the exact candidate/published JAR; the quick start pins published 7.8.0.
 This separately compiled check exercises guided initialization/propagation,
 auxiliary resampling, carry steps and proposal diagnostics under both methods.
 Leave the flag unset for releases before 7.4.0. Central availability is tracked

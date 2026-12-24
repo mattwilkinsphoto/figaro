@@ -1,6 +1,6 @@
 # Modernization release notes
 
-## 7.8.0 — source build, pending publication
+## 7.8.0 — Maven Central
 
 [ValueOfInformation.compare](VALUE_OF_INFORMATION.md) adds an opt-in comparison
 for finite-horizon POMDPs. Ask whether an observation is worth its price and
@@ -24,7 +24,8 @@ restore the gain, but requires knowing that the channel changed.
   rules are unchanged.
 
 See the [integration evidence](VALUE_OF_INFORMATION.md#what-the-integration-tests-establish)
-and [Maven Central status](MAVEN_CENTRAL.md).
+and [install 7.8.0](MAVEN_CENTRAL.md#consumer-quick-start). All four published
+artifacts matched the approved bundle and all twelve [Central-only consumer checks](MAVEN_CENTRAL.md#figaro-780-on-maven-central) passed.
 
 ## 7.7.0 — Maven Central
 

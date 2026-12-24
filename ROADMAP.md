@@ -7,9 +7,10 @@ not an active queue.
 
 ## Current baseline
 
-**Figaro 7.7.0 and maintenance release 6.1.2 are published.** Both include
+**Figaro 7.8.0 and maintenance release 6.1.2 are published.** Both include
 the [zero-weight query and earlier evidence corrections](docs/MIGRATION.md#zero-weight-posterior-queries-750).
-See [Central verification](docs/MAVEN_CENTRAL.md). Version 7.7.0 includes
+See [Central verification](docs/MAVEN_CENTRAL.md). Version 7.8.0 includes
+[value of information comparisons](docs/VALUE_OF_INFORMATION.md),
 [planning with partial observations](docs/FINITE_HORIZON_POMDP_API.md),
 [finite-horizon planning](docs/FINITE_HORIZON_MDP.md),
 [static random finite sets](docs/FINITE_SETS.md) and [bounded observation likelihoods](docs/FINITE_SET_OBSERVATIONS.md).
@@ -85,7 +86,7 @@ records how the original precision selector
 missed the cost gate. Adaptive arithmetic with exact escalation passed fresh
 independent confirmation and packaged acceptance.
 
-**Integrated for 7.8.0, pending publication.** The [integration checks](https://github.com/mattwilkinsphoto/figaro/actions/runs/51508620590)
+**Published and [verified on Central](docs/MAVEN_CENTRAL.md#figaro-780-on-maven-central) in 7.8.0.** The [integration checks](https://github.com/mattwilkinsphoto/figaro/actions/runs/51508620590)
 passed with all twelve consumer programs, including stable eight-state decisions.
 The optional [finite-horizon value of information comparison](docs/VALUE_OF_INFORMATION.md)
 tests an acquisition against the best competing plan and checks both responses

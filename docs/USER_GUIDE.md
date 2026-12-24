@@ -4,15 +4,15 @@
 
 For a known, fully observed decision problem, see [finite-horizon planning](FINITE_HORIZON_MDP.md).
 That planner requires Figaro 7.6.0 or later. For a hidden state and noisy reports,
-use [finite-horizon POMDPs](FINITE_HORIZON_POMDP_API.md) with [7.7.0](MAVEN_CENTRAL.md#consumer-quick-start).
+use [finite-horizon POMDPs](FINITE_HORIZON_POMDP_API.md) with [7.8.0](MAVEN_CENTRAL.md#consumer-quick-start).
 
 Figaro is an embedded probabilistic programming library. A normal Scala value says “the temperature is 20.” An `Element[Double]` describes a distribution of possible temperatures. Connect elements to describe a model, attach observations, and ask an inference algorithm for probabilities or expectations.
 
 Use it to diagnose hidden causes, estimate risks, reason about evolving state, or choose actions under uncertainty. It is not a dataframe library, a neural-network trainer, or a service that learns a model from arbitrary data. You supply the model and select an inference method.
 
-This guide targets Scala 3.9.0 / stock sbt 2.0.11 / JDK 17 and published Figaro 7.7.0. Earlier release artifacts remain unchanged. For a first run in three steps, use the [root quick start](../README.md#quick-start-three-steps).
+This guide targets Scala 3.9.0 / stock sbt 2.0.11 / JDK 17 and published Figaro 7.8.0. Earlier release artifacts remain unchanged. For a first run in three steps, use the [root quick start](../README.md#quick-start-three-steps).
 
-**Importance sampling users** should install [7.7.0 or the 6.1.2 backport](MAVEN_CENTRAL.md#consumer-quick-start)
+**Importance sampling users** should install [7.8.0 or the 6.1.2 backport](MAVEN_CENTRAL.md#consumer-quick-start)
 before computing absolute or incremental evidence. See [which earlier calculations to rerun](MIGRATION.md#importance-evidence-correction-742).
 
 ## The mental model
@@ -38,14 +38,14 @@ You need JDK 17 and an sbt runner. The repository pins its sbt/compiler/plugin v
 
    ```scala
    scalaVersion := "3.9.0"
-   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.7.0"
+   libraryDependencies += "io.github.mattwilkinsphoto" %% "figaro" % "7.8.0"
    ```
 
 3. Compile your application on JDK 17 and use the imports below.
 
-`%%` selects the Scala binary suffix `_3`. Version 7.7.0 is available from Maven Central, with its runtime dependencies declared in the POM. No custom Figaro resolver or `publishLocal` is needed. If resolution fails, check network/proxy settings and whether your build overrides Central. See [publication and validation](MAVEN_CENTRAL.md). For local development, publish a distinct development version and ensure producer and consumer use the same local repository. Do not replace a released version with modified bytes.
+`%%` selects the Scala binary suffix `_3`. Version 7.8.0 is available from Maven Central, with its runtime dependencies declared in the POM. No custom Figaro resolver or `publishLocal` is needed. If resolution fails, check network/proxy settings and whether your build overrides Central. See [publication and validation](MAVEN_CENTRAL.md). For local development, publish a distinct development version and ensure producer and consumer use the same local repository. Do not replace a released version with modified bytes.
 
-Java/Maven consumers use `io.github.mattwilkinsphoto:figaro_3:7.7.0` and the POM dependencies. The API is Scala-shaped (functions, contexts, collections). A small Scala facade can provide a simpler Java boundary. A dedicated Java compatibility test has not been performed.
+Java/Maven consumers use `io.github.mattwilkinsphoto:figaro_3:7.8.0` and the POM dependencies. The API is Scala-shaped (functions, contexts, collections). A small Scala facade can provide a simpler Java boundary. A dedicated Java compatibility test has not been performed.
 
 Prefer the normal library JAR. The `-fat.jar` bundles non-Scala runtime libraries but deliberately **omits the Scala runtime**, and is not a standalone executable application. Do not put both the thin JAR with its dependencies and the fat JAR on one classpath.
 
@@ -168,10 +168,10 @@ action, use `belief.predict(action)` and update with `observe(report)`.
 The update alone does not replan.
 
 For a different question, such as whether an inspection still pays if its
-reports become less reliable, use the [7.8.0 source example](VALUE_OF_INFORMATION.md).
+reports become less reliable, use the [7.8.0 value of information example](VALUE_OF_INFORMATION.md).
 It compares buying with the best competing action and measures how much utility
 the original response plan loses under alternative channels. Inspect the
-`screen` and `reasons` before acting. The helper is pending publication.
+`screen` and `reasons` before acting.
 See the [decision references](RESEARCH_REFERENCES.md#dec-01).
 
 The [finite-set assessment](FINITE_SET_STATISTICS_RESEARCH.md) and

@@ -1,6 +1,6 @@
 # Figaro | Finite-horizon Value of Information API
 
-**Integrated in the 7.8.0 source build, pending publication.** The published 7.7.0 planner does not include this helper.
+**[Install Figaro 7.8.0 from Maven Central](MAVEN_CENTRAL.md#consumer-quick-start).** The published 7.7.0 planner does not include this helper.
 [Implementation](../Figaro/src/main/scala/com/cra/figaro/library/decision/ValueOfInformation.scala) · [Planner](FINITE_HORIZON_POMDP_API.md) · [Research provenance](RESEARCH_REFERENCES.md#voi-01)
 
 ## Overview
@@ -13,7 +13,7 @@ The API provides one optional entry point, `ValueOfInformation.compare(request)`
 
 ## Quick start in three steps
 
-From the 7.8.0 source checkout run `sbt "figaro / console"` and paste the snippets in order. The example adapts the published two-bin control. Waiting comes first to show that the ID selects inspection. Correct placement earns one unit. The 0.20 fee already appears in the supplied rewards. The observation refers to the successor state.
+Run `sbt console` in an application using Figaro 7.8.0 or `sbt "figaro / console"` from the `v7.8.0` checkout. Paste the snippets in order. The example adapts the published two-bin control. Waiting comes first to show that the ID selects inspection. Correct placement earns one unit. The 0.20 fee already appears in the supplied rewards. The observation refers to the successor state.
 
 ### 1. Describe one decision problem
 
@@ -222,7 +222,7 @@ passed all five jobs. The decision suite ran 33 tests. Twelve separate programs
 passed against the preflight Maven layout, the runner’s local publication and
 the rebuilt bundle. The Linux library matched the library used for the local
 confirmation replay byte for byte. These checks cover the reviewed implementation.
-[Publication status](MAVEN_CENTRAL.md) is tracked separately.
+All twelve [Central-only consumer checks](MAVEN_CENTRAL.md#figaro-780-on-maven-central) passed on the published library.
 
 The [library checks](../Figaro/src/test/scala/com/cra/figaro/test/modernization/ValueOfInformationTest.scala) use eight equally likely states, combining four possible answers with two quality modes. With symmetric errors and accuracy p averaged over modes, the report identifies the correct answer with probability p. Acting without it succeeds with probability 1/4. A forced intervening step leaves the decision unchanged. Under unit reward, no discount and an acquisition fee f, the expected advantage is p − 1/4 − f.
 

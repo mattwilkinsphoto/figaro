@@ -1,7 +1,7 @@
 # Finite-horizon decisions
 
-**[Install Figaro 7.7.0 from Maven Central](MAVEN_CENTRAL.md#consumer-quick-start).**
-To run from source, check out tag `v7.7.0` containing
+**[Install Figaro 7.8.0 from Maven Central](MAVEN_CENTRAL.md#consumer-quick-start).**
+To run from source, check out tag `v7.8.0` containing
 [FiniteHorizon.scala](../Figaro/src/main/scala/com/cra/figaro/library/decision/FiniteHorizon.scala)
 and run `sbt "figaro / console"` from the repository root. Paste the Scala examples in order.
 
